@@ -34,8 +34,9 @@ REPOS = [
     },
     {
         "name": "nikon-flow-feature-packs",
-        "title": "Nikon Flow 功能包合集（合规公开版）",
+        "title": "Nikon Flow 功能包合集",
         "category": "Android 功能包",
+        "all_releases": True,
     },
 ]
 
@@ -62,26 +63,56 @@ def fetch_repo_entry(spec: dict) -> dict:
     repo = api_get(f"repos/{OWNER}/{name}")
     release = None
     try:
-        rel = api_get(f"repos/{OWNER}/{name}/releases/latest")
-        assets = [
-            {
-                "name": a.get("name"),
-                "size": a.get("size"),
-                "download_count": a.get("download_count"),
-                "browser_download_url": a.get("browser_download_url"),
-                "updated_at": a.get("updated_at"),
-                "digest": a.get("digest"),
+        if spec.get("all_releases"):
+            all_rels = api_get(f"repos/{OWNER}/{name}/releases?per_page=10")
+            if all_rels:
+                assets = []
+                notes_parts = []
+                for rel in all_rels:
+                    if rel.get("draft"):
+                        continue
+                    notes_parts.append(f"【{rel.get('tag_name')}】{(rel.get('name') or '').strip()}")
+                    for a in (rel.get("assets") or []):
+                        assets.append(
+                            {
+                                "name": a.get("name"),
+                                "size": a.get("size"),
+                                "download_count": a.get("download_count"),
+                                "browser_download_url": a.get("browser_download_url"),
+                                "updated_at": a.get("updated_at"),
+                                "digest": a.get("digest"),
+                            }
+                        )
+                top = all_rels[0]
+                release = {
+                    "tag_name": f"{len(assets)} 个功能包" if assets else top.get("tag_name"),
+                    "name": top.get("name"),
+                    "body": "\n".join(notes_parts),
+                    "html_url": f"https://github.com/{OWNER}/{name}/releases",
+                    "published_at": top.get("published_at"),
+                    "assets": assets,
+                }
+        else:
+            rel = api_get(f"repos/{OWNER}/{name}/releases/latest")
+            assets = [
+                {
+                    "name": a.get("name"),
+                    "size": a.get("size"),
+                    "download_count": a.get("download_count"),
+                    "browser_download_url": a.get("browser_download_url"),
+                    "updated_at": a.get("updated_at"),
+                    "digest": a.get("digest"),
+                }
+                for a in (rel.get("assets") or [])
+            ]
+            release = {
+                "tag_name": rel.get("tag_name"),
+                "name": rel.get("name"),
+                "body": rel.get("body") or "",
+                "html_url": rel.get("html_url"),
+                "published_at": rel.get("published_at"),
+                "assets": assets,
             }
-            for a in (rel.get("assets") or [])
-        ]
-        release = {
-            "tag_name": rel.get("tag_name"),
-            "name": rel.get("name"),
-            "body": rel.get("body") or "",
-            "html_url": rel.get("html_url"),
-            "published_at": rel.get("published_at"),
-            "assets": assets,
-        }
     except urllib.error.HTTPError as exc:
         if exc.code != 404:
             raise
