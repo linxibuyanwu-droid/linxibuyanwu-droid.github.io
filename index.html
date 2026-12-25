@@ -423,6 +423,35 @@
     .guide-item strong { display: block; color: var(--text); font-size: 13px; margin-bottom: 5px; }
     .guide-item code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 11.5px; }
     .guide-item a { color: var(--accent); text-decoration: none; }
+    .donate-modal { width: min(560px, 100%); height: auto; max-height: 92vh; }
+    .donate-body { padding: 18px 22px 24px; text-align: center; overflow-y: auto; }
+    .donate-tip { margin: 0 0 14px; font-size: 13px; color: var(--muted); }
+    .donate-qr-frame {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 12px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+      max-width: 100%;
+    }
+    .donate-qr-frame img {
+      display: block;
+      max-width: 300px;
+      width: 100%;
+      max-height: 410px;
+      height: auto;
+      object-fit: contain;
+      border-radius: 8px;
+    }
+    .donate-sub { margin-top: 10px; font-size: 12px; color: var(--muted); }
+    .donate-btn-accent {
+      background: var(--accent-soft) !important;
+      color: var(--accent-ink) !important;
+      border-color: transparent !important;
+    }
+    .donate-btn-accent:hover { opacity: 0.9; border-color: var(--accent) !important; }
     .notice {
       margin-top: 22px;
       font-size: 12.5px;
@@ -455,7 +484,10 @@
         <h1>Nikon Flow 下载中心</h1>
         <p class="subtitle">聚合安卓客户端、Linux ARM64 服务端、Windows 灵活色彩 V5 与 Z30 补丁模块的最新状态与 Release 下载</p>
       </div>
-      <a class="btn btn-ghost" href="https://github.com/linxibuyanwu-droid" target="_blank" rel="noopener">GitHub 主页 ↗</a>
+      <div class="actions">
+        <button class="btn donate-btn-accent" id="donateOpenBtn" type="button">☕ 支持 / 捐赠</button>
+        <a class="btn btn-ghost" href="https://github.com/linxibuyanwu-droid" target="_blank" rel="noopener">GitHub 主页 ↗</a>
+      </div>
     </header>
 
     <div class="toolbar">
@@ -495,6 +527,26 @@
     </div>
   </div>
   <div class="toast" id="toast">已复制 SHA-256</div>
+
+  <div class="modal-backdrop" id="donateModal" role="dialog" aria-modal="true" aria-labelledby="donateTitle">
+    <div class="modal donate-modal">
+      <div class="modal-head">
+        <div class="modal-title" id="donateTitle">☕ 支持 Nikon Flow</div>
+        <div class="modal-tabs" id="donateTabs">
+          <button class="tab-btn active" type="button" data-pay="wechat">微信支付</button>
+          <button class="tab-btn" type="button" data-pay="alipay">支付宝</button>
+        </div>
+        <button class="tab-btn" id="donateCloseBtn" type="button">关闭 (ESC)</button>
+      </div>
+      <div class="donate-body">
+        <p class="donate-tip">完全自愿 · 如果这些工具对你有帮助，欢迎请作者喝杯咖啡，支持持续维护与更新。</p>
+        <div class="donate-qr-frame">
+          <img id="donateImg" src="./assets/donation_wechat.png" alt="捐赠二维码">
+        </div>
+        <div class="donate-sub" id="donateHint">微信扫码或长按/截图保存二维码</div>
+      </div>
+    </div>
+  </div>
 
   <div class="modal-backdrop" id="docModal" role="dialog" aria-modal="true" aria-labelledby="docTitle">
     <div class="modal">
@@ -846,7 +898,39 @@
     });
     docCloseBtn.addEventListener("click", closeDocModal);
     docModal.addEventListener("click", e => { if (e.target === docModal) closeDocModal(); });
-    document.addEventListener("keydown", e => { if (e.key === "Escape" && docModal.classList.contains("open")) closeDocModal(); });
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") {
+        if (docModal.classList.contains("open")) closeDocModal();
+        if (donateModal.classList.contains("open")) closeDonateModal();
+      }
+    });
+
+    const donateModal = document.getElementById("donateModal");
+    const donateImg = document.getElementById("donateImg");
+    const donateHint = document.getElementById("donateHint");
+    const donateTabs = document.getElementById("donateTabs");
+    const PAY_SOURCES = {
+      wechat: { src: "./assets/donation_wechat.png", hint: "微信扫码或截图保存二维码" },
+      alipay: { src: "./assets/donation_alipay.jpg", hint: "支付宝扫码或截图保存二维码" }
+    };
+    function openDonateModal(pay) {
+      const key = pay === "alipay" ? "alipay" : "wechat";
+      donateImg.src = PAY_SOURCES[key].src;
+      donateHint.textContent = PAY_SOURCES[key].hint;
+      donateTabs.querySelectorAll("button").forEach(b => b.classList.toggle("active", b.dataset.pay === key));
+      donateModal.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+    function closeDonateModal() {
+      donateModal.classList.remove("open");
+      document.body.style.overflow = "";
+    }
+    document.getElementById("donateOpenBtn").addEventListener("click", () => openDonateModal("wechat"));
+    document.getElementById("donateCloseBtn").addEventListener("click", closeDonateModal);
+    donateModal.addEventListener("click", e => { if (e.target === donateModal) closeDonateModal(); });
+    donateTabs.querySelectorAll("button").forEach(b => {
+      b.addEventListener("click", () => openDonateModal(b.dataset.pay));
+    });
 
     function shortSha(sha) {
       return sha.length > 20 ? sha.slice(0, 10) + "…" + sha.slice(-8) : sha;
