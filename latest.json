@@ -1,6 +1,6 @@
 {
   "owner": "linxibuyanwu-droid",
-  "generated_at": "2026-12-25T18:29:26Z",
+  "generated_at": "2026-12-25T18:36:43Z",
   "repos": [
     {
       "name": "nikon-flow-android",
@@ -23,7 +23,7 @@
           {
             "name": "NikonFlow-v5.3.69-release.apk",
             "size": 33076788,
-            "download_count": 2,
+            "download_count": 5,
             "browser_download_url": "https://github.com/linxibuyanwu-droid/nikon-flow-android/releases/download/v5.3.69/NikonFlow-v5.3.69-release.apk",
             "updated_at": "2026-12-24T10:52:49Z",
             "digest": "sha256:5abefcced4eebc213c52807ecc70e0f9f3f8b15f47cf545d991041cac89ff428"
@@ -89,21 +89,29 @@
     {
       "name": "nikon-flow-feature-packs",
       "full_name": "linxibuyanwu-droid/nikon-flow-feature-packs",
-      "title": "Nikon Flow 功能包合集（合规公开版）",
+      "title": "Nikon Flow 功能包合集",
       "category": "Android 功能包",
       "description": "Nikon Flow 功能包合集（合规公开版）— 仅发布不含 .NP3/商业 SDK/固件的已签名 .nflowpack",
       "html_url": "https://github.com/linxibuyanwu-droid/nikon-flow-feature-packs",
-      "pushed_at": "2026-12-25T18:29:06Z",
+      "pushed_at": "2026-12-25T18:36:08Z",
       "stargazers_count": 0,
       "default_branch": "main",
       "source_zip_url": "https://github.com/linxibuyanwu-droid/nikon-flow-feature-packs/archive/refs/heads/main.zip",
       "latest_release": {
-        "tag_name": "watermark-v1.1.0",
-        "name": "Nikon Flow 水印功能包 v1.1.0",
-        "body": "已签名水印功能包（17.73 MB，含 126 个字体、12 份字体授权文件、8 个品牌 SVG 徽标与模板；已核验 0 个 .NP3 / 0 个 .bin）。\n\nSHA-256: d65b5ddb844b86b8f96fcbc40a49e87dc22c7a52b848931a35a16bf212eaf98d",
-        "html_url": "https://github.com/linxibuyanwu-droid/nikon-flow-feature-packs/releases/tag/watermark-v1.1.0",
-        "published_at": "2026-12-25T18:29:07Z",
+        "tag_name": "2 个功能包",
+        "name": "WL 构建器功能包 v1.2.3（致谢 WonderLantern Z30 · 非商用）",
+        "body": "【wl-builder-v1.2.3】WL 构建器功能包 v1.2.3（致谢 WonderLantern Z30 · 非商用）\n【watermark-v1.1.0】Nikon Flow 水印功能包 v1.1.0",
+        "html_url": "https://github.com/linxibuyanwu-droid/nikon-flow-feature-packs/releases",
+        "published_at": "2026-12-25T18:36:09Z",
         "assets": [
+          {
+            "name": "NikonFlow-wl_builder-v1.2.3.nflowpack",
+            "size": 27055497,
+            "download_count": 0,
+            "browser_download_url": "https://github.com/linxibuyanwu-droid/nikon-flow-feature-packs/releases/download/wl-builder-v1.2.3/NikonFlow-wl_builder-v1.2.3.nflowpack",
+            "updated_at": "2026-12-25T18:36:07Z",
+            "digest": "sha256:367f7968f367bacac02f5ab52c648bbb1788c45448f921dd47d1909dc429d8e5"
+          },
           {
             "name": "NikonFlow-watermark-v1.1.0.nflowpack",
             "size": 18591963,
