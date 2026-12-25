@@ -127,26 +127,197 @@
       flex-shrink: 0;
     }
     .badge.ok { color: var(--ok); }
-    .notes {
+    .notes-wrap {
       background: var(--code-bg);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 12px 14px;
+      overflow: hidden;
+    }
+    .notes-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 12px;
+      border-bottom: 1px solid var(--border);
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+    .expand-btn {
+      font: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      cursor: pointer;
+    }
+    .expand-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .notes {
+      padding: 10px 14px;
       font-size: 12.5px;
       line-height: 1.65;
-      white-space: pre-wrap;
       overflow-wrap: anywhere;
       color: var(--muted);
-      max-height: 168px;
+      max-height: 150px;
       overflow-y: auto;
       overflow-x: hidden;
       scrollbar-width: thin;
       scrollbar-color: var(--scroll-thumb) transparent;
     }
     .notes strong { color: var(--text); font-weight: 600; }
+    .notes h1, .notes h2, .notes h3, .notes h4 { font-size: 13px; color: var(--text); margin: 0.4em 0 0.25em; }
+    .notes p, .notes blockquote, .notes ul, .notes ol { margin: 0.3em 0; }
+    .notes ul, .notes ol { padding-left: 1.3em; }
+    .notes blockquote { padding-left: 8px; border-left: 2px solid var(--accent); }
+    .notes code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 11.5px; background: var(--card); border: 1px solid var(--border); border-radius: 4px; padding: 0 4px; }
+    .notes pre { background: var(--card); border: 1px solid var(--border); border-radius: 6px; padding: 6px 8px; overflow-x: auto; font-size: 11.5px; margin: 0.4em 0; }
+    .notes pre code { background: none; border: 0; padding: 0; }
+    .notes hr { border: 0; border-top: 1px solid var(--border); margin: 0.5em 0; }
     .notes::-webkit-scrollbar { width: 6px; height: 6px; }
     .notes::-webkit-scrollbar-track { background: transparent; }
     .notes::-webkit-scrollbar-thumb { background: var(--scroll-thumb); border-radius: 999px; }
+    button.btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+    button.btn:hover { border-color: var(--accent); color: var(--accent); }
+    /* Full-screen Markdown reader modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 1000;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-backdrop.fullscreen { padding: 0; }
+    .modal {
+      width: min(980px, 100%);
+      height: min(90vh, 920px);
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .modal-backdrop.fullscreen .modal {
+      width: 100vw;
+      height: 100vh;
+      border-radius: 0;
+      border: 0;
+    }
+    .modal-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 18px;
+      border-bottom: 1px solid var(--border);
+      background: var(--code-bg);
+    }
+    .modal-title { font-size: 16px; font-weight: 700; color: var(--text); }
+    .modal-tabs { display: flex; gap: 6px; }
+    .tab-btn {
+      font: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--btn-bg);
+      color: var(--btn-ink);
+      border-color: transparent;
+    }
+    .modal-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 22px 26px 36px;
+      scrollbar-width: thin;
+      scrollbar-color: var(--scroll-thumb) transparent;
+    }
+    .modal-body::-webkit-scrollbar { width: 8px; }
+    .modal-body::-webkit-scrollbar-thumb { background: var(--scroll-thumb); border-radius: 999px; }
+    .md { font-size: 14.5px; line-height: 1.75; color: var(--text); overflow-wrap: anywhere; }
+    .md h1, .md h2, .md h3, .md h4 { margin: 1.3em 0 0.55em; line-height: 1.35; }
+    .md h1 { font-size: 24px; border-bottom: 1px solid var(--border); padding-bottom: 8px; margin-top: 0; }
+    .md h2 { font-size: 19px; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+    .md h3 { font-size: 16px; }
+    .md p { margin: 0.65em 0; }
+    .md ul, .md ol { margin: 0.6em 0; padding-left: 1.6em; }
+    .md li { margin: 0.28em 0; }
+    .md blockquote {
+      margin: 0.8em 0;
+      padding: 8px 14px;
+      border-left: 3px solid var(--accent);
+      background: var(--code-bg);
+      border-radius: 0 8px 8px 0;
+      color: var(--muted);
+    }
+    .md pre {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      overflow-x: auto;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 12.5px;
+      line-height: 1.55;
+      margin: 0.8em 0;
+    }
+    .md code {
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 0.9em;
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 1px 5px;
+    }
+    .md pre code { background: none; border: 0; padding: 0; font-size: inherit; }
+    .md table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0.9em 0;
+      font-size: 13px;
+      display: block;
+      overflow-x: auto;
+    }
+    .md th, .md td {
+      border: 1px solid var(--border);
+      padding: 7px 11px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .md th { background: var(--code-bg); font-weight: 700; }
+    .md a { color: var(--accent); text-decoration: none; }
+    .md a:hover { text-decoration: underline; }
+    .md hr { border: 0; border-top: 1px solid var(--border); margin: 1.4em 0; }
+    .md-empty { color: var(--muted); padding: 24px 0; text-align: center; }
     .assets { display: flex; flex-direction: column; gap: 10px; }
     .asset-row {
       display: flex;
@@ -296,6 +467,25 @@
   </div>
   <div class="toast" id="toast">已复制 SHA-256</div>
 
+  <div class="modal-backdrop" id="docModal" role="dialog" aria-modal="true" aria-labelledby="docTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <div class="modal-title" id="docTitle">说明文档</div>
+        </div>
+        <div class="modal-tabs" id="docTabs"></div>
+        <div class="actions">
+          <button class="tab-btn" id="docFullscreenBtn" type="button">⤢ 全屏</button>
+          <a class="tab-btn" id="docGithubLink" href="#" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center;">GitHub 原文 ↗</a>
+          <button class="tab-btn" id="docCloseBtn" type="button">关闭 (ESC)</button>
+        </div>
+      </div>
+      <div class="modal-body">
+        <article class="md" id="docContent"></article>
+      </div>
+    </div>
+  </div>
+
   <script>
     const MIRRORS = [
       { id: "ghproxyorg", name: "gh-proxy.org（推荐）", prefix: "https://gh-proxy.org/" },
@@ -369,12 +559,160 @@
       }[ch]));
     }
 
-    function formatNotesHtml(text) {
-      const escaped = escapeHtml(text.trim());
+    function inlineMd(escaped) {
       return escaped
+        .replace(/`([^`]+)`/g, "<code>$1</code>")
         .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
-        .replace(/`([^`]+)`/g, "<code>$1</code>");
+        .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
     }
+
+    function renderMarkdown(md) {
+      if (!md || !md.trim()) return '<p class="md-empty">暂无说明内容</p>';
+      const lines = md.replace(/\r\n/g, "\n").split("\n");
+      const out = [];
+      let i = 0;
+      while (i < lines.length) {
+        const line = lines[i];
+        // Fenced code block
+        if (/^```/.test(line)) {
+          const code = [];
+          i++;
+          while (i < lines.length && !/^```/.test(lines[i])) {
+            code.push(escapeHtml(lines[i]));
+            i++;
+          }
+          i++;
+          out.push("<pre><code>" + code.join("\n") + "</code></pre>");
+          continue;
+        }
+        // Horizontal rule
+        if (/^\s*---+\s*$/.test(line)) { out.push("<hr>"); i++; continue; }
+        // Headings
+        const hm = line.match(/^(#{1,4})\s+(.*)$/);
+        if (hm) {
+          const lvl = hm[1].length;
+          out.push(`<h${lvl}>${inlineMd(escapeHtml(hm[2]))}</h${lvl}>`);
+          i++;
+          continue;
+        }
+        // Blockquote
+        if (/^>\s?/.test(line)) {
+          const bq = [];
+          while (i < lines.length && /^>\s?/.test(lines[i])) {
+            bq.push(inlineMd(escapeHtml(lines[i].replace(/^>\s?/, ""))));
+            i++;
+          }
+          out.push("<blockquote>" + bq.join("<br>") + "</blockquote>");
+          continue;
+        }
+        // Table
+        if (line.includes("|") && i + 1 < lines.length && /^\s*\|?[\s:|-]+\|[\s:|-]+\|?\s*$/.test(lines[i + 1])) {
+          const parseRow = r => r.trim().replace(/^\|/, "").replace(/\|$/, "").split("|").map(c => c.trim());
+          const headers = parseRow(line).map(c => `<th>${inlineMd(escapeHtml(c))}</th>`).join("");
+          i += 2;
+          const rows = [];
+          while (i < lines.length && lines[i].includes("|") && lines[i].trim() !== "") {
+            const cells = parseRow(lines[i]).map(c => `<td>${inlineMd(escapeHtml(c))}</td>`).join("");
+            rows.push(`<tr>${cells}</tr>`);
+            i++;
+          }
+          out.push(`<table><thead><tr>${headers}</tr></thead><tbody>${rows.join("")}</tbody></table>`);
+          continue;
+        }
+        // Unordered list
+        if (/^\s*[-*]\s+/.test(line)) {
+          const items = [];
+          while (i < lines.length && /^\s*[-*]\s+/.test(lines[i])) {
+            items.push(`<li>${inlineMd(escapeHtml(lines[i].replace(/^\s*[-*]\s+/, "")))}</li>`);
+            i++;
+          }
+          out.push("<ul>" + items.join("") + "</ul>");
+          continue;
+        }
+        // Ordered list
+        if (/^\s*\d+\.\s+/.test(line)) {
+          const items = [];
+          while (i < lines.length && /^\s*\d+\.\s+/.test(lines[i])) {
+            items.push(`<li>${inlineMd(escapeHtml(lines[i].replace(/^\s*\d+\.\s+/, "")))}</li>`);
+            i++;
+          }
+          out.push("<ol>" + items.join("") + "</ol>");
+          continue;
+        }
+        // Blank line
+        if (!line.trim()) { i++; continue; }
+        // Paragraph
+        const para = [];
+        while (i < lines.length && lines[i].trim() && !/^(```|#{1,4}\s|>\s?|\s*[-*]\s+|\s*\d+\.\s+|\s*---+\s*$)/.test(lines[i])) {
+          para.push(inlineMd(escapeHtml(lines[i])));
+          i++;
+        }
+        out.push("<p>" + para.join("<br>") + "</p>");
+      }
+      return out.join("\n");
+    }
+
+    function formatNotesHtml(text) {
+      return renderMarkdown(text);
+    }
+
+    const docModal = document.getElementById("docModal");
+    const docTitle = document.getElementById("docTitle");
+    const docTabs = document.getElementById("docTabs");
+    const docContent = document.getElementById("docContent");
+    const docGithubLink = document.getElementById("docGithubLink");
+    const docFullscreenBtn = document.getElementById("docFullscreenBtn");
+    const docCloseBtn = document.getElementById("docCloseBtn");
+
+    function openDocModal(repo, initialTab) {
+      const rel = repo.latest_release;
+      const hasReadme = Boolean(repo.readme_md && repo.readme_md.trim());
+      const hasNotes = Boolean(rel && rel.body && rel.body.trim());
+      docTitle.textContent = repo.title || repo.name;
+      docTabs.innerHTML = "";
+
+      const tabs = [];
+      if (hasReadme) tabs.push({ id: "readme", label: "使用说明 (README)", md: repo.readme_md, url: repo.html_url });
+      if (hasNotes) tabs.push({ id: "release", label: "更新说明 (" + rel.tag_name + ")", md: rel.body, url: rel.html_url || repo.html_url });
+      if (!tabs.length) tabs.push({ id: "empty", label: "说明", md: "", url: repo.html_url });
+
+      const activate = id => {
+        const t = tabs.find(x => x.id === id) || tabs[0];
+        docContent.innerHTML = renderMarkdown(t.md);
+        docGithubLink.href = t.url;
+        docTabs.querySelectorAll("button").forEach(b => b.classList.toggle("active", b.dataset.tab === t.id));
+        docModal.querySelector(".modal-body").scrollTop = 0;
+      };
+
+      if (tabs.length > 1) {
+        tabs.forEach(t => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "tab-btn";
+          btn.dataset.tab = t.id;
+          btn.textContent = t.label;
+          btn.addEventListener("click", () => activate(t.id));
+          docTabs.appendChild(btn);
+        });
+      }
+
+      activate(initialTab);
+      docModal.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeDocModal() {
+      docModal.classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    docFullscreenBtn.addEventListener("click", () => {
+      const isFull = docModal.classList.toggle("fullscreen");
+      docFullscreenBtn.textContent = isFull ? "⤡ 退出全屏" : "⤢ 全屏";
+    });
+    docCloseBtn.addEventListener("click", closeDocModal);
+    docModal.addEventListener("click", e => { if (e.target === docModal) closeDocModal(); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape" && docModal.classList.contains("open")) closeDocModal(); });
 
     function shortSha(sha) {
       return sha.length > 20 ? sha.slice(0, 10) + "…" + sha.slice(-8) : sha;
@@ -412,10 +750,24 @@
         card.append(head, desc);
 
         if (rel && rel.body) {
+          const notesWrap = document.createElement("div");
+          notesWrap.className = "notes-wrap";
+          const bar = document.createElement("div");
+          bar.className = "notes-bar";
+          const barLabel = document.createElement("span");
+          barLabel.textContent = "更新说明";
+          const expBtn = document.createElement("button");
+          expBtn.type = "button";
+          expBtn.className = "expand-btn";
+          expBtn.textContent = "⤢ 全屏阅读";
+          expBtn.addEventListener("click", () => openDocModal(repo, "release"));
+          bar.append(barLabel, expBtn);
+
           const notes = document.createElement("div");
           notes.className = "notes";
           notes.innerHTML = formatNotesHtml(rel.body);
-          card.appendChild(notes);
+          notesWrap.append(bar, notes);
+          card.appendChild(notesWrap);
         }
 
         const assetsBox = document.createElement("div");
@@ -482,6 +834,14 @@
 
         const footerActs = document.createElement("div");
         footerActs.className = "actions";
+        if (repo.readme_md && repo.readme_md.trim()) {
+          const readmeBtn = document.createElement("button");
+          readmeBtn.type = "button";
+          readmeBtn.className = "btn";
+          readmeBtn.textContent = "📖 使用说明";
+          readmeBtn.addEventListener("click", () => openDocModal(repo, "readme"));
+          footerActs.appendChild(readmeBtn);
+        }
         const repoLink = document.createElement("a");
         repoLink.className = "btn btn-ghost";
         repoLink.href = repo.html_url;
