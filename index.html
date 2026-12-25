@@ -479,8 +479,8 @@
           下载 <code>.apk</code> 安装后，再下载需要的 <code>.nflowpack</code> 功能包 → 打开 <b>Nikon Flow → 设置 → 功能包管理</b> → 点「加载下载好的功能包」导入。<code>wl_builder</code> 需自备原厂 <code>Z_30_0120.bin</code>。
         </div>
         <div class="guide-item">
-          <strong>3. Linux ARM64 服务端</strong>
-          下载 <code>portable.run</code>，在 Debian 13 ARM64 执行 <code>sh NikonFlow-*-portable.run --prefix /opt/nikonflow --data-dir /data/nikonflow</code>，随后按仓库 README 安装 Hangover 11.16 并放入 <code>/data/nikonflow/sdk/</code>。
+          <strong>3. Linux ARM64 服务端（一行命令装完环境）</strong>
+          在 Debian 13 ARM64 以 root 执行：<code>curl -fsSL https://gh-proxy.org/https://raw.githubusercontent.com/linxibuyanwu-droid/nikon-flow-linux-arm64/main/scripts/install-public-arm64.sh | sh</code>，自动装好 Node/cjpeg/Hangover 11.16/服务，最后把 SDK 放进 <code>/data/nikonflow/sdk/</code> 重启即可。
         </div>
         <div class="guide-item">
           <strong>4. Z30 补丁模块</strong>
