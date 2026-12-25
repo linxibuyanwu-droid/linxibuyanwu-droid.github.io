@@ -32,6 +32,11 @@ REPOS = [
         "title": "Nikon Flow Z30 WL.PATCH 叠加补丁",
         "category": "Z30 相机端扩展",
     },
+    {
+        "name": "nikon-flow-feature-packs",
+        "title": "Nikon Flow 功能包合集（合规公开版）",
+        "category": "Android 功能包",
+    },
 ]
 
 OUT_FILE = Path(__file__).resolve().parents[1] / "latest.json"
