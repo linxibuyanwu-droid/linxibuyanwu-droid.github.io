@@ -93,7 +93,17 @@ def fetch_repo_entry(spec: dict) -> dict:
                     "assets": assets,
                 }
         else:
-            rel = api_get(f"repos/{OWNER}/{name}/releases/latest")
+            try:
+                rel = api_get(f"repos/{OWNER}/{name}/releases/latest")
+            except urllib.error.HTTPError as latest_exc:
+                if latest_exc.code != 404:
+                    raise
+                # Fallback to newest published pre-release when no non-prerelease exists.
+                all_rels = api_get(f"repos/{OWNER}/{name}/releases?per_page=5")
+                pub_rels = [r for r in all_rels if not r.get("draft")]
+                if not pub_rels:
+                    raise latest_exc
+                rel = pub_rels[0]
             assets = [
                 {
                     "name": a.get("name"),
@@ -111,6 +121,7 @@ def fetch_repo_entry(spec: dict) -> dict:
                 "body": rel.get("body") or "",
                 "html_url": rel.get("html_url"),
                 "published_at": rel.get("published_at"),
+                "prerelease": bool(rel.get("prerelease")),
                 "assets": assets,
             }
     except urllib.error.HTTPError as exc:
