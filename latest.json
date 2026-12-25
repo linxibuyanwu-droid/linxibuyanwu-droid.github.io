@@ -1,0 +1,90 @@
+{
+  "owner": "linxibuyanwu-droid",
+  "generated_at": "2026-12-25T18:14:02Z",
+  "repos": [
+    {
+      "name": "nikon-flow-android",
+      "full_name": "linxibuyanwu-droid/nikon-flow-android",
+      "title": "Nikon Flow 安卓版（闭源发布）",
+      "category": "Android 客户端",
+      "description": "Nikon Flow 安卓版（闭源发布）— 仅发布已签名 APK 与软件说明文档",
+      "html_url": "https://github.com/linxibuyanwu-droid/nikon-flow-android",
+      "pushed_at": "2026-12-24T10:52:50Z",
+      "stargazers_count": 0,
+      "default_branch": "main",
+      "source_zip_url": "https://github.com/linxibuyanwu-droid/nikon-flow-android/archive/refs/heads/main.zip",
+      "latest_release": {
+        "tag_name": "v5.3.69",
+        "name": "Nikon Flow 安卓版 v5.3.69 (versionCode 666)",
+        "body": "正式签名 APK 发布（闭源）。SHA-256 校验值见仓库内 SHA256SUMS.txt。",
+        "html_url": "https://github.com/linxibuyanwu-droid/nikon-flow-android/releases/tag/v5.3.69",
+        "published_at": "2026-12-24T10:52:50Z",
+        "assets": [
+          {
+            "name": "NikonFlow-v5.3.69-release.apk",
+            "size": 33076788,
+            "download_count": 2,
+            "browser_download_url": "https://github.com/linxibuyanwu-droid/nikon-flow-android/releases/download/v5.3.69/NikonFlow-v5.3.69-release.apk",
+            "updated_at": "2026-12-24T10:52:49Z",
+            "digest": "sha256:5abefcced4eebc213c52807ecc70e0f9f3f8b15f47cf545d991041cac89ff428"
+          }
+        ]
+      }
+    },
+    {
+      "name": "nikon-flow-linux-arm64",
+      "full_name": "linxibuyanwu-droid/nikon-flow-linux-arm64",
+      "title": "Nikon Flow 灵活色彩 Linux ARM64 服务端",
+      "category": "ARM64 服务端",
+      "description": "Nikon Flow 灵活色彩 Linux ARM64 服务端 — 面向 aarch64 Linux 的无头显影服务",
+      "html_url": "https://github.com/linxibuyanwu-droid/nikon-flow-linux-arm64",
+      "pushed_at": "2026-12-24T11:08:38Z",
+      "stargazers_count": 0,
+      "default_branch": "main",
+      "source_zip_url": "https://github.com/linxibuyanwu-droid/nikon-flow-linux-arm64/archive/refs/heads/main.zip",
+      "latest_release": {
+        "tag_name": "v5.0.0-linux.12",
+        "name": "Nikon Flow Linux ARM64 v5.0.0-linux.12 (纯服务端升级包)",
+        "body": "不含 Nikon 商业 SDK 与 .NP3 云创滤镜原件，仅包含纯服务端升级包 portable.run。",
+        "html_url": "https://github.com/linxibuyanwu-droid/nikon-flow-linux-arm64/releases/tag/v5.0.0-linux.12",
+        "published_at": "2026-12-24T10:53:00Z",
+        "assets": [
+          {
+            "name": "NikonFlow-5.0.0-linux.12-portable.run",
+            "size": 2199653,
+            "download_count": 1,
+            "browser_download_url": "https://github.com/linxibuyanwu-droid/nikon-flow-linux-arm64/releases/download/v5.0.0-linux.12/NikonFlow-5.0.0-linux.12-portable.run",
+            "updated_at": "2026-12-24T10:52:59Z",
+            "digest": "sha256:cde68c78075b57829a6bcff1fc4776821659cce6f6ec26ee6bd9c1e4c719ed07"
+          }
+        ]
+      }
+    },
+    {
+      "name": "nikon-flow-flexible-color",
+      "full_name": "linxibuyanwu-droid/nikon-flow-flexible-color",
+      "title": "Nikon Flow 灵活色彩（Windows V5）",
+      "category": "桌面显影与桥接",
+      "description": "Nikon Flow 灵活色彩（Windows V5）— 尼康 Z 系列 RAW / .NP3 显影工作台与跨端桥接服务",
+      "html_url": "https://github.com/linxibuyanwu-droid/nikon-flow-flexible-color",
+      "pushed_at": "2026-12-24T15:31:19Z",
+      "stargazers_count": 1,
+      "default_branch": "main",
+      "source_zip_url": "https://github.com/linxibuyanwu-droid/nikon-flow-flexible-color/archive/refs/heads/main.zip",
+      "latest_release": null
+    },
+    {
+      "name": "nikon-flow-z30-lvp-bridge",
+      "full_name": "linxibuyanwu-droid/nikon-flow-z30-lvp-bridge",
+      "title": "Nikon Flow Z30 WL.PATCH 叠加补丁",
+      "category": "Z30 相机端扩展",
+      "description": "Nikon Flow Z30 WL.PATCH 叠加补丁 — 面向 Wonder Lantern Z30 的零侵入实况/预设 PTP 扩展工具",
+      "html_url": "https://github.com/linxibuyanwu-droid/nikon-flow-z30-lvp-bridge",
+      "pushed_at": "2026-12-24T10:52:26Z",
+      "stargazers_count": 0,
+      "default_branch": "main",
+      "source_zip_url": "https://github.com/linxibuyanwu-droid/nikon-flow-z30-lvp-bridge/archive/refs/heads/main.zip",
+      "latest_release": null
+    }
+  ]
+}

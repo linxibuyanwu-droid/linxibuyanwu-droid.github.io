@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nikon Flow 下载中心 · 发布聚合页</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #18202c;
+      --muted: #5f6c7b;
+      --border: #e3e8ef;
+      --accent: #d97706;
+      --accent-soft: #fef3c7;
+      --accent-ink: #92400e;
+      --btn-bg: #18202c;
+      --btn-ink: #ffffff;
+      --ok: #059669;
+      --code-bg: #f1f5f9;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0e1116;
+        --card: #161b22;
+        --text: #e6edf3;
+        --muted: #9aa6b2;
+        --border: #2a313b;
+        --accent: #f59e0b;
+        --accent-soft: rgba(245, 158, 11, 0.14);
+        --accent-ink: #fbbf24;
+        --btn-bg: #f59e0b;
+        --btn-ink: #111827;
+        --ok: #34d399;
+        --code-bg: #0d1117;
+        --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    .wrap { max-width: 1020px; margin: 0 auto; padding: 28px 18px 56px; }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+    h1 { margin: 0; font-size: 28px; letter-spacing: -0.02em; }
+    .subtitle { margin: 6px 0 0; color: var(--muted); font-size: 14px; }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+    .toolbar label { font-size: 13px; color: var(--muted); font-weight: 600; }
+    select, .mini-btn {
+      font: inherit;
+      font-size: 13px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--code-bg);
+      color: var(--text);
+      cursor: pointer;
+    }
+    .meta-right { margin-left: auto; font-size: 12px; color: var(--muted); }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .cat {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-ink);
+      margin-bottom: 6px;
+    }
+    .card h2 { margin: 0; font-size: 18px; line-height: 1.3; }
+    .desc { margin: 0; font-size: 13px; color: var(--muted); }
+    .badge {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 8px;
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    .badge.ok { color: var(--ok); }
+    .notes {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      white-space: pre-wrap;
+      color: var(--muted);
+      max-height: 130px;
+      overflow: auto;
+    }
+    .assets { display: flex; flex-direction: column; gap: 8px; margin-top: auto; }
+    .asset-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--code-bg);
+    }
+    .asset-info { min-width: 0; flex: 1; }
+    .asset-name { font-size: 13px; font-weight: 600; word-break: break-all; }
+    .asset-meta { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+    .digest {
+      margin-top: 4px;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 11px;
+      color: var(--muted);
+      word-break: break-all;
+      cursor: pointer;
+    }
+    .digest:hover { color: var(--accent); }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    a.btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 13px;
+      border-radius: 9px;
+      border: 1px solid transparent;
+      transition: opacity 0.15s ease;
+    }
+    a.btn:hover { opacity: 0.88; }
+    a.btn-primary { background: var(--btn-bg); color: var(--btn-ink); }
+    a.btn-ghost {
+      background: transparent;
+      color: var(--text);
+      border-color: var(--border);
+    }
+    .notice {
+      margin-top: 22px;
+      font-size: 12.5px;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+    }
+    .notice a { color: var(--accent); text-decoration: none; }
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #111827;
+      color: #ffffff;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>Nikon Flow 下载中心</h1>
+        <p class="subtitle">聚合安卓客户端、Linux ARM64 服务端、Windows 灵活色彩 V5 与 Z30 补丁模块的最新状态与 Release 下载</p>
+      </div>
+      <a class="btn btn-ghost" href="https://github.com/linxibuyanwu-droid" target="_blank" rel="noopener">GitHub 主页 ↗</a>
+    </header>
+
+    <div class="toolbar">
+      <label for="mirror">下载线路</label>
+      <select id="mirror"></select>
+      <button class="mini-btn" id="refreshBtn" type="button">刷新状态</button>
+      <span class="meta-right" id="updatedAt">正在加载 latest.json…</span>
+    </div>
+
+    <main class="grid" id="grid"></main>
+
+    <div class="notice">
+      <strong>说明：</strong>本页面由 GitHub Pages 托管，状态清单 <code>latest.json</code> 由 GitHub Actions 每小时自动更新（避免浏览器触发 API 限流）。国内用户默认使用加速镜像前缀下载；若某个节点临时失效，请在上方切换其他线路或选择「GitHub 直连」。<br>
+      <strong>合规声明：</strong>所有公开仓库与 Release 均不包含 Nikon 官方商业 SDK、原厂固件（如 <code>Z_30_0120.bin</code>）、私钥或受版权保护的 <code>.NP3</code> 云创滤镜原件；Android 版为闭源发布，仅提供已签名 APK 与校验值。
+    </div>
+  </div>
+  <div class="toast" id="toast">已复制 SHA-256</div>
+
+  <script>
+    const MIRRORS = [
+      { id: "ghproxyorg", name: "gh-proxy.org（推荐）", prefix: "https://gh-proxy.org/" },
+      { id: "ghproxyhk",  name: "hk.gh-proxy.org（香港）", prefix: "https://hk.gh-proxy.org/" },
+      { id: "ghproxyeo",  name: "edgeone.gh-proxy.org（EdgeOne）", prefix: "https://edgeone.gh-proxy.org/" },
+      { id: "ghproxycdn", name: "cdn.gh-proxy.org（CDN）", prefix: "https://cdn.gh-proxy.org/" },
+      { id: "ghfast",     name: "ghfast.top", prefix: "https://ghfast.top/" },
+      { id: "ghproxynet", name: "ghproxy.net", prefix: "https://ghproxy.net/" },
+      { id: "direct",     name: "GitHub 直连（海外 / VPN）", prefix: "" }
+    ];
+
+    const FALLBACK_TITLES = {
+      "nikon-flow-android": { title: "Nikon Flow 安卓版（闭源发布）", category: "Android 客户端" },
+      "nikon-flow-linux-arm64": { title: "Nikon Flow 灵活色彩 Linux ARM64 服务端", category: "ARM64 服务端" },
+      "nikon-flow-flexible-color": { title: "Nikon Flow 灵活色彩（Windows V5）", category: "桌面显影与桥接" },
+      "nikon-flow-z30-lvp-bridge": { title: "Nikon Flow Z30 WL.PATCH 叠加补丁", category: "Z30 相机端扩展" }
+    };
+
+    const mirrorSelect = document.getElementById("mirror");
+    const grid = document.getElementById("grid");
+    const updatedAt = document.getElementById("updatedAt");
+    const toast = document.getElementById("toast");
+
+    MIRRORS.forEach(m => {
+      const opt = document.createElement("option");
+      opt.value = m.id;
+      opt.textContent = m.name;
+      mirrorSelect.appendChild(opt);
+    });
+    const savedMirror = localStorage.getItem("nf_mirror");
+    if (savedMirror && MIRRORS.some(m => m.id === savedMirror)) {
+      mirrorSelect.value = savedMirror;
+    }
+
+    let currentManifest = null;
+
+    function activePrefix() {
+      const found = MIRRORS.find(m => m.id === mirrorSelect.value);
+      return found ? found.prefix : "";
+    }
+
+    function proxied(url) {
+      if (!url) return "#";
+      const p = activePrefix();
+      return p && url.startsWith("https://github.com/") ? p + url : url;
+    }
+
+    function fmtSize(bytes) {
+      if (!bytes || bytes <= 0) return "";
+      if (bytes >= 1024 * 1024) return (bytes / (1024 * 1024)).toFixed(2) + " MB";
+      return (bytes / 1024).toFixed(1) + " KB";
+    }
+
+    function fmtDate(iso) {
+      if (!iso) return "未知";
+      const d = new Date(iso);
+      if (Number.isNaN(d.getTime())) return iso;
+      return d.toLocaleString("zh-CN", { hour12: false });
+    }
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 1600);
+    }
+
+    function render(data) {
+      grid.innerHTML = "";
+      updatedAt.textContent = "清单更新：" + fmtDate(data.generated_at);
+
+      (data.repos || []).forEach(repo => {
+        const meta = FALLBACK_TITLES[repo.name] || {};
+        const rel = repo.latest_release;
+        const card = document.createElement("section");
+        card.className = "card";
+
+        const head = document.createElement("div");
+        head.className = "card-head";
+        const left = document.createElement("div");
+        const cat = document.createElement("div");
+        cat.className = "cat";
+        cat.textContent = repo.category || meta.category || "项目";
+        const h2 = document.createElement("h2");
+        h2.textContent = repo.title || meta.title || repo.name;
+        left.append(cat, h2);
+
+        const badge = document.createElement("span");
+        badge.className = "badge" + (rel ? " ok" : "");
+        badge.textContent = rel ? rel.tag_name : "仅源码";
+        head.append(left, badge);
+
+        const desc = document.createElement("p");
+        desc.className = "desc";
+        desc.textContent = (repo.description || "") + " · 最近更新 " + fmtDate(repo.pushed_at);
+
+        card.append(head, desc);
+
+        if (rel && rel.body) {
+          const notes = document.createElement("div");
+          notes.className = "notes";
+          notes.textContent = rel.body.trim();
+          card.appendChild(notes);
+        }
+
+        const assetsBox = document.createElement("div");
+        assetsBox.className = "assets";
+
+        if (rel && rel.assets && rel.assets.length > 0) {
+          rel.assets.forEach(a => {
+            const row = document.createElement("div");
+            row.className = "asset-row";
+
+            const info = document.createElement("div");
+            info.className = "asset-info";
+            const nm = document.createElement("div");
+            nm.className = "asset-name";
+            nm.textContent = a.name;
+            const mt = document.createElement("div");
+            mt.className = "asset-meta";
+            mt.textContent = `${fmtSize(a.size)} · 下载 ${a.download_count ?? 0} 次 · 发布 ${fmtDate(rel.published_at)}`;
+            info.append(nm, mt);
+
+            if (a.digest) {
+              const dg = document.createElement("div");
+              dg.className = "digest";
+              const sha = a.digest.replace(/^sha256:/i, "");
+              dg.textContent = "SHA-256: " + sha + "（点击复制）";
+              dg.addEventListener("click", async () => {
+                try {
+                  await navigator.clipboard.writeText(sha);
+                  showToast("已复制 SHA-256");
+                } catch {
+                  showToast("复制失败，请手动选取");
+                }
+              });
+              info.appendChild(dg);
+            }
+
+            const acts = document.createElement("div");
+            acts.className = "actions";
+            const dl = document.createElement("a");
+            dl.className = "btn btn-primary";
+            dl.href = proxied(a.browser_download_url);
+            dl.target = "_blank";
+            dl.rel = "noopener";
+            dl.textContent = activePrefix() ? "加速下载" : "直连下载";
+            acts.appendChild(dl);
+
+            row.append(info, acts);
+            assetsBox.appendChild(row);
+          });
+        } else {
+          const zipUrl = repo.source_zip_url || `https://github.com/${repo.full_name}/archive/refs/heads/${repo.default_branch || "main"}.zip`;
+          const acts = document.createElement("div");
+          acts.className = "actions";
+          const zipBtn = document.createElement("a");
+          zipBtn.className = "btn btn-primary";
+          zipBtn.href = proxied(zipUrl);
+          zipBtn.target = "_blank";
+          zipBtn.rel = "noopener";
+          zipBtn.textContent = activePrefix() ? "加速下载源码 ZIP" : "下载源码 ZIP";
+          acts.appendChild(zipBtn);
+          assetsBox.appendChild(acts);
+        }
+
+        const footerActs = document.createElement("div");
+        footerActs.className = "actions";
+        const repoLink = document.createElement("a");
+        repoLink.className = "btn btn-ghost";
+        repoLink.href = repo.html_url;
+        repoLink.target = "_blank";
+        repoLink.rel = "noopener";
+        repoLink.textContent = "查看仓库";
+        footerActs.appendChild(repoLink);
+
+        if (rel && rel.html_url) {
+          const relLink = document.createElement("a");
+          relLink.className = "btn btn-ghost";
+          relLink.href = rel.html_url;
+          relLink.target = "_blank";
+          relLink.rel = "noopener";
+          relLink.textContent = "Release 页面";
+          footerActs.appendChild(relLink);
+        }
+
+        assetsBox.appendChild(footerActs);
+        card.appendChild(assetsBox);
+        grid.appendChild(card);
+      });
+    }
+
+    async function loadManifest() {
+      updatedAt.textContent = "正在拉取 latest.json…";
+      try {
+        const res = await fetch("./latest.json?t=" + Date.now(), { cache: "no-store" });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        currentManifest = await res.json();
+        render(currentManifest);
+      } catch (err) {
+        updatedAt.textContent = "加载失败：" + err.message;
+      }
+    }
+
+    mirrorSelect.addEventListener("change", () => {
+      localStorage.setItem("nf_mirror", mirrorSelect.value);
+      if (currentManifest) render(currentManifest);
+    });
+    document.getElementById("refreshBtn").addEventListener("click", loadManifest);
+    loadManifest();
+  </script>
+</body>
+</html>
