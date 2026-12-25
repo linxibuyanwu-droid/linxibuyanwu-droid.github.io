@@ -318,6 +318,35 @@
     .md a:hover { text-decoration: underline; }
     .md hr { border: 0; border-top: 1px solid var(--border); margin: 1.4em 0; }
     .md-empty { color: var(--muted); padding: 24px 0; text-align: center; }
+    .hist-item {
+      border: 1px solid var(--border);
+      background: var(--code-bg);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+    .hist-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .hist-title { font-size: 15px; font-weight: 700; color: var(--text); }
+    .hist-meta { font-size: 12px; color: var(--muted); }
+    .hist-tag {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 7px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--ok);
+    }
+    .hist-tag.pre { color: var(--accent-ink); background: var(--accent-soft); border-color: transparent; }
+    .hist-assets { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+    .hist-notes { margin: 8px 0 0; padding: 10px 12px; background: var(--card); border: 1px solid var(--border); border-radius: 8px; font-size: 13px; }
     .assets { display: flex; flex-direction: column; gap: 10px; }
     .asset-row {
       display: flex;
@@ -443,7 +472,7 @@
       <div class="guide-grid">
         <div class="guide-item">
           <strong>1. Windows 灵活色彩 V5</strong>
-          下载并解压 <code>-oss.zip</code> → 双击 <code>NikonFlow-FlexibleColor.exe</code> 启动 → 在 <b>「日志与设置 → 选择 SDK 并验证 RAW」</b> 中直接导入你准备的 Nikon 官方 SDK 目录（官方申请：<a href="https://sdk.nikonimaging.com/apply/" target="_blank" rel="noopener">sdk.nikonimaging.com</a>）。<code>.NP3</code> 滤镜可直接拖入软件使用。
+          下载并解压 <code>-oss.zip</code> → 双击 <code>NikonFlow-FlexibleColor.exe</code> 启动 → 在 <b>「日志与设置 → 选择 SDK 并验证 RAW」</b> 中直接导入你准备的 Nikon 官方 SDK 目录（官方申请：<a href="https://sdk.nikonimaging.com/apply/" target="_blank" rel="noopener">sdk.nikonimaging.com</a>）。<code>.NP3</code> 滤镜支持软件内在线拉取云创档案，也可直接拖入使用。
         </div>
         <div class="guide-item">
           <strong>2. Android 主包与功能包</strong>
@@ -629,12 +658,18 @@
           out.push("<ul>" + items.join("") + "</ul>");
           continue;
         }
-        // Ordered list
+        // Ordered list (supports nested indented bullets without resetting numbering)
         if (/^\s*\d+\.\s+/.test(line)) {
           const items = [];
           while (i < lines.length && /^\s*\d+\.\s+/.test(lines[i])) {
-            items.push(`<li>${inlineMd(escapeHtml(lines[i].replace(/^\s*\d+\.\s+/, "")))}</li>`);
+            const headText = inlineMd(escapeHtml(lines[i].replace(/^\s*\d+\.\s+/, "")));
             i++;
+            const sub = [];
+            while (i < lines.length && /^\s{2,}[-*]\s+/.test(lines[i])) {
+              sub.push(`<li>${inlineMd(escapeHtml(lines[i].replace(/^\s+[-*]\s+/, "")))}</li>`);
+              i++;
+            }
+            items.push(`<li>${headText}${sub.length ? "<ul>" + sub.join("") + "</ul>" : ""}</li>`);
           }
           out.push("<ol>" + items.join("") + "</ol>");
           continue;
@@ -664,21 +699,120 @@
     const docFullscreenBtn = document.getElementById("docFullscreenBtn");
     const docCloseBtn = document.getElementById("docCloseBtn");
 
+    function buildAssetRow(a, publishedAt) {
+      const row = document.createElement("div");
+      row.className = "asset-row";
+
+      const info = document.createElement("div");
+      info.className = "asset-info";
+      const nm = document.createElement("div");
+      nm.className = "asset-name";
+      nm.textContent = a.name;
+      const mt = document.createElement("div");
+      mt.className = "asset-meta";
+      mt.textContent = `${fmtSize(a.size)} · 下载 ${a.download_count ?? 0} 次 · 发布 ${fmtDate(publishedAt)}`;
+      info.append(nm, mt);
+
+      if (a.digest) {
+        const dg = document.createElement("div");
+        dg.className = "digest";
+        const sha = a.digest.replace(/^sha256:/i, "");
+        dg.textContent = "SHA-256: " + shortSha(sha) + " · 点击复制";
+        dg.title = "点击复制完整 SHA-256：\n" + sha;
+        dg.addEventListener("click", async () => {
+          try {
+            await navigator.clipboard.writeText(sha);
+            showToast("已复制 SHA-256");
+          } catch {
+            showToast("复制失败，请手动选取");
+          }
+        });
+        info.appendChild(dg);
+      }
+
+      const acts = document.createElement("div");
+      acts.className = "actions";
+      const dl = document.createElement("a");
+      dl.className = "btn btn-primary";
+      dl.href = proxied(a.browser_download_url);
+      dl.target = "_blank";
+      dl.rel = "noopener";
+      dl.textContent = activePrefix() ? "加速下载" : "直连下载";
+      acts.appendChild(dl);
+
+      row.append(info, acts);
+      return row;
+    }
+
+    function renderHistoryDom(repo) {
+      const wrap = document.createElement("div");
+      const list = repo.releases || (repo.latest_release ? [repo.latest_release] : []);
+      if (!list.length) {
+        wrap.innerHTML = '<p class="md-empty">该仓库暂无历史 Release</p>';
+        return wrap;
+      }
+      list.forEach(r => {
+        const item = document.createElement("div");
+        item.className = "hist-item";
+
+        const head = document.createElement("div");
+        head.className = "hist-head";
+        const left = document.createElement("div");
+        const title = document.createElement("div");
+        title.className = "hist-title";
+        title.textContent = r.name || r.tag_name;
+        const meta = document.createElement("div");
+        meta.className = "hist-meta";
+        meta.textContent = `发布时间：${fmtDate(r.published_at)}`;
+        left.append(title, meta);
+
+        const tag = document.createElement("span");
+        tag.className = "hist-tag" + (r.prerelease ? " pre" : "");
+        tag.textContent = r.prerelease ? `${r.tag_name} · 预发布` : r.tag_name;
+        head.append(left, tag);
+        item.appendChild(head);
+
+        if (r.body && r.body.trim()) {
+          const notes = document.createElement("div");
+          notes.className = "hist-notes md";
+          notes.innerHTML = renderMarkdown(r.body);
+          item.appendChild(notes);
+        }
+
+        if (r.assets && r.assets.length) {
+          const ab = document.createElement("div");
+          ab.className = "hist-assets";
+          r.assets.forEach(a => ab.appendChild(buildAssetRow(a, r.published_at)));
+          item.appendChild(ab);
+        }
+
+        wrap.appendChild(item);
+      });
+      return wrap;
+    }
+
     function openDocModal(repo, initialTab) {
       const rel = repo.latest_release;
       const hasReadme = Boolean(repo.readme_md && repo.readme_md.trim());
       const hasNotes = Boolean(rel && rel.body && rel.body.trim());
+      const histCount = (repo.releases || []).length;
       docTitle.textContent = repo.title || repo.name;
       docTabs.innerHTML = "";
 
       const tabs = [];
-      if (hasReadme) tabs.push({ id: "readme", label: "使用说明 (README)", md: repo.readme_md, url: repo.html_url });
-      if (hasNotes) tabs.push({ id: "release", label: "更新说明 (" + rel.tag_name + ")", md: rel.body, url: rel.html_url || repo.html_url });
-      if (!tabs.length) tabs.push({ id: "empty", label: "说明", md: "", url: repo.html_url });
+      if (hasReadme) tabs.push({ id: "readme", label: "使用说明 (README)", type: "md", md: repo.readme_md, url: repo.html_url });
+      if (hasNotes) tabs.push({ id: "release", label: "更新说明 (" + rel.tag_name + ")", type: "md", md: rel.body, url: rel.html_url || repo.html_url });
+      if (histCount > 0) tabs.push({ id: "history", label: `历史版本 (${histCount})`, type: "history", url: `https://github.com/${repo.full_name}/releases` });
+      if (!tabs.length) tabs.push({ id: "empty", label: "说明", type: "md", md: "", url: repo.html_url });
 
       const activate = id => {
         const t = tabs.find(x => x.id === id) || tabs[0];
-        docContent.innerHTML = renderMarkdown(t.md);
+        docContent.innerHTML = "";
+        if (t.type === "history") {
+          docContent.appendChild(renderHistoryDom(repo));
+        } else {
+          docContent.innerHTML = renderMarkdown(t.md);
+        }
         docGithubLink.href = t.url;
         docTabs.querySelectorAll("button").forEach(b => b.classList.toggle("active", b.dataset.tab === t.id));
         docModal.querySelector(".modal-body").scrollTop = 0;
@@ -774,50 +908,7 @@
         assetsBox.className = "assets";
 
         if (rel && rel.assets && rel.assets.length > 0) {
-          rel.assets.forEach(a => {
-            const row = document.createElement("div");
-            row.className = "asset-row";
-
-            const info = document.createElement("div");
-            info.className = "asset-info";
-            const nm = document.createElement("div");
-            nm.className = "asset-name";
-            nm.textContent = a.name;
-            const mt = document.createElement("div");
-            mt.className = "asset-meta";
-            mt.textContent = `${fmtSize(a.size)} · 下载 ${a.download_count ?? 0} 次 · 发布 ${fmtDate(rel.published_at)}`;
-            info.append(nm, mt);
-
-            if (a.digest) {
-              const dg = document.createElement("div");
-              dg.className = "digest";
-              const sha = a.digest.replace(/^sha256:/i, "");
-              dg.textContent = "SHA-256: " + shortSha(sha) + " · 点击复制";
-              dg.title = "点击复制完整 SHA-256：\n" + sha;
-              dg.addEventListener("click", async () => {
-                try {
-                  await navigator.clipboard.writeText(sha);
-                  showToast("已复制 SHA-256");
-                } catch {
-                  showToast("复制失败，请手动选取");
-                }
-              });
-              info.appendChild(dg);
-            }
-
-            const acts = document.createElement("div");
-            acts.className = "actions";
-            const dl = document.createElement("a");
-            dl.className = "btn btn-primary";
-            dl.href = proxied(a.browser_download_url);
-            dl.target = "_blank";
-            dl.rel = "noopener";
-            dl.textContent = activePrefix() ? "加速下载" : "直连下载";
-            acts.appendChild(dl);
-
-            row.append(info, acts);
-            assetsBox.appendChild(row);
-          });
+          rel.assets.forEach(a => assetsBox.appendChild(buildAssetRow(a, rel.published_at)));
         } else {
           const zipUrl = repo.source_zip_url || `https://github.com/${repo.full_name}/archive/refs/heads/${repo.default_branch || "main"}.zip`;
           const acts = document.createElement("div");
@@ -841,6 +932,14 @@
           readmeBtn.textContent = "📖 使用说明";
           readmeBtn.addEventListener("click", () => openDocModal(repo, "readme"));
           footerActs.appendChild(readmeBtn);
+        }
+        if ((repo.releases || []).length > 0) {
+          const histBtn = document.createElement("button");
+          histBtn.type = "button";
+          histBtn.className = "btn";
+          histBtn.textContent = `🕒 历史版本 (${repo.releases.length})`;
+          histBtn.addEventListener("click", () => openDocModal(repo, "history"));
+          footerActs.appendChild(histBtn);
         }
         const repoLink = document.createElement("a");
         repoLink.className = "btn btn-ghost";
