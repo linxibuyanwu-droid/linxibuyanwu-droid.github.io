@@ -1,6 +1,6 @@
 {
   "owner": "linxibuyanwu-droid",
-  "generated_at": "2026-12-25T19:06:22Z",
+  "generated_at": "2026-12-25T19:12:12Z",
   "repos": [
     {
       "name": "nikon-flow-android",
@@ -111,38 +111,64 @@
       "category": "桌面显影与桥接",
       "description": "Nikon Flow 灵活色彩（Windows V5）— 尼康 Z 系列 RAW / .NP3 显影工作台与跨端桥接服务",
       "html_url": "https://github.com/linxibuyanwu-droid/nikon-flow-flexible-color",
-      "pushed_at": "2026-12-25T19:03:12Z",
+      "pushed_at": "2026-12-25T19:11:25Z",
       "stargazers_count": 1,
       "default_branch": "main",
       "source_zip_url": "https://github.com/linxibuyanwu-droid/nikon-flow-flexible-color/archive/refs/heads/main.zip",
-      "readme_md": "# Nikon Flow - 灵活色彩（Windows V5） / Nikon Flow Flexible Color\n\n面向尼康 Z 系列相机（以 **Nikon Z30** 为主要实测机型）的桌面端 **RAW / `.NP3` 灵活色彩显影工作台与跨端桥接服务**（Electron + Node.js HTTPS + 独立 x64 C++ Nikon Image SDK Worker 架构，当前版本 **`v5.0.0-preview.38`**）。\n\n> ⚠️ **版权与合规声明**  \n> 本仓库与 Release **仅包含开源代码与纯净便携程序包（不含商业组件）**，**不包含**：\n> 1. **Nikon 官方商业 Image SDK（`1.47.0.3000`）** 及其 `Profiles/` 色彩配置文件；\n> 2. **基于官方 SDK 编译的 `sdk-worker.exe`**；\n> 3. **受版权保护的 `.NP3` / `.NCP` 云创滤镜原件**与派生运行时。\n\n---\n\n## 一、下载即用 · 3 步快速上手（普通用户看这里）\n\n如果你只是下载成品来使用，**不需要安装 Node.js 或 Visual Studio**，只需 3 步：\n\n### 第 1 步：下载并解压便携版\n从本仓库 [Releases](https://github.com/linxibuyanwu-droid/nikon-flow-flexible-color/releases)（或 [Nikon Flow 下载中心](https://linxibuyanwu-droid.github.io/)）下载 **`NikonFlow-FlexibleColor-v5.0.0-preview.38-win-x64-oss.zip`** 并完整解压到本地文件夹（**不要**在压缩包里直接双击运行）。\n\n### 第 2 步：启动程序\n双击解压目录里的 **`NikonFlow-FlexibleColor.exe`**（若被拦截或想看日志，双击 **`启动 Nikon Flow-灵活色彩.cmd`**）。\n\n### 第 3 步：在软件内导入 SDK 与滤镜\n1. **导入 Nikon 官方 SDK（必须，只需一次）**：\n   - 如尚未获取官方 SDK，请先前往尼康官网申请下载 **NEF / NRW Image SDK `1.47.0.3000`（Windows x64）**：[https://sdk.nikonimaging.com/apply/](https://sdk.nikonimaging.com/apply/)；\n   - 打开软件 → 进入 **「日志与设置」→「选择 SDK 并验证 RAW」**，直接选择你准备好的 **SDK 运行目录（含 `Bin/x64/Release/` 与 `Profiles/`）** 即可完成导入与校验；\n   - 随后选一张本地 `.NEF` / `.NRW` 测试显影是否正常（*若你只有官网原始 SDK 包而缺少 `sdk-worker.exe`，请看下方第二节第 2 步编译生成*）。\n2. **获取与导入 `.NP3` 灵活色彩滤镜（两种方式）**：\n   - **在线拉取云创配方**：软件内置 `CloudArchive` 同步模块（支持从公开云创档案与 `imagingcloud.nikon.com.cn` 拉取 `.NP3` 配方并核验 SHA-256），可在软件内手动触发同步，无需仓库预置 `.NP3` 原件；\n   - **本地手动导入**：也可直接把你的 `.NP3` / `.NCP` 滤镜文件**拖进软件主窗 / 悬浮窗**即可使用。\n3. **连接手机端 Nikon Flow（可选）**：\n   - 确保电脑和手机在同一局域网 → 在手机端扫码或输入六位配对码，即可实现 RAW 自动上传显影与返图闭环。\n\n> **小提示**：所有运行数据都保存在程序旁边的 `NikonFlowData\\` 目录中；后续升级新版时，只要保留原来的 `NikonFlowData\\` 和 SDK 目录即可。\n\n---\n\n## 二、开发者指南：从源码运行与编译 `sdk-worker.exe`\n\n### 1. 环境准备（Windows x64）\n\n| 组件 | 要求 |\n| --- | --- |\n| 操作系统 | Windows 10 / 11（64 位 x64） |\n| Node.js | 建议 Node.js 20+（含 `npm`） |\n| C++ 编译工具链 | **Visual Studio 2022 Build Tools**（勾选「使用 C++ 的桌面开发」，提供 `vcvars64.bat` 与 `cl.exe`） |\n| Nikon 官方 SDK | **NEF / NRW Image SDK `1.47.0.3000`**（Windows x64 版，官网申请：[sdk.nikonimaging.com/apply](https://sdk.nikonimaging.com/apply/)） |\n\n解压官方 SDK（假设为 `D:\\NikonSDK\\Win`），确认包含：\n- `Include\\Nkfl_Interface.h`\n- `Bin\\x64\\Release\\` 下的 7 个原厂文件：`NkImgSDK.dll`、`Elm.dll`、`Elm.nlf`、`tbb.dll`、`tbbmalloc.dll`、`RCSigProc.dll`、`prm.bin`\n- `Profiles\\`（已验证版含 **25 个官方色彩配置文件**，含 `NKsRGB.icm`）\n\n> `scripts/build-sdk-worker.ps1` 会自动校验 `NkImgSDK.dll`、`Elm.dll`、`RCSigProc.dll` 的 Nikon 官方 Authenticode 数字签名。\n\n### 2. 编译 `sdk-worker.exe` 生成完整 `sdk-runtime` 目录\n\n```powershell\npowershell -ExecutionPolicy Bypass -File scripts/build-sdk-worker.ps1 `\n  -SdkWinRoot \"D:\\NikonSDK\\Win\" `\n  -Output \"E:\\Software\\nikonapp\\08-Tools\\.tmp\\sdk-runtime\"\n```\n\n> 默认校验 `-Output` 位于 `E:\\Software\\nikonapp\\08-Tools\\.tmp\\` 下且必须是尚不存在的新目录；在其他盘符开发时请按需调整脚本第 7–12 行的路径校验。\n\n编译产物结构如下（**同时可直接拷贝至 [Linux ARM64 服务端](https://github.com/linxibuyanwu-droid/nikon-flow-linux-arm64) 的 `/data/nikonflow/sdk/` 复用**）：\n\n```text\nsdk-runtime/\n├── Bin/x64/Release/\n│   ├── NkImgSDK.dll\n│   ├── Elm.dll\n│   ├── Elm.nlf\n│   ├── tbb.dll\n│   ├── tbbmalloc.dll\n│   ├── RCSigProc.dll\n│   ├── prm.bin\n│   └── sdk-worker.exe       ← 本步骤编译生成\n├── Profiles/\n│   ├── NKsRGB.icm\n│   └── （其余 24 个官方 Profiles 原文件）\n└── sdk-runtime-build.json\n```\n\n### 3. 安装依赖、启动与测试\n\n```powershell\nnpm install\nnpm start\nnpm test\n```\n\n> 完整细节与校验边界见 [docs/SDK_VALIDATION.md](docs/SDK_VALIDATION.md)。`scripts/package.ps1` 默认校验本地非公开资源目录，二次开发建议直接 `npm start`。\n\n---\n\n## 三、主要功能与目录结构\n\n- **跨端色彩桥接**：配合 [Android 版 Nikon Flow](https://github.com/linxibuyanwu-droid/nikon-flow-android) 实现局域网 HTTPS 分块上传、自动配对、任务调度与显影返图。\n- **RAW / `.NP3` 显影工作台**：支持多文件拖入、受管副本库、模糊搜索、配方锁定与成品编码导出。\n- **高还原度 UDC 曲线域**：含 `978 B` UDC 曲线的 `.NP3` 在 `desktop/exporter.cjs` 中切换至 **`Rec.601 Y` 亮度域叠加**（`applyUdcLuma601Lut16`），保持 `Cb`/`Cr` 色度分量不被暗部黑位抬升歪曲。\n\n| 目录 / 文件 | 说明 |\n| --- | --- |\n| `desktop/` | Electron 主进程、HTTPS 桥接服务、`.NP3` 解析与导出逻辑 |\n| `native/` | x64 C++ Nikon Image SDK Worker 源码（`sdk-worker.cpp`） |\n| `scripts/` | `build-sdk-worker.ps1`、打包与回归工具脚本 |\n| `tests/` | 单元测试与集成测试 |\n| `docs/` | SDK 验证、UDC 可行性、桥接协议与更新记录 |\n| `resources/` | 桥接协议与接口文档（见 `resources/bridge-pack/bridge/`） |\n",
+      "readme_md": "# Nikon Flow - 灵活色彩（Windows V5） / Nikon Flow Flexible Color\n\n面向尼康 Z 系列相机（以 **Nikon Z30** 为主要实测机型）的桌面端 **RAW / `.NP3` 灵活色彩显影工作台与跨端桥接服务**（Electron + Node.js HTTPS + 独立 x64 C++ Nikon Image SDK Worker 架构，当前版本 **`v5.0.0-preview.40`**）。\n\n> ⚠️ **版权与合规声明**  \n> 本仓库与 Release **仅包含开源代码与纯净便携程序包（不含商业组件）**，**不包含**：\n> 1. **Nikon 官方商业 Image SDK（`1.47.0.3000`）** 及其 `Profiles/` 色彩配置文件；\n> 2. **基于官方 SDK 编译的 `sdk-worker.exe`**；\n> 3. **受版权保护的 `.NP3` / `.NCP` 云创滤镜原件**与派生运行时。\n\n---\n\n## 一、下载即用 · 3 步快速上手（普通用户看这里）\n\n如果你只是下载成品来使用，**不需要安装 Node.js 或 Visual Studio**，只需 3 步：\n\n### 第 1 步：下载并解压便携版\n从本仓库 [Releases](https://github.com/linxibuyanwu-droid/nikon-flow-flexible-color/releases)（或 [Nikon Flow 下载中心](https://linxibuyanwu-droid.github.io/)）下载 **`NikonFlow-FlexibleColor-v5.0.0-preview.40-win-x64-oss.zip`** 并完整解压到本地文件夹（**不要**在压缩包里直接双击运行）。\n\n### 第 2 步：启动程序\n双击解压目录里的 **`NikonFlow-FlexibleColor.exe`**（若被拦截或想看日志，双击 **`启动 Nikon Flow-灵活色彩.cmd`**）。\n\n### 第 3 步：在软件内导入 SDK 与滤镜\n1. **导入 Nikon 官方 SDK（必须，只需一次）**：\n   - 如尚未获取官方 SDK，请先前往尼康官网申请下载 **NEF / NRW Image SDK `1.47.0.3000`（Windows x64）**：[https://sdk.nikonimaging.com/apply/](https://sdk.nikonimaging.com/apply/)；\n   - 打开软件 → 进入 **「日志与设置」→「选择 SDK 并验证 RAW」**，直接选择你准备好的 **SDK 运行目录（含 `Bin/x64/Release/` 与 `Profiles/`）** 即可完成导入与校验；\n   - 随后选一张本地 `.NEF` / `.NRW` 测试显影是否正常（*若你只有官网原始 SDK 包而缺少 `sdk-worker.exe`，请看下方第二节第 2 步编译生成*）。\n2. **获取与导入 `.NP3` 灵活色彩滤镜（两种方式）**：\n   - **在线拉取云创配方**：软件内置 `CloudArchive` 同步模块（支持从公开云创档案与 `imagingcloud.nikon.com.cn` 拉取 `.NP3` 配方并核验 SHA-256），可在软件内手动触发同步，无需仓库预置 `.NP3` 原件；\n   - **本地手动导入**：也可直接把你的 `.NP3` / `.NCP` 滤镜文件**拖进软件主窗 / 悬浮窗**即可使用。\n3. **连接手机端 Nikon Flow（可选）**：\n   - 确保电脑和手机在同一局域网 → 在手机端扫码或输入六位配对码，即可实现 RAW 自动上传显影与返图闭环。\n\n> **小提示**：所有运行数据都保存在程序旁边的 `NikonFlowData\\` 目录中；后续升级新版时，只要保留原来的 `NikonFlowData\\` 和 SDK 目录即可。\n\n---\n\n## 二、开发者指南：从源码运行与编译 `sdk-worker.exe`\n\n### 1. 环境准备（Windows x64）\n\n| 组件 | 要求 |\n| --- | --- |\n| 操作系统 | Windows 10 / 11（64 位 x64） |\n| Node.js | 建议 Node.js 20+（含 `npm`） |\n| C++ 编译工具链 | **Visual Studio 2022 Build Tools**（勾选「使用 C++ 的桌面开发」，提供 `vcvars64.bat` 与 `cl.exe`） |\n| Nikon 官方 SDK | **NEF / NRW Image SDK `1.47.0.3000`**（Windows x64 版，官网申请：[sdk.nikonimaging.com/apply](https://sdk.nikonimaging.com/apply/)） |\n\n解压官方 SDK（假设为 `D:\\NikonSDK\\Win`），确认包含：\n- `Include\\Nkfl_Interface.h`\n- `Bin\\x64\\Release\\` 下的 7 个原厂文件：`NkImgSDK.dll`、`Elm.dll`、`Elm.nlf`、`tbb.dll`、`tbbmalloc.dll`、`RCSigProc.dll`、`prm.bin`\n- `Profiles\\`（已验证版含 **25 个官方色彩配置文件**，含 `NKsRGB.icm`）\n\n> `scripts/build-sdk-worker.ps1` 会自动校验 `NkImgSDK.dll`、`Elm.dll`、`RCSigProc.dll` 的 Nikon 官方 Authenticode 数字签名。\n\n### 2. 编译 `sdk-worker.exe` 生成完整 `sdk-runtime` 目录\n\n```powershell\npowershell -ExecutionPolicy Bypass -File scripts/build-sdk-worker.ps1 `\n  -SdkWinRoot \"D:\\NikonSDK\\Win\" `\n  -Output \"E:\\Software\\nikonapp\\08-Tools\\.tmp\\sdk-runtime\"\n```\n\n> 默认校验 `-Output` 位于 `E:\\Software\\nikonapp\\08-Tools\\.tmp\\` 下且必须是尚不存在的新目录；在其他盘符开发时请按需调整脚本第 7–12 行的路径校验。\n\n编译产物结构如下（**同时可直接拷贝至 [Linux ARM64 服务端](https://github.com/linxibuyanwu-droid/nikon-flow-linux-arm64) 的 `/data/nikonflow/sdk/` 复用**）：\n\n```text\nsdk-runtime/\n├── Bin/x64/Release/\n│   ├── NkImgSDK.dll\n│   ├── Elm.dll\n│   ├── Elm.nlf\n│   ├── tbb.dll\n│   ├── tbbmalloc.dll\n│   ├── RCSigProc.dll\n│   ├── prm.bin\n│   └── sdk-worker.exe       ← 本步骤编译生成\n├── Profiles/\n│   ├── NKsRGB.icm\n│   └── （其余 24 个官方 Profiles 原文件）\n└── sdk-runtime-build.json\n```\n\n### 3. 安装依赖、启动与测试\n\n```powershell\nnpm install\nnpm start\nnpm test\n```\n\n> 完整细节与校验边界见 [docs/SDK_VALIDATION.md](docs/SDK_VALIDATION.md)。`scripts/package.ps1` 默认校验本地非公开资源目录，二次开发建议直接 `npm start`。\n\n---\n\n## 三、主要功能与目录结构\n\n- **跨端色彩桥接**：配合 [Android 版 Nikon Flow](https://github.com/linxibuyanwu-droid/nikon-flow-android) 实现局域网 HTTPS 分块上传、自动配对、任务调度与显影返图。\n- **RAW / `.NP3` 显影工作台**：支持多文件拖入、受管副本库、模糊搜索、配方锁定与成品编码导出。\n- **高还原度 UDC 曲线域**：含 `978 B` UDC 曲线的 `.NP3` 在 `desktop/exporter.cjs` 中切换至 **`Rec.601 Y` 亮度域叠加**（`applyUdcLuma601Lut16`），保持 `Cb`/`Cr` 色度分量不被暗部黑位抬升歪曲。\n\n| 目录 / 文件 | 说明 |\n| --- | --- |\n| `desktop/` | Electron 主进程、HTTPS 桥接服务、`.NP3` 解析与导出逻辑 |\n| `native/` | x64 C++ Nikon Image SDK Worker 源码（`sdk-worker.cpp`） |\n| `scripts/` | `build-sdk-worker.ps1`、打包与回归工具脚本 |\n| `tests/` | 单元测试与集成测试 |\n| `docs/` | SDK 验证、UDC 可行性、桥接协议与更新记录 |\n| `resources/` | 桥接协议与接口文档（见 `resources/bridge-pack/bridge/`） |\n",
       "latest_release": {
-        "tag_name": "v5.0.0-preview.38",
-        "name": "Nikon Flow-灵活色彩 v5.0.0-preview.38 (OSS)",
-        "body": "## Nikon Flow - 灵活色彩（Windows V5）`v5.0.0-preview.38`（开源合规便携版）\n\n> ⚠️ **合规声明**：本 Release 仅包含应用程序本体与工具脚本，**不包含** Nikon 官方商业 Image SDK（`1.47.0.3000`）及 `Profiles/`、`sdk-worker.exe`、受版权保护的 `.NP3` / `.NCP` 云创滤镜原件及派生运行时（`SdkRuntime/`、`Z30SdkRuntime/`、`SdkLutRuntime/`、`BundledCloudArchive/`）。\n\n### 首次运行与配置\n1. **官方 SDK 精渲**：前往 [Nikon Imaging SDK](https://sdk.nikonimaging.com/apply/) 申请并下载 Windows x64 版 SDK，参考仓库 `README.md` 编译 `sdk-worker.exe` 生成 `sdk-runtime` 目录；启动后在「日志与设置」→「更新 / 更换 SDK 文件夹」选择即可。\n2. **云创 `.NP3` 滤镜在线同步**：本版本已修复缺少 `BundledCloudArchive/` 时启动抛错的问题，支持无内置滤镜干净冷启动！启动后进入「日志与设置」点击 **「同步与恢复」**（或勾选「启动后及每 24 小时自动同步云创」），即可从线上档案源自动拉取目录与 `.NP3` 配方（带 SHA-256 校验）；也可直接拖入你合法获取的 `.NP3` / `.NCP` 文件。\n\n### 本版主要更新\n- **显影工作台**：上锁状态下支持「官方 / 即刻」手动临时切换预览滤镜（不修改原片已锁配方）；支持 **① 即刻 → ② 选滤镜 → ③ 切回官方** 直接沿用步骤 ② 的滤镜渲染或复用官方缓存。\n- **数据分类导出 / 导入（不含缓存）**：新增「导出当前数据（配置 / 滤镜 / LUT）」，按使用习惯与路径、NP3 滤镜与同源 LUT、其他配置三类导出并严格跳过可重建缓存，支持一键打开导出文件夹并在新版同一入口导入。\n- **手机包工具栏去迷惑重构**：`NP3 → LUT (.cube)` 第 4 步聚焦导出/导入手机包，移除主栏 `#np3lut-import-cube`；工作台右侧整行移除冗余 3 按钮；手动绑定外部 `.cube` 折叠归位至设置页高级区。\n- **修复 90° 自动旋转 Bug**：在 `resolveZ30BaseImage` 增加 `orientBgra8()` 像素级 EXIF 方向摆正，一次性修复工作台即刻预览、滤镜库缩略图与全屏快览旋转问题。\n- **全屏快览重构**：左侧滤镜列表（顶部悬浮搜索框，点击即刻预览）+ 右侧预览图 + 左上角紧凑直方图；支持点击放大、`Ctrl + 滚轮` 缩放、拖拽平移、`关闭 ×` / `Esc` / 留白退出。\n- **滤镜卡片徽章与优先级**：右上角简写为 `即刻 65³` / `即刻 33³` / `白盒 65³`（含曲线标注），渲染严格按 `65³ → 33³ → 白盒` 优先。\n- **OSS 冷启动修复**：`desktop/main.cjs:1535` 仅在 `BundledCloudArchive/` 实际存在时执行离线 seed。\n\n### 校验信息\n- **文件**：`NikonFlow-FlexibleColor-v5.0.0-preview.38-win-x64-oss.zip`（`169,355,014 B`，`80` 条目，CRC 校验通过）\n- **SHA-256**：`F6B35D1E47ABBA3D60E10E099B562729745C5AD1263B8BB8622778D37CF5FAFD`\n- 同步校验结果：全量回归 `208/208` 通过（构建期基线），OSS 冷启动 `--ui-check` 通过（`panels=7, drop=true, cloudFilters=0, bundledRuntime=false`）。",
-        "html_url": "https://github.com/linxibuyanwu-droid/nikon-flow-flexible-color/releases/tag/v5.0.0-preview.38",
-        "published_at": "2026-12-24T15:23:55Z",
+        "tag_name": "v5.0.0-preview.40",
+        "name": "Nikon Flow-灵活色彩 v5.0.0-preview.40 (OSS)",
+        "body": "## Nikon Flow - 灵活色彩（Windows V5）`v5.0.0-preview.40`（开源合规便携版）\n\n> ⚠️ **合规声明**：本 Release 仅包含应用程序本体与工具脚本，**不包含** Nikon 官方商业 Image SDK（`1.47.0.3000`）及 `Profiles/`、`sdk-worker.exe`、受版权保护的 `.NP3` / `.NCP` 云创滤镜原件及派生运行时（`SdkRuntime/`、`Z30SdkRuntime/`、`SdkLutRuntime/`、`BundledCloudArchive/`）或任何私钥/凭据。压缩包内仅含 Electron 标准运行时文件（如 `runtime/snapshot_blob.bin`、`runtime/v8_context_snapshot.bin`）。\n\n### 本版主要更新（相对 `v5.0.0-preview.38`）\n- **启动静默检查多端更新 + 设置红点 + 单次弹窗引导**：\n  - 新增独立模块 `desktop/update-check.cjs`（`desktop/updater.cjs` 零改动），固定请求静态清单 `https://linxibuyanwu-droid.github.io/latest.json`（超时 `5s`，最多静默回退 1 个静态镜像，严禁请求 `api.github.com`，拦截假 HTML `200`）；\n  - 完整 SemVer 2.0.0 正式版/预发布号比较，`latest_release == null` 时绝不误报更新；\n  - 启动 `3s` 后静默检查一次；发现新版本时左侧「日志与设置」显示红点并弹出一次轻量引导（标题、版本号、更新说明、SHA-256），设置页新增「版本与多端更新」卡片一览 Windows V5 / Linux ARM64 / Android 最新状态；不做自动覆盖安装。\n- **`NikonFlowData` 受管内部路径相对化 + 旧版绝对路径自动重映射**：\n  - `library/library.json`、`np3-lut/state.json` 内部路径落盘改为相对路径，`sdk/sdk.json` 随包 SDK 落盘为 `app:SdkRuntime`，并自动重映射旧版本绝对路径；外部 RAW 原片、外部工作目录与自定义 SDK 路径保持绝对路径不变。\n  - 今后跨版本升级只需退出旧版并将核心 `NikonFlowData\\` 子目录（跳过缓存）拷入新版目录即可无缝迁移。\n- **开源冷启动与测试修复**：\n  - 保持 `main.cjs:1535` 缺少 `BundledCloudArchive/` 时干净冷启动，可通过「日志与设置」→「同步与恢复」在线拉取 `.NP3` 配方；\n  - 修复 `t068` 测试夹具路径。\n\n### 校验信息\n- **文件**：`NikonFlow-FlexibleColor-v5.0.0-preview.40-win-x64-oss.zip`（`169,360,847 B`，`80` 条目，CRC 校验通过）\n- **SHA-256**：`9038A1F150E42560B0A611B6088BE3AF9C20C8F39BBC845E81335D8CB57CEF02`\n- **回归测试**：全量单次 `217/217` 通过；三入口 `--ui-check` `3/3` PASS；ASAR `1,880/1,880`、AES `13/13`。",
+        "html_url": "https://github.com/linxibuyanwu-droid/nikon-flow-flexible-color/releases/tag/v5.0.0-preview.40",
+        "published_at": "2026-12-25T19:10:21Z",
         "prerelease": true,
         "assets": [
           {
-            "name": "NikonFlow-FlexibleColor-v5.0.0-preview.38-win-x64-oss.zip",
-            "size": 169355014,
-            "download_count": 1,
-            "browser_download_url": "https://github.com/linxibuyanwu-droid/nikon-flow-flexible-color/releases/download/v5.0.0-preview.38/NikonFlow-FlexibleColor-v5.0.0-preview.38-win-x64-oss.zip",
-            "updated_at": "2026-12-24T15:23:54Z",
-            "digest": "sha256:f6b35d1e47abba3d60e10e099b562729745c5ad1263b8bb8622778d37cf5fafd"
+            "name": "NikonFlow-FlexibleColor-v5.0.0-preview.40-win-x64-oss.zip",
+            "size": 169360847,
+            "download_count": 0,
+            "browser_download_url": "https://github.com/linxibuyanwu-droid/nikon-flow-flexible-color/releases/download/v5.0.0-preview.40/NikonFlow-FlexibleColor-v5.0.0-preview.40-win-x64-oss.zip",
+            "updated_at": "2026-12-25T19:10:20Z",
+            "digest": "sha256:9038a1f150e42560b0a611b6088be3af9c20c8f39bbc845e81335d8cb57cef02"
           },
           {
             "name": "SHA256SUMS-oss.txt",
             "size": 125,
-            "download_count": 1,
-            "browser_download_url": "https://github.com/linxibuyanwu-droid/nikon-flow-flexible-color/releases/download/v5.0.0-preview.38/SHA256SUMS-oss.txt",
-            "updated_at": "2026-12-24T15:23:37Z",
-            "digest": "sha256:f2ff5b510ede747b7ab048f84f5e79ad55478e546c4f95d35b1295eed7484841"
+            "download_count": 0,
+            "browser_download_url": "https://github.com/linxibuyanwu-droid/nikon-flow-flexible-color/releases/download/v5.0.0-preview.40/SHA256SUMS-oss.txt",
+            "updated_at": "2026-12-25T19:09:59Z",
+            "digest": "sha256:7c22cb8bb888da647e9e09f4391e1dc8f85373a2515695a925df5602ff00c35e"
           }
         ]
       },
       "releases": [
+        {
+          "tag_name": "v5.0.0-preview.40",
+          "name": "Nikon Flow-灵活色彩 v5.0.0-preview.40 (OSS)",
+          "body": "## Nikon Flow - 灵活色彩（Windows V5）`v5.0.0-preview.40`（开源合规便携版）\n\n> ⚠️ **合规声明**：本 Release 仅包含应用程序本体与工具脚本，**不包含** Nikon 官方商业 Image SDK（`1.47.0.3000`）及 `Profiles/`、`sdk-worker.exe`、受版权保护的 `.NP3` / `.NCP` 云创滤镜原件及派生运行时（`SdkRuntime/`、`Z30SdkRuntime/`、`SdkLutRuntime/`、`BundledCloudArchive/`）或任何私钥/凭据。压缩包内仅含 Electron 标准运行时文件（如 `runtime/snapshot_blob.bin`、`runtime/v8_context_snapshot.bin`）。\n\n### 本版主要更新（相对 `v5.0.0-preview.38`）\n- **启动静默检查多端更新 + 设置红点 + 单次弹窗引导**：\n  - 新增独立模块 `desktop/update-check.cjs`（`desktop/updater.cjs` 零改动），固定请求静态清单 `https://linxibuyanwu-droid.github.io/latest.json`（超时 `5s`，最多静默回退 1 个静态镜像，严禁请求 `api.github.com`，拦截假 HTML `200`）；\n  - 完整 SemVer 2.0.0 正式版/预发布号比较，`latest_release == null` 时绝不误报更新；\n  - 启动 `3s` 后静默检查一次；发现新版本时左侧「日志与设置」显示红点并弹出一次轻量引导（标题、版本号、更新说明、SHA-256），设置页新增「版本与多端更新」卡片一览 Windows V5 / Linux ARM64 / Android 最新状态；不做自动覆盖安装。\n- **`NikonFlowData` 受管内部路径相对化 + 旧版绝对路径自动重映射**：\n  - `library/library.json`、`np3-lut/state.json` 内部路径落盘改为相对路径，`sdk/sdk.json` 随包 SDK 落盘为 `app:SdkRuntime`，并自动重映射旧版本绝对路径；外部 RAW 原片、外部工作目录与自定义 SDK 路径保持绝对路径不变。\n  - 今后跨版本升级只需退出旧版并将核心 `NikonFlowData\\` 子目录（跳过缓存）拷入新版目录即可无缝迁移。\n- **开源冷启动与测试修复**：\n  - 保持 `main.cjs:1535` 缺少 `BundledCloudArchive/` 时干净冷启动，可通过「日志与设置」→「同步与恢复」在线拉取 `.NP3` 配方；\n  - 修复 `t068` 测试夹具路径。\n\n### 校验信息\n- **文件**：`NikonFlow-FlexibleColor-v5.0.0-preview.40-win-x64-oss.zip`（`169,360,847 B`，`80` 条目，CRC 校验通过）\n- **SHA-256**：`9038A1F150E42560B0A611B6088BE3AF9C20C8F39BBC845E81335D8CB57CEF02`\n- **回归测试**：全量单次 `217/217` 通过；三入口 `--ui-check` `3/3` PASS；ASAR `1,880/1,880`、AES `13/13`。",
+          "html_url": "https://github.com/linxibuyanwu-droid/nikon-flow-flexible-color/releases/tag/v5.0.0-preview.40",
+          "published_at": "2026-12-25T19:10:21Z",
+          "prerelease": true,
+          "assets": [
+            {
+              "name": "NikonFlow-FlexibleColor-v5.0.0-preview.40-win-x64-oss.zip",
+              "size": 169360847,
+              "download_count": 0,
+              "browser_download_url": "https://github.com/linxibuyanwu-droid/nikon-flow-flexible-color/releases/download/v5.0.0-preview.40/NikonFlow-FlexibleColor-v5.0.0-preview.40-win-x64-oss.zip",
+              "updated_at": "2026-12-25T19:10:20Z",
+              "digest": "sha256:9038a1f150e42560b0a611b6088be3af9c20c8f39bbc845e81335d8cb57cef02"
+            },
+            {
+              "name": "SHA256SUMS-oss.txt",
+              "size": 125,
+              "download_count": 0,
+              "browser_download_url": "https://github.com/linxibuyanwu-droid/nikon-flow-flexible-color/releases/download/v5.0.0-preview.40/SHA256SUMS-oss.txt",
+              "updated_at": "2026-12-25T19:09:59Z",
+              "digest": "sha256:7c22cb8bb888da647e9e09f4391e1dc8f85373a2515695a925df5602ff00c35e"
+            }
+          ]
+        },
         {
           "tag_name": "v5.0.0-preview.38",
           "name": "Nikon Flow-灵活色彩 v5.0.0-preview.38 (OSS)",
@@ -209,7 +235,7 @@
           {
             "name": "NikonFlow-wl_builder-v1.2.3.nflowpack",
             "size": 27055497,
-            "download_count": 0,
+            "download_count": 1,
             "browser_download_url": "https://github.com/linxibuyanwu-droid/nikon-flow-feature-packs/releases/download/wl-builder-v1.2.3/NikonFlow-wl_builder-v1.2.3.nflowpack",
             "updated_at": "2026-12-25T18:36:07Z",
             "digest": "sha256:367f7968f367bacac02f5ab52c648bbb1788c45448f921dd47d1909dc429d8e5"
@@ -236,7 +262,7 @@
             {
               "name": "NikonFlow-wl_builder-v1.2.3.nflowpack",
               "size": 27055497,
-              "download_count": 0,
+              "download_count": 1,
               "browser_download_url": "https://github.com/linxibuyanwu-droid/nikon-flow-feature-packs/releases/download/wl-builder-v1.2.3/NikonFlow-wl_builder-v1.2.3.nflowpack",
               "updated_at": "2026-12-25T18:36:07Z",
               "digest": "sha256:367f7968f367bacac02f5ab52c648bbb1788c45448f921dd47d1909dc429d8e5"
