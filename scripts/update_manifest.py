@@ -77,49 +77,12 @@ def fetch_repo_entry(spec: dict) -> dict:
     name = spec["name"]
     repo = api_get(f"repos/{OWNER}/{name}")
     release = None
+    releases_list = []
     try:
-        if spec.get("all_releases"):
-            all_rels = api_get(f"repos/{OWNER}/{name}/releases?per_page=10")
-            if all_rels:
-                assets = []
-                notes_parts = []
-                for rel in all_rels:
-                    if rel.get("draft"):
-                        continue
-                    notes_parts.append(f"【{rel.get('tag_name')}】{(rel.get('name') or '').strip()}")
-                    for a in (rel.get("assets") or []):
-                        assets.append(
-                            {
-                                "name": a.get("name"),
-                                "size": a.get("size"),
-                                "download_count": a.get("download_count"),
-                                "browser_download_url": a.get("browser_download_url"),
-                                "updated_at": a.get("updated_at"),
-                                "digest": a.get("digest"),
-                            }
-                        )
-                top = all_rels[0]
-                release = {
-                    "tag_name": f"{len(assets)} 个功能包" if assets else top.get("tag_name"),
-                    "name": top.get("name"),
-                    "body": "\n".join(notes_parts),
-                    "html_url": f"https://github.com/{OWNER}/{name}/releases",
-                    "published_at": top.get("published_at"),
-                    "assets": assets,
-                }
-        else:
-            try:
-                rel = api_get(f"repos/{OWNER}/{name}/releases/latest")
-            except urllib.error.HTTPError as latest_exc:
-                if latest_exc.code != 404:
-                    raise
-                # Fallback to newest published pre-release when no non-prerelease exists.
-                all_rels = api_get(f"repos/{OWNER}/{name}/releases?per_page=5")
-                pub_rels = [r for r in all_rels if not r.get("draft")]
-                if not pub_rels:
-                    raise latest_exc
-                rel = pub_rels[0]
-            assets = [
+        all_rels = api_get(f"repos/{OWNER}/{name}/releases?per_page=30")
+        pub_rels = [r for r in (all_rels or []) if not r.get("draft")]
+        for r in pub_rels:
+            r_assets = [
                 {
                     "name": a.get("name"),
                     "size": a.get("size"),
@@ -128,17 +91,40 @@ def fetch_repo_entry(spec: dict) -> dict:
                     "updated_at": a.get("updated_at"),
                     "digest": a.get("digest"),
                 }
-                for a in (rel.get("assets") or [])
+                for a in (r.get("assets") or [])
             ]
+            releases_list.append(
+                {
+                    "tag_name": r.get("tag_name"),
+                    "name": r.get("name"),
+                    "body": r.get("body") or "",
+                    "html_url": r.get("html_url"),
+                    "published_at": r.get("published_at"),
+                    "prerelease": bool(r.get("prerelease")),
+                    "assets": r_assets,
+                }
+            )
+
+        if spec.get("all_releases") and releases_list:
+            agg_assets = []
+            notes_parts = []
+            for r in releases_list:
+                notes_parts.append(f"【{r['tag_name']}】{(r['name'] or '').strip()}")
+                agg_assets.extend(r["assets"])
+            top = releases_list[0]
             release = {
-                "tag_name": rel.get("tag_name"),
-                "name": rel.get("name"),
-                "body": rel.get("body") or "",
-                "html_url": rel.get("html_url"),
-                "published_at": rel.get("published_at"),
-                "prerelease": bool(rel.get("prerelease")),
-                "assets": assets,
+                "tag_name": f"{len(agg_assets)} 个功能包" if agg_assets else top["tag_name"],
+                "name": top["name"],
+                "body": "\n".join(notes_parts),
+                "html_url": f"https://github.com/{OWNER}/{name}/releases",
+                "published_at": top["published_at"],
+                "prerelease": False,
+                "assets": agg_assets,
             }
+        elif releases_list:
+            # Prefer newest non-prerelease; fall back to newest pre-release.
+            non_pre = [r for r in releases_list if not r["prerelease"]]
+            release = non_pre[0] if non_pre else releases_list[0]
     except urllib.error.HTTPError as exc:
         if exc.code != 404:
             raise
@@ -158,6 +144,7 @@ def fetch_repo_entry(spec: dict) -> dict:
         "source_zip_url": f"https://github.com/{OWNER}/{name}/archive/refs/heads/{branch}.zip",
         "readme_md": readme_md,
         "latest_release": release,
+        "releases": releases_list,
     }
 
 
