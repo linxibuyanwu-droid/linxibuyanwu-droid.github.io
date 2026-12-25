@@ -173,6 +173,31 @@
       color: var(--text);
       border-color: var(--border);
     }
+    .guide {
+      margin-top: 24px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+    }
+    .guide h3 { margin: 0 0 12px; font-size: 16px; }
+    .guide-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+    .guide-item {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 13px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .guide-item strong { display: block; color: var(--text); font-size: 13px; margin-bottom: 5px; }
+    .guide-item code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 11.5px; }
+    .guide-item a { color: var(--accent); text-decoration: none; }
     .notice {
       margin-top: 22px;
       font-size: 12.5px;
@@ -216,6 +241,28 @@
     </div>
 
     <main class="grid" id="grid"></main>
+
+    <section class="guide">
+      <h3>快速上手 · 拿到文件怎么用？</h3>
+      <div class="guide-grid">
+        <div class="guide-item">
+          <strong>1. Windows 灵活色彩 V5</strong>
+          下载并解压 <code>-oss.zip</code> → 双击 <code>NikonFlow-FlexibleColor.exe</code> 启动 → 在 <b>「日志与设置 → 选择 SDK 并验证 RAW」</b> 中直接导入你准备的 Nikon 官方 SDK 目录（官方申请：<a href="https://sdk.nikonimaging.com/apply/" target="_blank" rel="noopener">sdk.nikonimaging.com</a>）。<code>.NP3</code> 滤镜可直接拖入软件使用。
+        </div>
+        <div class="guide-item">
+          <strong>2. Android 主包与功能包</strong>
+          下载 <code>.apk</code> 安装后，再下载需要的 <code>.nflowpack</code> 功能包 → 打开 <b>Nikon Flow → 设置 → 功能包管理</b> → 点「加载下载好的功能包」导入。<code>wl_builder</code> 需自备原厂 <code>Z_30_0120.bin</code>。
+        </div>
+        <div class="guide-item">
+          <strong>3. Linux ARM64 服务端</strong>
+          下载 <code>portable.run</code>，在 Debian 13 ARM64 执行 <code>sh NikonFlow-*-portable.run --prefix /opt/nikonflow --data-dir /data/nikonflow</code>，随后按仓库 README 安装 Hangover 11.16 并放入 <code>/data/nikonflow/sdk/</code>。
+        </div>
+        <div class="guide-item">
+          <strong>4. Z30 补丁模块</strong>
+          下载源码 ZIP 解压，按仓库 README 运行 <code>inject_patch.bat</code> 或 <code>inject_wl_patch.py</code> 无损叠加到你自己的 <code>WL.PATCH</code> 中，放回 SD 卡重启 Z30 生效。
+        </div>
+      </div>
+    </section>
 
     <div class="notice">
       <strong>说明：</strong>本页面由 GitHub Pages 托管，状态清单 <code>latest.json</code> 由 GitHub Actions 每小时自动更新（避免浏览器触发 API 限流）。国内用户默认使用加速镜像前缀下载；若某个节点临时失效，请在上方切换其他线路或选择「GitHub 直连」。<br>
