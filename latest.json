@@ -1,6 +1,6 @@
 {
   "owner": "linxibuyanwu-droid",
-  "generated_at": "2026-12-25T18:36:43Z",
+  "generated_at": "2026-12-25T18:42:07Z",
   "repos": [
     {
       "name": "nikon-flow-android",
@@ -19,6 +19,7 @@
         "body": "正式签名 APK 发布（闭源）。SHA-256 校验值见仓库内 SHA256SUMS.txt。",
         "html_url": "https://github.com/linxibuyanwu-droid/nikon-flow-android/releases/tag/v5.3.69",
         "published_at": "2026-12-24T10:52:50Z",
+        "prerelease": false,
         "assets": [
           {
             "name": "NikonFlow-v5.3.69-release.apk",
@@ -48,6 +49,7 @@
         "body": "不含 Nikon 商业 SDK 与 .NP3 云创滤镜原件，仅包含纯服务端升级包 portable.run。",
         "html_url": "https://github.com/linxibuyanwu-droid/nikon-flow-linux-arm64/releases/tag/v5.0.0-linux.12",
         "published_at": "2026-12-24T10:53:00Z",
+        "prerelease": false,
         "assets": [
           {
             "name": "NikonFlow-5.0.0-linux.12-portable.run",
@@ -71,7 +73,32 @@
       "stargazers_count": 1,
       "default_branch": "main",
       "source_zip_url": "https://github.com/linxibuyanwu-droid/nikon-flow-flexible-color/archive/refs/heads/main.zip",
-      "latest_release": null
+      "latest_release": {
+        "tag_name": "v5.0.0-preview.38",
+        "name": "Nikon Flow-灵活色彩 v5.0.0-preview.38 (OSS)",
+        "body": "## Nikon Flow - 灵活色彩（Windows V5）`v5.0.0-preview.38`（开源合规便携版）\n\n> ⚠️ **合规声明**：本 Release 仅包含应用程序本体与工具脚本，**不包含** Nikon 官方商业 Image SDK（`1.47.0.3000`）及 `Profiles/`、`sdk-worker.exe`、受版权保护的 `.NP3` / `.NCP` 云创滤镜原件及派生运行时（`SdkRuntime/`、`Z30SdkRuntime/`、`SdkLutRuntime/`、`BundledCloudArchive/`）。\n\n### 首次运行与配置\n1. **官方 SDK 精渲**：前往 [Nikon Imaging SDK](https://sdk.nikonimaging.com/apply/) 申请并下载 Windows x64 版 SDK，参考仓库 `README.md` 编译 `sdk-worker.exe` 生成 `sdk-runtime` 目录；启动后在「日志与设置」→「更新 / 更换 SDK 文件夹」选择即可。\n2. **云创 `.NP3` 滤镜在线同步**：本版本已修复缺少 `BundledCloudArchive/` 时启动抛错的问题，支持无内置滤镜干净冷启动！启动后进入「日志与设置」点击 **「同步与恢复」**（或勾选「启动后及每 24 小时自动同步云创」），即可从线上档案源自动拉取目录与 `.NP3` 配方（带 SHA-256 校验）；也可直接拖入你合法获取的 `.NP3` / `.NCP` 文件。\n\n### 本版主要更新\n- **显影工作台**：上锁状态下支持「官方 / 即刻」手动临时切换预览滤镜（不修改原片已锁配方）；支持 **① 即刻 → ② 选滤镜 → ③ 切回官方** 直接沿用步骤 ② 的滤镜渲染或复用官方缓存。\n- **数据分类导出 / 导入（不含缓存）**：新增「导出当前数据（配置 / 滤镜 / LUT）」，按使用习惯与路径、NP3 滤镜与同源 LUT、其他配置三类导出并严格跳过可重建缓存，支持一键打开导出文件夹并在新版同一入口导入。\n- **手机包工具栏去迷惑重构**：`NP3 → LUT (.cube)` 第 4 步聚焦导出/导入手机包，移除主栏 `#np3lut-import-cube`；工作台右侧整行移除冗余 3 按钮；手动绑定外部 `.cube` 折叠归位至设置页高级区。\n- **修复 90° 自动旋转 Bug**：在 `resolveZ30BaseImage` 增加 `orientBgra8()` 像素级 EXIF 方向摆正，一次性修复工作台即刻预览、滤镜库缩略图与全屏快览旋转问题。\n- **全屏快览重构**：左侧滤镜列表（顶部悬浮搜索框，点击即刻预览）+ 右侧预览图 + 左上角紧凑直方图；支持点击放大、`Ctrl + 滚轮` 缩放、拖拽平移、`关闭 ×` / `Esc` / 留白退出。\n- **滤镜卡片徽章与优先级**：右上角简写为 `即刻 65³` / `即刻 33³` / `白盒 65³`（含曲线标注），渲染严格按 `65³ → 33³ → 白盒` 优先。\n- **OSS 冷启动修复**：`desktop/main.cjs:1535` 仅在 `BundledCloudArchive/` 实际存在时执行离线 seed。\n\n### 校验信息\n- **文件**：`NikonFlow-FlexibleColor-v5.0.0-preview.38-win-x64-oss.zip`（`169,355,014 B`，`80` 条目，CRC 校验通过）\n- **SHA-256**：`F6B35D1E47ABBA3D60E10E099B562729745C5AD1263B8BB8622778D37CF5FAFD`\n- 同步校验结果：全量回归 `208/208` 通过（构建期基线），OSS 冷启动 `--ui-check` 通过（`panels=7, drop=true, cloudFilters=0, bundledRuntime=false`）。",
+        "html_url": "https://github.com/linxibuyanwu-droid/nikon-flow-flexible-color/releases/tag/v5.0.0-preview.38",
+        "published_at": "2026-12-24T15:23:55Z",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "NikonFlow-FlexibleColor-v5.0.0-preview.38-win-x64-oss.zip",
+            "size": 169355014,
+            "download_count": 1,
+            "browser_download_url": "https://github.com/linxibuyanwu-droid/nikon-flow-flexible-color/releases/download/v5.0.0-preview.38/NikonFlow-FlexibleColor-v5.0.0-preview.38-win-x64-oss.zip",
+            "updated_at": "2026-12-24T15:23:54Z",
+            "digest": "sha256:f6b35d1e47abba3d60e10e099b562729745c5ad1263b8bb8622778d37cf5fafd"
+          },
+          {
+            "name": "SHA256SUMS-oss.txt",
+            "size": 125,
+            "download_count": 1,
+            "browser_download_url": "https://github.com/linxibuyanwu-droid/nikon-flow-flexible-color/releases/download/v5.0.0-preview.38/SHA256SUMS-oss.txt",
+            "updated_at": "2026-12-24T15:23:37Z",
+            "digest": "sha256:f2ff5b510ede747b7ab048f84f5e79ad55478e546c4f95d35b1295eed7484841"
+          }
+        ]
+      }
     },
     {
       "name": "nikon-flow-z30-lvp-bridge",
