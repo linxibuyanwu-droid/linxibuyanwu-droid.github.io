@@ -347,6 +347,23 @@
     .hist-tag.pre { color: var(--accent-ink); background: var(--accent-soft); border-color: transparent; }
     .hist-assets { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
     .hist-notes { margin: 8px 0 0; padding: 10px 12px; background: var(--card); border: 1px solid var(--border); border-radius: 8px; font-size: 13px; }
+    .hist-filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .hist-chip {
+      font: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--code-bg);
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .hist-chip.active {
+      background: var(--btn-bg);
+      color: var(--btn-ink);
+      border-color: transparent;
+    }
     .assets { display: flex; flex-direction: column; gap: 10px; }
     .asset-row {
       display: flex;
@@ -419,6 +436,7 @@
       padding: 11px 13px;
       font-size: 12.5px;
       color: var(--muted);
+      overflow-wrap: anywhere;
     }
     .guide-item strong { display: block; color: var(--text); font-size: 13px; margin-bottom: 5px; }
     .guide-item code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 11.5px; }
@@ -796,6 +814,22 @@
       return row;
     }
 
+    const PACK_LABELS = {
+      "wl-builder": "WL 构建器",
+      "watermark": "水印功能包",
+      "filters": "滤镜功能包",
+      "portrait": "人像指导包",
+      "flexible-color-bridge": "灵活色彩桥接"
+    };
+
+    function packGroupOf(r) {
+      if (r.pack_group) return r.pack_group;
+      const raw = String(r.tag_name || "").trim().toLowerCase();
+      if (raw.includes("-v")) return raw.slice(0, raw.lastIndexOf("-v"));
+      const parts = raw.split("-");
+      return parts.length > 1 ? parts.slice(0, -1).join("-") : (raw || "other");
+    }
+
     function renderHistoryDom(repo) {
       const wrap = document.createElement("div");
       const list = repo.releases || (repo.latest_release ? [repo.latest_release] : []);
@@ -803,43 +837,87 @@
         wrap.innerHTML = '<p class="md-empty">该仓库暂无历史 Release</p>';
         return wrap;
       }
-      list.forEach(r => {
-        const item = document.createElement("div");
-        item.className = "hist-item";
 
-        const head = document.createElement("div");
-        head.className = "hist-head";
-        const left = document.createElement("div");
-        const title = document.createElement("div");
-        title.className = "hist-title";
-        title.textContent = r.name || r.tag_name;
-        const meta = document.createElement("div");
-        meta.className = "hist-meta";
-        meta.textContent = `发布时间：${fmtDate(r.published_at)}`;
-        left.append(title, meta);
+      const isMultiPack = repo.name === "nikon-flow-feature-packs" || new Set(list.map(packGroupOf)).size > 1;
+      const itemsBox = document.createElement("div");
 
-        const tag = document.createElement("span");
-        tag.className = "hist-tag" + (r.prerelease ? " pre" : "");
-        tag.textContent = r.prerelease ? `${r.tag_name} · 预发布` : r.tag_name;
-        head.append(left, tag);
-        item.appendChild(head);
-
-        if (r.body && r.body.trim()) {
-          const notes = document.createElement("div");
-          notes.className = "hist-notes md";
-          notes.innerHTML = renderMarkdown(r.body);
-          item.appendChild(notes);
+      const drawList = filterKey => {
+        itemsBox.innerHTML = "";
+        const filtered = filterKey === "all" ? list : list.filter(r => packGroupOf(r) === filterKey);
+        if (!filtered.length) {
+          itemsBox.innerHTML = '<p class="md-empty">该分类下暂无历史版本</p>';
+          return;
         }
+        filtered.forEach(r => {
+          const item = document.createElement("div");
+          item.className = "hist-item";
 
-        if (r.assets && r.assets.length) {
-          const ab = document.createElement("div");
-          ab.className = "hist-assets";
-          r.assets.forEach(a => ab.appendChild(buildAssetRow(a, r.published_at)));
-          item.appendChild(ab);
-        }
+          const head = document.createElement("div");
+          head.className = "hist-head";
+          const left = document.createElement("div");
+          const title = document.createElement("div");
+          title.className = "hist-title";
+          title.textContent = r.name || r.tag_name;
+          const meta = document.createElement("div");
+          meta.className = "hist-meta";
+          const g = packGroupOf(r);
+          const gLabel = isMultiPack ? ((PACK_LABELS[g] || g) + " · ") : "";
+          meta.textContent = `${gLabel}发布时间：${fmtDate(r.published_at)}`;
+          left.append(title, meta);
 
-        wrap.appendChild(item);
-      });
+          const tag = document.createElement("span");
+          tag.className = "hist-tag" + (r.prerelease ? " pre" : "");
+          tag.textContent = r.prerelease ? `${r.tag_name} · 预发布` : r.tag_name;
+          head.append(left, tag);
+          item.appendChild(head);
+
+          if (r.body && r.body.trim()) {
+            const notes = document.createElement("div");
+            notes.className = "hist-notes md";
+            notes.innerHTML = renderMarkdown(r.body);
+            item.appendChild(notes);
+          }
+
+          if (r.assets && r.assets.length) {
+            const ab = document.createElement("div");
+            ab.className = "hist-assets";
+            r.assets.forEach(a => ab.appendChild(buildAssetRow(a, a.published_at || r.published_at)));
+            item.appendChild(ab);
+          }
+
+          itemsBox.appendChild(item);
+        });
+      };
+
+      if (isMultiPack) {
+        const counts = new Map();
+        list.forEach(r => {
+          const k = packGroupOf(r);
+          counts.set(k, (counts.get(k) || 0) + 1);
+        });
+        const filters = document.createElement("div");
+        filters.className = "hist-filters";
+        const chipDefs = [{ key: "all", label: `全部 (${list.length})` }];
+        counts.forEach((cnt, key) => {
+          chipDefs.push({ key, label: `${PACK_LABELS[key] || key} (${cnt})` });
+        });
+        chipDefs.forEach((def, idx) => {
+          const chip = document.createElement("button");
+          chip.type = "button";
+          chip.className = "hist-chip" + (idx === 0 ? " active" : "");
+          chip.textContent = def.label;
+          chip.addEventListener("click", () => {
+            filters.querySelectorAll(".hist-chip").forEach(c => c.classList.remove("active"));
+            chip.classList.add("active");
+            drawList(def.key);
+          });
+          filters.appendChild(chip);
+        });
+        wrap.appendChild(filters);
+      }
+
+      wrap.appendChild(itemsBox);
+      drawList("all");
       return wrap;
     }
 
@@ -992,7 +1070,7 @@
         assetsBox.className = "assets";
 
         if (rel && rel.assets && rel.assets.length > 0) {
-          rel.assets.forEach(a => assetsBox.appendChild(buildAssetRow(a, rel.published_at)));
+          rel.assets.forEach(a => assetsBox.appendChild(buildAssetRow(a, a.published_at || rel.published_at)));
         } else {
           const zipUrl = repo.source_zip_url || `https://github.com/${repo.full_name}/archive/refs/heads/${repo.default_branch || "main"}.zip`;
           const acts = document.createElement("div");
