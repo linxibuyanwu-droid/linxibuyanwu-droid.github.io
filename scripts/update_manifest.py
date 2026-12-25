@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import base64
 import datetime as dt
 import json
 import os
@@ -56,6 +57,20 @@ def api_get(path: str):
     req = urllib.request.Request(url, headers=headers)
     with urllib.request.urlopen(req, timeout=20) as resp:
         return json.loads(resp.read().decode("utf-8"))
+
+
+def fetch_readme(name: str) -> str:
+    try:
+        data = api_get(f"repos/{OWNER}/{name}/readme")
+        raw = data.get("content") or ""
+        if data.get("encoding") == "base64" and raw:
+            return base64.b64decode(raw).decode("utf-8", errors="replace")
+    except urllib.error.HTTPError as exc:
+        if exc.code != 404:
+            print(f"Warning: failed to fetch README for {name}: {exc}")
+    except Exception as exc:
+        print(f"Warning: failed to fetch README for {name}: {exc}")
+    return ""
 
 
 def fetch_repo_entry(spec: dict) -> dict:
@@ -129,6 +144,7 @@ def fetch_repo_entry(spec: dict) -> dict:
             raise
 
     branch = repo.get("default_branch") or "main"
+    readme_md = fetch_readme(name)
     return {
         "name": repo["name"],
         "full_name": repo["full_name"],
@@ -140,6 +156,7 @@ def fetch_repo_entry(spec: dict) -> dict:
         "stargazers_count": repo.get("stargazers_count", 0),
         "default_branch": branch,
         "source_zip_url": f"https://github.com/{OWNER}/{name}/archive/refs/heads/{branch}.zip",
+        "readme_md": readme_md,
         "latest_release": release,
     }
 
