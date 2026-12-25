@@ -73,6 +73,23 @@ def fetch_readme(name: str) -> str:
     return ""
 
 
+def pack_group_key(tag: str) -> str:
+    """Group multi-pack release tags like wl-builder-v1.2.5 -> wl-builder."""
+    raw = (tag or "").strip().lower()
+    if "-v" in raw:
+        return raw.rsplit("-v", 1)[0]
+    parts = raw.split("-")
+    return "-".join(parts[:-1]) if len(parts) > 1 else (raw or "other")
+
+
+def parse_tag_version(tag: str):
+    import re
+    m = re.search(r"(\d+)\.(\d+)(?:\.(\d+))?", tag or "")
+    if not m:
+        return (0, 0, 0)
+    return tuple(int(x or 0) for x in m.groups())
+
+
 def fetch_repo_entry(spec: dict) -> dict:
     name = spec["name"]
     repo = api_get(f"repos/{OWNER}/{name}")
@@ -106,14 +123,38 @@ def fetch_repo_entry(spec: dict) -> dict:
             )
 
         if spec.get("all_releases") and releases_list:
+            # Keep only the latest release per distinct feature-pack family on the main card;
+            # all older versions remain inside releases_list ("历史版本").
+            by_pack = {}
+            for r in releases_list:
+                key = pack_group_key(r["tag_name"])
+                r["pack_group"] = key
+                prev = by_pack.get(key)
+                if prev is None:
+                    by_pack[key] = r
+                else:
+                    cur_ver = parse_tag_version(r["tag_name"])
+                    prev_ver = parse_tag_version(prev["tag_name"])
+                    if (cur_ver, r.get("published_at") or "") > (prev_ver, prev.get("published_at") or ""):
+                        by_pack[key] = r
+
+            latest_per_pack = sorted(
+                by_pack.values(),
+                key=lambda x: x.get("published_at") or "",
+                reverse=True,
+            )
             agg_assets = []
             notes_parts = []
-            for r in releases_list:
+            for r in latest_per_pack:
                 notes_parts.append(f"【{r['tag_name']}】{(r['name'] or '').strip()}")
-                agg_assets.extend(r["assets"])
-            top = releases_list[0]
+                for a in r["assets"]:
+                    a_copy = dict(a)
+                    a_copy["published_at"] = r.get("published_at")
+                    a_copy["tag_name"] = r.get("tag_name")
+                    agg_assets.append(a_copy)
+            top = latest_per_pack[0]
             release = {
-                "tag_name": f"{len(agg_assets)} 个功能包" if agg_assets else top["tag_name"],
+                "tag_name": f"{len(latest_per_pack)} 个功能包" if latest_per_pack else top["tag_name"],
                 "name": top["name"],
                 "body": "\n".join(notes_parts),
                 "html_url": f"https://github.com/{OWNER}/{name}/releases",
