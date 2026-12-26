@@ -1,6 +1,6 @@
 {
   "owner": "linxibuyanwu-droid",
-  "generated_at": "2026-12-26T12:34:10Z",
+  "generated_at": "2026-12-26T16:18:47Z",
   "repos": [
     {
       "name": "nikon-flow-android",
@@ -9,38 +9,64 @@
       "category": "Android 客户端",
       "description": "Nikon Flow 安卓版（闭源发布）— 仅发布已签名 APK 与软件说明文档",
       "html_url": "https://github.com/linxibuyanwu-droid/nikon-flow-android",
-      "pushed_at": "2026-12-26T12:33:47Z",
+      "pushed_at": "2026-12-26T16:18:29Z",
       "stargazers_count": 0,
       "default_branch": "main",
       "source_zip_url": "https://github.com/linxibuyanwu-droid/nikon-flow-android/archive/refs/heads/main.zip",
-      "readme_md": "# Nikon Flow - 安卓版（闭源发布） / Nikon Flow Android (Releases Only)\n\n> **本仓库为闭源发布仓库，不包含任何 Android 源代码。**  \n> 仅用于发布已封装签名的官方 APK 安装包、校验值（`SHA256SUMS.txt`）与软件说明文档。\n\n## 软件简介\n\n**Nikon Flow** 是一款面向尼康 Z 系列相机（以 **Nikon Z30** 为主要实测机型，兼顾 Z6II / Z6III / Z8 / Z9 / Zf / Z50II / Z5II / ZR 等）的相机伴侣应用：\n\n- **三通道连接与高速传输**：支持 Wi-Fi AP、Wi-Fi STA 与 USB 有线连接，分块高速备份照片与视频。\n- **实时取景与远程控制**：LiveView 监看、触摸对焦、拍照、录像、连拍与常用参数控制。\n- **灵活色彩跨端桥接**：配合 [Nikon Flow - 灵活色彩（Windows V5）](https://github.com/linxibuyanwu-droid/nikon-flow-flexible-color) 或 [Linux ARM64 服务端](https://github.com/linxibuyanwu-droid/nikon-flow-linux-arm64)，实现 RAW + `.NP3` 显影与自动返图。\n- **色彩、水印与实况工具**：支持 `.NP3` / 3D LUT、水印合成、1–5 星 `.xmp` 无损评级、后台 GPS 写入及实况照片导出。\n- **WonderLantern Z30 扩展支持**：兼容 Z30 `WL.PATCH` 只读实况扩展协议（`0x9FA0` / `0x9FA2` / `0x9FA1`）。\n\n## 最新版本：`v5.3.89`（`versionCode = 686`）\n\n- **安装包下载**：请前往本仓库右侧 **Releases** 页面下载 `NikonFlow-v5.3.89-release.apk`（32.10 MB），或在 App「设置 → 检查更新」直接智能测速下载并校验安装。\n- **配套功能包**：建议配合 `wl-builder-v1.2.10`（[nikon-flow-feature-packs](https://github.com/linxibuyanwu-droid/nikon-flow-feature-packs/releases/tag/wl-builder-v1.2.10)）与 `watermark-v1.3.0`。\n- **系统要求**：Android 8.0（API 26）及以上，推荐 Android 10–15。\n- **SHA-256 校验值**：见 [SHA256SUMS.txt](SHA256SUMS.txt)\n  - `952e3458f71e1289d4564a7ee400d9ec8e58c801a8f7a311495864ae284925fb  NikonFlow-v5.3.89-release.apk`\n\n## `v5.3.89` 主要更新（`T-133`）\n\n- **Android 端智能下载系统升级**：\n  - 软件在线更新（`.apk`）与功能包在线商店（所有当前及未来 `.nflowpack` 功能包与更新）统一接入 `com.nikonflow.app.download` 智能下载引擎；\n  - 7 节点并行 HTTP Range 真实数据测速（`<= 3 秒`，Wi-Fi 最多 `256 KB` / 移动网络 `96 KB`），支持早停收敛、立即释放其余连接及全失败回退；\n  - 下载过程 4 秒滑动窗口速度监控，持续低速（`< 200 KB/s` 满 8 秒）或异常时自动评估切换更快线路（单次最多 3 次），支持 10 分钟优选缓存、5 分钟失败冷却及网络切换自动清缓存；\n  - 支持跨线路 `HTTP 206` + `Content-Range` 严格校验断点续传（`200` / 范围不匹配 / `416` 安全重置）与完整文件 `SHA-256` 重校验；\n  - 统一升级下载进度弹窗（实时显示节点、速度、进度与预计剩余时间）并新增「设置 → 软件更新与加速线路」手动选线与重新测速入口。\n- **构建与审计**：官方单签名 `v2/v3` 校验通过，权限零增删，单元测试 `315 suites / 1,747 passed / 0 failed / 0 errors / 2 skipped`，`11/11` R8 JNI 防删通过，5 个核心锁定文件零变动。\n\n## 历史版本\n\n- `v5.3.88`（`versionCode = 685`）：`T-132` P2 安全、隐私、泄漏、缓存与热路径性能加固（`PublicUrlGuard`、单签名校验、地理缓存 TTL、日志正则预编译与缓冲写盘）。\n- `v5.3.87`（`versionCode = 684`）：`T-131` + `T-130 Batch 2`，应用内 APK 下载安装、顶部构建器仓库拉取、未连机无损跳转连机、自动清理临时缓存及 P1 安全收口。\n- `v5.3.86`（`versionCode = 683`）：`T-130 Batch 1` R8 JNI 防删与 P0 安全稳定性加固、`WL.PATCH` 两段式流程升级。\n- `v5.3.85`（`versionCode = 682`）：WL 构建器两阶段进度与 UI 优化（`T-129`），新增功能包在线拉取客户端（`FeaturePackStoreClient`）与就绪状态语义绿高亮。\n- `v5.3.84`（`versionCode = 681`）：修复 WL 构建器跨线程 GIL 死锁与 `DT_SONAME` 问题；清理旧版 `.nflut` 导入入口。\n- `v5.3.83`（`versionCode = 680`）：WL 构建器桥接诊断、取消标记与输出弹窗默认值优化。\n- `v5.3.69`（`versionCode = 666`）：修复 HyperOS / 夜间模式开关样式与后台守护恢复顺序。\n\n## 使用与免责声明\n\n- 本项目为第三方工具，与尼康公司（Nikon Corporation）无官方关联。\n- 下载后请核对 `SHA256SUMS.txt` 与 Release 页面一致再安装。\n",
+      "readme_md": "# Nikon Flow - 安卓版（闭源发布） / Nikon Flow Android (Releases Only)\n\n> **本仓库为闭源发布仓库，不包含任何 Android 源代码。**  \n> 仅用于发布已封装签名的官方 APK 安装包、校验值（`SHA256SUMS.txt`）与软件说明文档。\n\n## 软件简介\n\n**Nikon Flow** 是一款面向尼康 Z 系列相机（以 **Nikon Z30** 为主要实测机型，兼顾 Z6II / Z6III / Z8 / Z9 / Zf / Z50II / Z5II / ZR 等）的相机伴侣应用：\n\n- **三通道连接与高速传输**：支持 Wi-Fi AP、Wi-Fi STA 与 USB 有线连接，分块高速备份照片与视频。\n- **实时取景与远程控制**：LiveView 监看、触摸对焦、拍照、录像、连拍与常用参数控制。\n- **灵活色彩跨端桥接**：配合 [Nikon Flow - 灵活色彩（Windows V5）](https://github.com/linxibuyanwu-droid/nikon-flow-flexible-color) 或 [Linux ARM64 服务端](https://github.com/linxibuyanwu-droid/nikon-flow-linux-arm64)，实现 RAW + `.NP3` 显影与自动返图。\n- **色彩、水印与实况工具**：支持 `.NP3` / 3D LUT、水印合成、1–5 星 `.xmp` 无损评级、后台 GPS 写入及实况照片导出。\n- **WonderLantern Z30 扩展支持**：兼容 Z30 `WL.PATCH` 只读实况扩展协议（`0x9FA0` / `0x9FA2` / `0x9FA1`）与端上构建器。\n\n## 最新版本：`v5.3.90`（`versionCode = 687`）\n\n- **安装包下载**：请前往本仓库右侧 **Releases** 页面下载 `NikonFlow-v5.3.90-release.apk`（`32.11 MB`），或在 App「设置 → 检查更新」通过智能测速选线直接下载并校验安装。\n- **配套功能包**：建议在 App「设置 → 功能包管理」在线拉取 `wl-builder-v1.2.10`、`watermark-v1.3.0`、`portrait-v2.1.0`（[nikon-flow-feature-packs](https://github.com/linxibuyanwu-droid/nikon-flow-feature-packs/releases)）。\n- **系统要求**：Android 8.0（API 26）及以上，推荐 Android 10–15。\n- **SHA-256 校验值**：见 [SHA256SUMS.txt](SHA256SUMS.txt)\n  - `8a212ccaaab5671caef852203e7c81b6e92e48ebdc655844b26504bf7c27e747  NikonFlow-v5.3.90-release.apk`\n\n## `v5.3.90` 主要更新（`T-134`）\n\n- **智能下载系统第二阶段升级（软件更新 + 全部现有/未来功能包统一加速）**：\n  - **两阶段智能测速**：Stage-1 7 节点全并行 Range 初测（Wi-Fi `512 KB` / 移动 `128 KB`，无前 2 节点早停截断）+ Stage-2 前 2 名普通 `GET` 真实复测（Wi-Fi `1.5 MiB` / 移动 `512 KB`，小文件自动跳过复测），识破 Range 缓存假高速与瞬时突发限速。\n  - **优胜连接实时复用**：第二阶段优胜节点通过全部安全校验后直接保留活跃连接与 `1.5 MiB / 512 KB` 已读有效数据移交正式下载，落选连接立即关闭，消除重连掉速。\n  - **8 秒阻塞读停滞看门狗**：新增按单次连接绑定的独立看门狗，阻塞读取无数据满 8 秒或用户取消即刻断开唤醒，切换新节点前彻底解除旧看门狗，防误杀新连接；建连超时容灾与低速切线上限解耦。\n  - **多因子评分与 3 分钟缓存**：综合持续吞吐量、后半段持续速度、TTFB、速度波动度与按网络指纹隔离的历史真实下载 EWMA；`< 200 KB/s` 不缓存；下载弹窗支持展开查看各节点初测/复测速度详情。\n- **WL.PATCH 构建器功能冲突拦截、自动联动与错误原因透传**：\n  - 补齐 `focus-lock` vs `battery-percent` 互斥、`level-type-a` 依赖 `focus-lock`、`oversampled-1080p` 依赖 `open-gate` 校验及最新上游 4 项中文名；\n  - 勾选互斥项（如「电量百分比」）自动取消「对焦范围锁」并提示，失败弹窗直接展示 Python 真实异常与中文说明。\n- **构建与审计**：官方单签名 `v2/v3` 校验通过，权限零增删，单元测试 `317 suites / 1,768 passed / 0 failed / 0 errors / 2 skipped`，`11/11` R8 JNI 防删通过，`forbiddenInApk: []`。\n\n## 历史版本\n\n- `v5.3.89`（`versionCode = 686`）：`T-133` 智能下载系统第一阶段升级，软件更新与全部现有/未来功能包统一接入 7 节点并行测速、动态低速切换与跨线路 HTTP 206 断点续传。\n- `v5.3.88`（`versionCode = 685`）：`T-132` P2 安全/隐私/泄漏/缓存与热路径性能加固（`PublicUrlGuard`、单签名完整性校验、地理缓存 TTL、正则预编译等）。\n- `v5.3.87`（`versionCode = 684`）：`T-131` + `T-130 Batch 2`，应用内 APK 下载安装、顶部构建器仓库拉取、未连机无损跳转连机、自动清理临时缓存及 P1 安全收口。\n- `v5.3.86`（`versionCode = 683`）：`T-130 Batch 1` R8 JNI 防删与 P0 安全稳定性加固、`WL.PATCH` 两段式流程升级。\n- `v5.3.85`（`versionCode = 682`）：WL 构建器两阶段进度与 UI 优化（`T-129`），新增功能包在线拉取客户端与就绪状态语义绿高亮。\n- `v5.3.84`（`versionCode = 681`）：修复 WL 构建器跨线程 GIL 死锁与 `DT_SONAME` 问题；清理旧版 `.nflut` 导入入口。\n- `v5.3.83`（`versionCode = 680`）：WL 构建器桥接诊断、取消标记与输出弹窗默认值优化。\n- `v5.3.69`（`versionCode = 666`）：修复 HyperOS / 夜间模式开关样式与后台守护恢复顺序。\n\n## 使用与免责声明\n\n- 本项目为第三方工具，与尼康公司（Nikon Corporation）无官方关联。\n- 下载后请核对 `SHA256SUMS.txt` 与 Release 页面一致再安装。\n",
       "latest_release": {
-        "tag_name": "v5.3.89",
-        "name": "Nikon Flow Android v5.3.89",
-        "body": "## Nikon Flow Android `v5.3.89`（`versionCode = 686`）\r\n\r\n### 核心更新（`T-133` · Android 端智能下载系统全面升级）\r\n- **统一智能下载引擎（`com.nikonflow.app.download`）**：\r\n  - Android 应用在线更新（`.apk`）与在线功能包商店（水印、人像指导、滤镜与灵活色彩、WL 构建器及未来新增的所有 `.nflowpack` 功能包与已安装功能包在线更新）全面共用一套智能测速选线、动态切线与断点续传机制。\r\n- **7 节点并行 HTTP Range 真实测速（默认启用）**：\r\n  - 候选线路与官方下载中心网站一致：`gh-proxy.org`、`hk.gh-proxy.org`、`edgeone.gh-proxy.org`、`cdn.gh-proxy.org`、`ghfast.top`、`ghproxy.net`、`GitHub 官方直连`。\r\n  - 仅在实际点击下载文件时触发并行 Range 真实数据采样（Wi-Fi 单节点最多 `256 KB`、移动网络自动降至 `96 KB`），整体测速控制在 `3 秒` 内，获得优质样本后提前收敛并立即释放其余连接。\r\n  - 综合真实吞吐量、首字节时间（TTFB）、Range 稳定性与响应有效性选线；拦截 HTML 假页面与异常状态码，全部测速失败自动回退既有可信通道。\r\n- **下载期持续速度监控与动态切线**：\r\n  - 4 秒滑动窗口实时统计速度与预计剩余时间；连续 `8 秒` 低于 `200 KB/s` 或下载停滞/异常时自动评估备用节点，仅当备用节点明显更快时执行切换（单次下载最多切换 `3 次`）。\r\n  - 优选线路缓存 `10 分钟`，失败节点冷却 `5 分钟`，Wi-Fi 与移动网络切换时自动失效旧缓存。\r\n- **跨线路 HTTP 206 断点续传与完整文件校验**：\r\n  - 按版本/功能包/摘要隔离临时 `.part` 文件，跨线路续传严格核验 `HTTP 206` 与 `Content-Range` 一致性，遇 `HTTP 200`、范围不匹配或 `HTTP 416` 安全重置下载（绝不盲目追加）。\r\n  - 下载完成后对完整文件重新执行 `SHA-256` 校验，APK 继续执行包名、防降级版本与官方单签名一致性校验，功能包继续保留既有 `FeaturePackManager` RSA 签名与白名单校验。\r\n- **下载进度与线路设置优化**：\r\n  - 统一升级更新与功能包下载弹窗，实时展示测速阶段、当前节点、实时速度（自动适配 `KB/s` / `MB/s`）、下载进度与预计剩余时间，支持取消下载；新增「设置 → 软件更新与加速线路」及功能包仓库内手动选线/重新测速入口。\r\n\r\n### 校验与审计信息\r\n- **安装包**：`NikonFlow-v5.3.89-release.apk`（`33,658,685 B` / `32.10 MB`）\r\n- **SHA-256**：`952e3458f71e1289d4564a7ee400d9ec8e58c801a8f7a311495864ae284925fb`\r\n- **官方单签名证书 SHA-256**：`3d155c948042f48315e74340c605eb777d82feba409083fe4899b104348b198a`（`v2/v3`，与 `v5.3.88` 一致）\r\n- **权限变更**：相对 `v5.3.88` 零新增、零删减\r\n- **测试与构建**：全量单元测试 `315 suites / 1,747 passed / 0 failed / 0 errors / 2 skipped`（新增 `T133SmartDownloadSystemTest` `10/10`）、`:app:lintVitalRelease` 通过、`11/11` R8 JNI 防删通过、5 个核心锁定文件零变动。\r\n",
-        "html_url": "https://github.com/linxibuyanwu-droid/nikon-flow-android/releases/tag/v5.3.89",
-        "published_at": "2026-12-26T12:33:41Z",
+        "tag_name": "v5.3.90",
+        "name": "Nikon Flow Android v5.3.90",
+        "body": "# Nikon Flow Android `v5.3.90`（`versionCode = 687`）更新说明\n\n> 发布任务：`T-134` · 基线版本：`v5.3.89 / 686`\n\n## 一、智能下载系统第二阶段升级（软件更新 + 全部功能包统一加速）\n\n覆盖 **Android 在线更新（APK）** 及 **全部功能包在线商店**（水印、人像姿势、滤镜与灵活色彩、WL 构建器及未来新增的所有 `.nflowpack` 功能包）：\n\n1. **两阶段智能测速选线**：\n   - **第一阶段（全线路并行 Range 初测）**：7 条候选线路（`gh-proxy.org`、`hk.gh-proxy.org`、`edgeone.gh-proxy.org`、`cdn.gh-proxy.org`、`ghfast.top`、`ghproxy.net`、`GitHub 官方直连`）全部并行参与初测，取消“前 2 节点完成即截断”的早停，避免漏掉延迟略高但带宽大得多的优质节点；预算为 Wi-Fi `512 KB` / 移动网络 `128 KB`，超时上限 `3 秒`；\n   - **第二阶段（前 2 名普通 GET 真实复测）**：针对初测前 2 名发起不含 `Range` 头的普通 `GET` 复测（Wi-Fi `1.5 MiB` / 移动网络 `512 KB`，上限 `3 秒`，两阶段合计不超过 `6 秒`；`<= 512 KB` 小文件自动跳过复测），精准识破“仅对 Range 缓存快、正式下载慢”以及“前几十 KB 瞬时飙高、后半段限速”的伪高速节点。\n2. **Android 原生连接复用（零重连损耗）**：\n   - 全新下载场景下，第二阶段复测优胜节点在通过 HTTP 200、非 HTML、有效 ZIP 文件头与文件大小校验后，**直接保留其活跃连接及已读取的 `1.5 MiB / 512 KB` 有效数据无缝移交正式下载流**，同时立即关闭并释放落选节点连接，避免重新建连导致速度回落与流量浪费。\n3. **多因子线路评分 + 按网络隔离的历史学习**：\n   - 综合持续有效吞吐量（`0.25 * avg + 0.75 * min(tail, data)`）、首字节延迟（TTFB）、速度波动度（变异系数）、Range 支持度及该网络指纹下的历史真实下载 EWMA 表现；\n   - 优选线路缓存缩短至 **3 分钟**；持续速度低于 `200 KB/s` 的节点不缓存；一旦发生低速切换、停滞或失败立即使缓存失效并对异常节点冷却 `5 分钟`。\n4. **8 秒阻塞读取停滞看门狗修复**：\n   - 新增按单次 HTTP 连接绑定的独立守护看门狗 `StreamWatchToken`，在 `in.read()` 阻塞无数据满 **8 秒** 或用户点击取消时立即主动断开当前连接唤醒阻塞读，并在切换新节点前彻底解除旧看门狗，杜绝误杀新连接；\n   - 将建连超时/HTTP 错误的队列容灾遍历与下载中低速/停滞切换上限（`3 次`）解耦，同时支持跨线路 HTTP 206 + `Content-Range` 严格校验断点续传与全文件 `SHA-256` 重校验。\n5. **下载界面与防并发保护**：\n   - 进度弹窗新增可折叠/展开的 **「查看线路测速详情 ▾」**，真实展示各节点初测/复测速度、首字节延迟与当前线路标记，明确区分测速估值与正式下载实时速度；线路选择弹窗同步展示最新实测速度；\n   - 新增按 `packId` 防重复并发安装锁及页面销毁弹窗防泄漏处理。\n\n## 二、WL.PATCH 构建器功能冲突拦截、自动联动与错误原因透传\n\n1. **补齐上游 `build.py` 全部 3 条功能互斥/依赖校验**：\n   - **`focus-lock`（对焦范围锁）与 `battery-percent`（电量百分比）互斥**（共用原厂 `0x103BC4D0` 绘制入口）；\n   - **`level-type-a`（Type A 水平仪）依赖 `focus-lock`**；\n   - **`oversampled-1080p`（1080p 超采样）依赖 `open-gate`**；\n   - 补全最新上游 `main` 新增 4 项功能的中文名称（`1080p 超采样`、`主体防遮挡（实验）`、`跟踪找回（实验）`、`对焦跳动确认`）。\n2. **勾选自动联动**：勾选「电量百分比」时自动取消互斥的「对焦范围锁」并弹窗提示，勾选依赖项时自动补选必需前置项，避免直接点击构建后报错退出。\n3. **可读失败原因透传**：构建失败弹窗优先从构建输出日志提取最后一条 `ValueError` / `Error` 并附带中文冲突说明，不再只显示冷冰冰的 `构建器退出码=1`。\n\n## 三、校验信息\n- **APK 文件**：`NikonFlow-v5.3.90-release.apk`（`33,670,397 B` / `32.11 MB`）\n- **SHA-256**：`8a212ccaaab5671caef852203e7c81b6e92e48ebdc655844b26504bf7c27e747`\n- **签名证书**：官方单签名 `v2/v3`（与 `v5.3.89` 证书一致，`3d155c94…48b198a`）\n- **权限变更**：相对 `v5.3.89` 零新增、零删减\n",
+        "html_url": "https://github.com/linxibuyanwu-droid/nikon-flow-android/releases/tag/v5.3.90",
+        "published_at": "2026-12-26T16:18:23Z",
         "prerelease": false,
         "assets": [
           {
-            "name": "NikonFlow-v5.3.89-release.apk",
-            "size": 33658685,
+            "name": "NikonFlow-v5.3.90-release.apk",
+            "size": 33670397,
             "download_count": 0,
-            "browser_download_url": "https://github.com/linxibuyanwu-droid/nikon-flow-android/releases/download/v5.3.89/NikonFlow-v5.3.89-release.apk",
-            "updated_at": "2026-12-26T12:33:40Z",
-            "digest": "sha256:952e3458f71e1289d4564a7ee400d9ec8e58c801a8f7a311495864ae284925fb"
+            "browser_download_url": "https://github.com/linxibuyanwu-droid/nikon-flow-android/releases/download/v5.3.90/NikonFlow-v5.3.90-release.apk",
+            "updated_at": "2026-12-26T16:18:22Z",
+            "digest": "sha256:8a212ccaaab5671caef852203e7c81b6e92e48ebdc655844b26504bf7c27e747"
           },
           {
             "name": "SHA256SUMS.txt",
             "size": 97,
             "download_count": 0,
-            "browser_download_url": "https://github.com/linxibuyanwu-droid/nikon-flow-android/releases/download/v5.3.89/SHA256SUMS.txt",
-            "updated_at": "2026-12-26T12:33:36Z",
-            "digest": "sha256:ec691ed384fa3e1650d70001fbf8e85dc40bf01f7e028a7114c79220fd815c0a"
+            "browser_download_url": "https://github.com/linxibuyanwu-droid/nikon-flow-android/releases/download/v5.3.90/SHA256SUMS.txt",
+            "updated_at": "2026-12-26T16:18:02Z",
+            "digest": "sha256:47b6f4ca8e36bf90b04167a8bfedb26a30fdb425e002ca3488d28897b7e0af31"
           }
         ]
       },
       "releases": [
+        {
+          "tag_name": "v5.3.90",
+          "name": "Nikon Flow Android v5.3.90",
+          "body": "# Nikon Flow Android `v5.3.90`（`versionCode = 687`）更新说明\n\n> 发布任务：`T-134` · 基线版本：`v5.3.89 / 686`\n\n## 一、智能下载系统第二阶段升级（软件更新 + 全部功能包统一加速）\n\n覆盖 **Android 在线更新（APK）** 及 **全部功能包在线商店**（水印、人像姿势、滤镜与灵活色彩、WL 构建器及未来新增的所有 `.nflowpack` 功能包）：\n\n1. **两阶段智能测速选线**：\n   - **第一阶段（全线路并行 Range 初测）**：7 条候选线路（`gh-proxy.org`、`hk.gh-proxy.org`、`edgeone.gh-proxy.org`、`cdn.gh-proxy.org`、`ghfast.top`、`ghproxy.net`、`GitHub 官方直连`）全部并行参与初测，取消“前 2 节点完成即截断”的早停，避免漏掉延迟略高但带宽大得多的优质节点；预算为 Wi-Fi `512 KB` / 移动网络 `128 KB`，超时上限 `3 秒`；\n   - **第二阶段（前 2 名普通 GET 真实复测）**：针对初测前 2 名发起不含 `Range` 头的普通 `GET` 复测（Wi-Fi `1.5 MiB` / 移动网络 `512 KB`，上限 `3 秒`，两阶段合计不超过 `6 秒`；`<= 512 KB` 小文件自动跳过复测），精准识破“仅对 Range 缓存快、正式下载慢”以及“前几十 KB 瞬时飙高、后半段限速”的伪高速节点。\n2. **Android 原生连接复用（零重连损耗）**：\n   - 全新下载场景下，第二阶段复测优胜节点在通过 HTTP 200、非 HTML、有效 ZIP 文件头与文件大小校验后，**直接保留其活跃连接及已读取的 `1.5 MiB / 512 KB` 有效数据无缝移交正式下载流**，同时立即关闭并释放落选节点连接，避免重新建连导致速度回落与流量浪费。\n3. **多因子线路评分 + 按网络隔离的历史学习**：\n   - 综合持续有效吞吐量（`0.25 * avg + 0.75 * min(tail, data)`）、首字节延迟（TTFB）、速度波动度（变异系数）、Range 支持度及该网络指纹下的历史真实下载 EWMA 表现；\n   - 优选线路缓存缩短至 **3 分钟**；持续速度低于 `200 KB/s` 的节点不缓存；一旦发生低速切换、停滞或失败立即使缓存失效并对异常节点冷却 `5 分钟`。\n4. **8 秒阻塞读取停滞看门狗修复**：\n   - 新增按单次 HTTP 连接绑定的独立守护看门狗 `StreamWatchToken`，在 `in.read()` 阻塞无数据满 **8 秒** 或用户点击取消时立即主动断开当前连接唤醒阻塞读，并在切换新节点前彻底解除旧看门狗，杜绝误杀新连接；\n   - 将建连超时/HTTP 错误的队列容灾遍历与下载中低速/停滞切换上限（`3 次`）解耦，同时支持跨线路 HTTP 206 + `Content-Range` 严格校验断点续传与全文件 `SHA-256` 重校验。\n5. **下载界面与防并发保护**：\n   - 进度弹窗新增可折叠/展开的 **「查看线路测速详情 ▾」**，真实展示各节点初测/复测速度、首字节延迟与当前线路标记，明确区分测速估值与正式下载实时速度；线路选择弹窗同步展示最新实测速度；\n   - 新增按 `packId` 防重复并发安装锁及页面销毁弹窗防泄漏处理。\n\n## 二、WL.PATCH 构建器功能冲突拦截、自动联动与错误原因透传\n\n1. **补齐上游 `build.py` 全部 3 条功能互斥/依赖校验**：\n   - **`focus-lock`（对焦范围锁）与 `battery-percent`（电量百分比）互斥**（共用原厂 `0x103BC4D0` 绘制入口）；\n   - **`level-type-a`（Type A 水平仪）依赖 `focus-lock`**；\n   - **`oversampled-1080p`（1080p 超采样）依赖 `open-gate`**；\n   - 补全最新上游 `main` 新增 4 项功能的中文名称（`1080p 超采样`、`主体防遮挡（实验）`、`跟踪找回（实验）`、`对焦跳动确认`）。\n2. **勾选自动联动**：勾选「电量百分比」时自动取消互斥的「对焦范围锁」并弹窗提示，勾选依赖项时自动补选必需前置项，避免直接点击构建后报错退出。\n3. **可读失败原因透传**：构建失败弹窗优先从构建输出日志提取最后一条 `ValueError` / `Error` 并附带中文冲突说明，不再只显示冷冰冰的 `构建器退出码=1`。\n\n## 三、校验信息\n- **APK 文件**：`NikonFlow-v5.3.90-release.apk`（`33,670,397 B` / `32.11 MB`）\n- **SHA-256**：`8a212ccaaab5671caef852203e7c81b6e92e48ebdc655844b26504bf7c27e747`\n- **签名证书**：官方单签名 `v2/v3`（与 `v5.3.89` 证书一致，`3d155c94…48b198a`）\n- **权限变更**：相对 `v5.3.89` 零新增、零删减\n",
+          "html_url": "https://github.com/linxibuyanwu-droid/nikon-flow-android/releases/tag/v5.3.90",
+          "published_at": "2026-12-26T16:18:23Z",
+          "prerelease": false,
+          "assets": [
+            {
+              "name": "NikonFlow-v5.3.90-release.apk",
+              "size": 33670397,
+              "download_count": 0,
+              "browser_download_url": "https://github.com/linxibuyanwu-droid/nikon-flow-android/releases/download/v5.3.90/NikonFlow-v5.3.90-release.apk",
+              "updated_at": "2026-12-26T16:18:22Z",
+              "digest": "sha256:8a212ccaaab5671caef852203e7c81b6e92e48ebdc655844b26504bf7c27e747"
+            },
+            {
+              "name": "SHA256SUMS.txt",
+              "size": 97,
+              "download_count": 0,
+              "browser_download_url": "https://github.com/linxibuyanwu-droid/nikon-flow-android/releases/download/v5.3.90/SHA256SUMS.txt",
+              "updated_at": "2026-12-26T16:18:02Z",
+              "digest": "sha256:47b6f4ca8e36bf90b04167a8bfedb26a30fdb425e002ca3488d28897b7e0af31"
+            }
+          ]
+        },
         {
           "tag_name": "v5.3.89",
           "name": "Nikon Flow Android v5.3.89",
@@ -52,7 +78,7 @@
             {
               "name": "NikonFlow-v5.3.89-release.apk",
               "size": 33658685,
-              "download_count": 0,
+              "download_count": 15,
               "browser_download_url": "https://github.com/linxibuyanwu-droid/nikon-flow-android/releases/download/v5.3.89/NikonFlow-v5.3.89-release.apk",
               "updated_at": "2026-12-26T12:33:40Z",
               "digest": "sha256:952e3458f71e1289d4564a7ee400d9ec8e58c801a8f7a311495864ae284925fb"
@@ -60,7 +86,7 @@
             {
               "name": "SHA256SUMS.txt",
               "size": 97,
-              "download_count": 0,
+              "download_count": 1,
               "browser_download_url": "https://github.com/linxibuyanwu-droid/nikon-flow-android/releases/download/v5.3.89/SHA256SUMS.txt",
               "updated_at": "2026-12-26T12:33:36Z",
               "digest": "sha256:ec691ed384fa3e1650d70001fbf8e85dc40bf01f7e028a7114c79220fd815c0a"
@@ -78,7 +104,7 @@
             {
               "name": "NikonFlow-v5.3.88-release.apk",
               "size": 33644508,
-              "download_count": 11,
+              "download_count": 23,
               "browser_download_url": "https://github.com/linxibuyanwu-droid/nikon-flow-android/releases/download/v5.3.88/NikonFlow-v5.3.88-release.apk",
               "updated_at": "2026-12-26T12:06:28Z",
               "digest": "sha256:3bc08a9521f6edb80104acc0e024a20a38e86ee58cfaa1879f0cf4d091b8b34e"
@@ -96,7 +122,7 @@
             {
               "name": "NikonFlow-v5.3.87-release.apk",
               "size": 33641448,
-              "download_count": 17,
+              "download_count": 20,
               "browser_download_url": "https://github.com/linxibuyanwu-droid/nikon-flow-android/releases/download/v5.3.87/NikonFlow-v5.3.87-release.apk",
               "updated_at": "2026-12-26T10:39:34Z",
               "digest": "sha256:cfc6f2dc8ed6d7bdf016d5e97c752d6ade70c04b447adb8f666081b4017022b3"
@@ -403,7 +429,7 @@
           {
             "name": "NikonFlow-portrait-v2.1.0.nflowpack",
             "size": 83043640,
-            "download_count": 4,
+            "download_count": 17,
             "browser_download_url": "https://github.com/linxibuyanwu-droid/nikon-flow-feature-packs/releases/download/portrait-v2.1.0/NikonFlow-portrait-v2.1.0.nflowpack",
             "updated_at": "2026-12-26T10:42:12Z",
             "digest": "sha256:cb90f8440b2dc9eb2d475cd8dfea84099aa0feb7efaba5664fc25fe8b6677e95",
@@ -413,7 +439,7 @@
           {
             "name": "NikonFlow-watermark-v1.3.0.nflowpack",
             "size": 20504802,
-            "download_count": 1,
+            "download_count": 13,
             "browser_download_url": "https://github.com/linxibuyanwu-droid/nikon-flow-feature-packs/releases/download/watermark-v1.3.0/NikonFlow-watermark-v1.3.0.nflowpack",
             "updated_at": "2026-12-26T10:42:00Z",
             "digest": "sha256:ef766159b8dcd8787f7810b6ffbf45d406bbf27149f35035536274e37d1dfd39",
@@ -423,7 +449,7 @@
           {
             "name": "NikonFlow-wl_builder-v1.2.10.nflowpack",
             "size": 27899440,
-            "download_count": 5,
+            "download_count": 6,
             "browser_download_url": "https://github.com/linxibuyanwu-droid/nikon-flow-feature-packs/releases/download/wl-builder-v1.2.10/NikonFlow-wl_builder-v1.2.10.nflowpack",
             "updated_at": "2026-12-26T10:39:42Z",
             "digest": "sha256:e2fb95afd3eb88154e08d584afdffc2cf7eb011f51494c06f3301958795d3c9a",
@@ -482,7 +508,7 @@
             {
               "name": "NikonFlow-wl_builder-v1.2.10.nflowpack",
               "size": 27899440,
-              "download_count": 5,
+              "download_count": 6,
               "browser_download_url": "https://github.com/linxibuyanwu-droid/nikon-flow-feature-packs/releases/download/wl-builder-v1.2.10/NikonFlow-wl_builder-v1.2.10.nflowpack",
               "updated_at": "2026-12-26T10:39:42Z",
               "digest": "sha256:e2fb95afd3eb88154e08d584afdffc2cf7eb011f51494c06f3301958795d3c9a"
@@ -501,7 +527,7 @@
             {
               "name": "NikonFlow-watermark-v1.3.0.nflowpack",
               "size": 20504802,
-              "download_count": 1,
+              "download_count": 13,
               "browser_download_url": "https://github.com/linxibuyanwu-droid/nikon-flow-feature-packs/releases/download/watermark-v1.3.0/NikonFlow-watermark-v1.3.0.nflowpack",
               "updated_at": "2026-12-26T10:42:00Z",
               "digest": "sha256:ef766159b8dcd8787f7810b6ffbf45d406bbf27149f35035536274e37d1dfd39"
@@ -539,7 +565,7 @@
             {
               "name": "NikonFlow-portrait-v2.1.0.nflowpack",
               "size": 83043640,
-              "download_count": 4,
+              "download_count": 17,
               "browser_download_url": "https://github.com/linxibuyanwu-droid/nikon-flow-feature-packs/releases/download/portrait-v2.1.0/NikonFlow-portrait-v2.1.0.nflowpack",
               "updated_at": "2026-12-26T10:42:12Z",
               "digest": "sha256:cb90f8440b2dc9eb2d475cd8dfea84099aa0feb7efaba5664fc25fe8b6677e95"
