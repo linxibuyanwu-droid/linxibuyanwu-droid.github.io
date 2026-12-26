@@ -1,6 +1,6 @@
 {
   "owner": "linxibuyanwu-droid",
-  "generated_at": "2026-12-26T06:59:21Z",
+  "generated_at": "2026-12-26T10:40:11Z",
   "repos": [
     {
       "name": "nikon-flow-android",
@@ -9,30 +9,48 @@
       "category": "Android 客户端",
       "description": "Nikon Flow 安卓版（闭源发布）— 仅发布已签名 APK 与软件说明文档",
       "html_url": "https://github.com/linxibuyanwu-droid/nikon-flow-android",
-      "pushed_at": "2026-12-26T06:58:52Z",
+      "pushed_at": "2026-12-26T10:39:48Z",
       "stargazers_count": 0,
       "default_branch": "main",
       "source_zip_url": "https://github.com/linxibuyanwu-droid/nikon-flow-android/archive/refs/heads/main.zip",
-      "readme_md": "# Nikon Flow - 安卓版（闭源发布） / Nikon Flow Android (Releases Only)\n\n> **本仓库为闭源发布仓库，不包含任何 Android 源代码。**  \n> 仅用于发布已封装签名的官方 APK 安装包、校验值（`SHA256SUMS.txt`）与软件说明文档。\n\n## 软件简介\n\n**Nikon Flow** 是一款面向尼康 Z 系列相机（以 **Nikon Z30** 为主要实测机型，兼顾 Z6II / Z6III / Z8 / Z9 / Zf / Z50II / Z5II / ZR 等）的相机伴侣应用：\n\n- **三通道连接与高速传输**：支持 Wi-Fi AP、Wi-Fi STA 与 USB 有线连接，分块高速备份照片与视频。\n- **实时取景与远程控制**：LiveView 监看、触摸对焦、拍照、录像、连拍与常用参数控制。\n- **灵活色彩跨端桥接**：配合 [Nikon Flow - 灵活色彩（Windows V5）](https://github.com/linxibuyanwu-droid/nikon-flow-flexible-color) 或 [Linux ARM64 服务端](https://github.com/linxibuyanwu-droid/nikon-flow-linux-arm64)，实现 RAW + `.NP3` 显影与自动返图。\n- **色彩、水印与实况工具**：支持 `.NP3` / 3D LUT、水印合成、1–5 星 `.xmp` 无损评级、后台 GPS 写入及实况照片导出。\n- **WonderLantern Z30 扩展支持**：兼容 Z30 `WL.PATCH` 只读实况扩展协议（`0x9FA0` / `0x9FA2` / `0x9FA1`）。\n\n## 最新版本：`v5.3.86`（`versionCode = 683`）\n\n- **安装包下载**：请前往本仓库右侧 **Releases** 页面下载 `NikonFlow-v5.3.86-release.apk`（32.07 MB）。\n- **配套功能包**：建议在设置中在线拉取或导入 `wl-builder-v1.2.9`（[nikon-flow-feature-packs](https://github.com/linxibuyanwu-droid/nikon-flow-feature-packs/releases/tag/wl-builder-v1.2.9)）。\n- **系统要求**：Android 8.0（API 26）及以上，推荐 Android 10–15。\n- **SHA-256 校验值**：见 [SHA256SUMS.txt](SHA256SUMS.txt)\n  - `f3d42a20b6738f4d354c1f85f87047ae26ab714c1d0c1560b845f093d5e64a0c  NikonFlow-v5.3.86-release.apk`\n\n## `v5.3.86` 主要更新\n\n- **Release R8 JNI 防删与 P0 安全稳定性加固**（`T-130 Batch 1`）：\n  - 补齐 ONNX Runtime / MediaPipe / 自研 JNI R8 保留规则（`11/11` 防删门禁通过），恢复 Release 正式包人像与 AI 推理能力。\n  - 加固 `FilterStore` 路径穿越拦截、`AppBackupManager` 敏感配置白名单导出与 `WonderLanternUpstreamClient` HTTPS 优先及 ZipSlip/体积上限校验。\n  - 修复未装包提前退出 NPE、24–45MP 大图主线程解码 OOM、Android 14/15 前台服务启动/停止契约与锁残留；取消开启 VPN 强杀进程；新增未捕获崩溃同步脱敏落盘。\n- **WL 构建器 `WL.PATCH` 稳定性与两段式流程升级**（配套 `wl_builder v1.2.9`）：\n  - 修复二次构建崩溃与 `libkeystone.so` 无害 stderr 误报红警，新增进程级 Python JNI 互斥锁与构建单飞锁。\n  - 统一「步骤 1/2 构建基础 `WL.PATCH` → 步骤 2/2 刷入本地 `nikonflow-lvp-bridge` 补丁 → 二级弹窗推送相机或保存本地」两段式流程，实时汇报汇编进度并支持汇编缓存提速。\n- **构建与审计**：官方签名 `v2/v3` 校验通过，单元测试 `1715 passed / 0 failed / 0 errors / 2 skipped`，`forbiddenInApk: []`。\n\n## 历史版本\n\n- `v5.3.85`（`versionCode = 682`）：WL 构建器两阶段进度与 UI 优化（`T-129`），新增功能包在线拉取客户端（`FeaturePackStoreClient`）与就绪状态语义绿高亮。\n- `v5.3.84`（`versionCode = 681`）：修复 WL 构建器跨线程 GIL 死锁与 `DT_SONAME` 问题；清理旧版 `.nflut` 导入入口。\n- `v5.3.83`（`versionCode = 680`）：WL 构建器桥接诊断、取消标记与输出弹窗默认值优化。\n- `v5.3.69`（`versionCode = 666`）：修复 HyperOS / 夜间模式开关样式与后台守护恢复顺序。\n\n## 使用与免责声明\n\n- 本项目为第三方工具，与尼康公司（Nikon Corporation）无官方关联。\n- 下载后请核对 `SHA256SUMS.txt` 与 Release 页面一致再安装。\n",
+      "readme_md": "# Nikon Flow - 安卓版（闭源发布） / Nikon Flow Android (Releases Only)\n\n> **本仓库为闭源发布仓库，不包含任何 Android 源代码。**  \n> 仅用于发布已封装签名的官方 APK 安装包、校验值（`SHA256SUMS.txt`）与软件说明文档。\n\n## 软件简介\n\n**Nikon Flow** 是一款面向尼康 Z 系列相机（以 **Nikon Z30** 为主要实测机型，兼顾 Z6II / Z6III / Z8 / Z9 / Zf / Z50II / Z5II / ZR 等）的相机伴侣应用：\n\n- **三通道连接与高速传输**：支持 Wi-Fi AP、Wi-Fi STA 与 USB 有线连接，分块高速备份照片与视频。\n- **实时取景与远程控制**：LiveView 监看、触摸对焦、拍照、录像、连拍与常用参数控制。\n- **灵活色彩跨端桥接**：配合 [Nikon Flow - 灵活色彩（Windows V5）](https://github.com/linxibuyanwu-droid/nikon-flow-flexible-color) 或 [Linux ARM64 服务端](https://github.com/linxibuyanwu-droid/nikon-flow-linux-arm64)，实现 RAW + `.NP3` 显影与自动返图。\n- **色彩、水印与实况工具**：支持 `.NP3` / 3D LUT、水印合成、1–5 星 `.xmp` 无损评级、后台 GPS 写入及实况照片导出。\n- **WonderLantern Z30 扩展支持**：兼容 Z30 `WL.PATCH` 只读实况扩展协议（`0x9FA0` / `0x9FA2` / `0x9FA1`）。\n\n## 最新版本：`v5.3.87`（`versionCode = 684`）\n\n- **安装包下载**：请前往本仓库右侧 **Releases** 页面下载 `NikonFlow-v5.3.87-release.apk`（32.08 MB），或从 `v5.3.87` 起在 App「设置 → 检查更新」直接下载并校验安装。\n- **配套功能包**：建议在设置顶部卡片直接拉取或导入 `wl-builder-v1.2.10`（[nikon-flow-feature-packs](https://github.com/linxibuyanwu-droid/nikon-flow-feature-packs/releases/tag/wl-builder-v1.2.10)）。\n- **系统要求**：Android 8.0（API 26）及以上，推荐 Android 10–15。\n- **SHA-256 校验值**：见 [SHA256SUMS.txt](SHA256SUMS.txt)\n  - `cfc6f2dc8ed6d7bdf016d5e97c752d6ade70c04b447adb8f666081b4017022b3  NikonFlow-v5.3.87-release.apk`\n\n## `v5.3.87` 主要更新\n\n- **`WL.PATCH` 原生稳定性与构建器体验升级（`T-131`）**：\n  - 配合 `wl_builder v1.2.10`（回退 `shared_ks` 单例复用 + 8 MB 栈独立 `pthread` `libwlpybridge.so` + 非易失 `WL_ASM_CACHE`），消除原生崩溃面并新增逐汇编写入面包屑。\n  - 顶部「相机扩展资源」卡片置顶新增 **「从仓库拉取构建器（最新版）」**；未连机编完后可点击 **「前往连接相机 ›」** 无损返回并自动勾选推送；构建/导出完毕自动清理临时缓存；二级弹窗增加异常兜底。\n- **应用内更新下载与校验安装**：\n  - 「检查更新」支持应用内进度条下载、`size` + `SHA-256` + 包名 + 防降级 + **同官方签名证书**校验后拉起系统安装器（新增 `REQUEST_INSTALL_PACKAGES` 权限）；「历史版本与更新说明」保留打开项目发布页。\n- **P1 安全加固与实锤 Bug 修复（`T-130 Batch 2`）**：\n  - 启用 `usesCleartextTraffic=\"false\"` + `network_security_config.xml`；收敛导出组件/WebView/DeepLink；加固自动配对、远控权限（前置到 `PTP1`）、FTP 受信校验、更新/商店域名白名单与手动重定向。\n  - 修复快门音 `.wav.wav` Bug 与 `FeaturePackSharing` 漏 `\"wl_builder\"`；修复多处线程/轮询/弹窗泄漏及 `FilterActivity` 有界 `LruCache`。\n- **构建与审计**：官方签名 `v2/v3` 校验通过，单元测试 `1724 passed / 0 failed / 0 errors / 2 skipped`，`forbiddenInApk: []`。\n\n## 历史版本\n\n- `v5.3.86`（`versionCode = 683`）：`T-130 Batch 1` R8 JNI 防删与 P0 安全稳定性加固、`WL.PATCH` 两段式流程升级。\n- `v5.3.85`（`versionCode = 682`）：WL 构建器两阶段进度与 UI 优化（`T-129`），新增功能包在线拉取客户端（`FeaturePackStoreClient`）与就绪状态语义绿高亮。\n- `v5.3.84`（`versionCode = 681`）：修复 WL 构建器跨线程 GIL 死锁与 `DT_SONAME` 问题；清理旧版 `.nflut` 导入入口。\n- `v5.3.83`（`versionCode = 680`）：WL 构建器桥接诊断、取消标记与输出弹窗默认值优化。\n- `v5.3.69`（`versionCode = 666`）：修复 HyperOS / 夜间模式开关样式与后台守护恢复顺序。\n\n## 使用与免责声明\n\n- 本项目为第三方工具，与尼康公司（Nikon Corporation）无官方关联。\n- 下载后请核对 `SHA256SUMS.txt` 与 Release 页面一致再安装。\n",
       "latest_release": {
-        "tag_name": "v5.3.86",
-        "name": "Nikon Flow 安卓版 v5.3.86 (versionCode 683)",
-        "body": "## Nikon Flow 安卓版 v5.3.86 (versionCode = 683)\n\n### P0 稳定性与安全急救（T-130 Batch 1）\n- **修复 Release 包 R8 混淆误删 ONNX Runtime / MediaPipe JNI 类**（TensorInfo / NodeInfo / OnnxTensor / OrtException / MediaPipeException 等 11 个关键类全部通过 usage.txt 与 mapping.txt 防删门禁），恢复正式包人像抠图与关键点推理能力。\n- **修复安全漏洞**：\n  - FilterStore 封堵外部 .json 配方 \baseLutFile / \baseNativeFile 路径穿越（../）；\n  - AppBackupManager 导出与恢复锁定为严格静态非敏感白名单（不再明文导出 \ftp_push / geocode_cache / camera_gps / \transport_records / local_accounts / windows_color_bridge）；\n  - WonderLanternUpstreamClient 禁用 http:// 前缀、可执行源码下载默认优先官方 GitHub HTTPS 并补齐 ZIP 大小/条目/canonical 路径与镜像 SHA 校验。\n- **修复多处崩溃与阻塞**：\n  - 修复未安装滤镜/水印包提前退出时的 NullPointerException；\n  - 壁纸设置/加载与相机预览改为后台采样解码（防 24–45MP 大图主线程 OOM）；\n  - 修复 CameraConnectionService 在 Android 14/15 (\targetSdk=35) 下的前台服务早退与后台停锁问题；\n  - 为 WonderLanternBuilderRuntime 增加进程级 NATIVE_PYTHON_LOCK 并发互斥；\n  - 取消 VpnAccessGuard 开启 VPN 1.5s 强杀进程策略，改为非阻断告警；\n  - 新增 AppLogger.recordUncaughtCrashSync() 同步直写脱敏版 crash-last.log（无 PII，可配合 mapping.txt 定位线上崩溃）。\n- **WL.PATCH 构建体验与流程修复**（配套 [wl-builder-v1.2.9](https://github.com/linxibuyanwu-droid/nikon-flow-feature-packs/releases/tag/wl-builder-v1.2.9)）：\n  - 进度条明确分为「步骤 1/2 构建基础 WL.PATCH（实时汇编进度）」→「步骤 2/2 刷入本地 \nikonflow-lvp-bridge 补丁」→ 完成后弹二级输出弹窗（对齐 LUT/NP3 流程）；\n  - 消除 libkeystone.so 无害 stderr 告警引发的误报崩溃提示，增加单飞防重入、阶段日志落盘与退出取消标记。\n\n### 合规与质量审计\n- 官方签名 v2/v3 校验通过（3d155c948042f48315e74340c605eb777d82feba409083fe4899b104348b198a）\n- 单元测试：311 套 / 1,715 通过 / \u0000 失败 / \u0000 错误 / 2 跳过\n- R8 JNI 防删门禁：11/11 全部通过；5 项锁定核心文件哈希 100% 未变动；APK 违规文件 \u0000 项\n\n### SHA-256\n```\nf3d42a20b6738f4d354c1f85f87047ae26ab714c1d0c1560b845f093d5e64a0c  NikonFlow-v5.3.86-release.apk\n```\n\n> 本项目为第三方工具，与尼康公司（Nikon Corporation）无官方关联。下载后请核对 SHA-256。",
-        "html_url": "https://github.com/linxibuyanwu-droid/nikon-flow-android/releases/tag/v5.3.86",
-        "published_at": "2026-12-26T06:55:35Z",
+        "tag_name": "v5.3.87",
+        "name": "Nikon Flow Android v5.3.87",
+        "body": "## Nikon Flow Android `v5.3.87`（`versionCode = 684`）\r\n\r\n### 核心更新（`T-131` · 汇总 `T-130 Batch 2`）\r\n- **WL 构建器崩溃防线与体验升级（配套 `wl_builder v1.2.10`）**：\r\n  - 顶部「相机扩展资源」卡片置顶新增 **「从仓库拉取构建器（最新版）」**，支持已装/未装双态一键联网更新。\r\n  - **未连机「确认输出」弹窗无损跳转连机**：编完 LUT / NP3 / 快门音 / `WL.PATCH` 若尚未连接 Z30，可直接点 **「前往连接相机 ›」**，连上返回自动重弹并默认勾选推送，绝不丢失已编译成品。\r\n  - **自动清理临时缓存**：构建/导出/取消/失败结束自动清理 `wl-export-staging/`、`lut-src-*`、`built-WL.PATCH`、`*-stdout.log` 等临时产物（保护源码、固件、Python 与 `WL_ASM_CACHE`）。\r\n  - 二级弹窗切换新增 `runSafeUiPopup` 异常兜底与 `2.5s` 节流进度日志落盘；修复 `FilterActivity` 有界 `LruCache` 编译问题。\r\n- **应用内更新下载与校验安装**：\r\n  - 「检查更新」支持应用内带进度条下载 APK（主源失败回退镜像 1 次），强制校验 `size`、`SHA-256`、包名、防降级 `versionCode` 与 **官方签名证书一致** 后拉起系统安装器（新增 `REQUEST_INSTALL_PACKAGES` 权限）；「历史版本与更新说明」保留打开项目发布页。\r\n- **P1 安全加固与实锤 Bug 修复（`T-130 Batch 2`）**：\r\n  - 启用 `usesCleartextTraffic=\"false\"` + `network_security_config.xml`；收敛 `ExternalFilterImportActivity`、`QrScanActivity`、`OnlineCatalogWebActivity` 边界；`WonderLanternBuilderActivity` 增加 `configChanges`。\r\n  - 加固 `BridgeAutoConnectManager`、`BridgeClient`、`LocalAccount`、`LocalGroup`（权限前置到 `PTP1`）、`FtpPushServer`、`AppUpdateChecker`、`FeaturePackStoreClient`。\r\n  - 修复快门音 `.wav.wav` 双后缀 Bug 与 `FeaturePackSharing` 漏 `\"wl_builder\"`；修复 `SettingsActivity` / `CameraFragment` / `WindowsBridgeActivity` / `BridgeRenderCoordinator` 泄漏与 `WonderLanternBuilderRuntime` 取消标志时序。\r\n\r\n### 校验信息\r\n- **APK**：`NikonFlow-v5.3.87-release.apk`（`33,641,448 B` / `32.08 MB`）\r\n- **SHA-256**：`cfc6f2dc8ed6d7bdf016d5e97c752d6ade70c04b447adb8f666081b4017022b3`\r\n- **单元测试**：`313 suites / 1724 passed / 0 failed / 2 skipped`\r\n- **配套功能包**：建议同步拉取 [`wl-builder-v1.2.10`](https://github.com/linxibuyanwu-droid/nikon-flow-feature-packs/releases/tag/wl-builder-v1.2.10) 并重启应用。\r\n",
+        "html_url": "https://github.com/linxibuyanwu-droid/nikon-flow-android/releases/tag/v5.3.87",
+        "published_at": "2026-12-26T10:39:35Z",
         "prerelease": false,
         "assets": [
           {
-            "name": "NikonFlow-v5.3.86-release.apk",
-            "size": 33632284,
+            "name": "NikonFlow-v5.3.87-release.apk",
+            "size": 33641448,
             "download_count": 0,
-            "browser_download_url": "https://github.com/linxibuyanwu-droid/nikon-flow-android/releases/download/v5.3.86/NikonFlow-v5.3.86-release.apk",
-            "updated_at": "2026-12-26T06:55:34Z",
-            "digest": "sha256:f3d42a20b6738f4d354c1f85f87047ae26ab714c1d0c1560b845f093d5e64a0c"
+            "browser_download_url": "https://github.com/linxibuyanwu-droid/nikon-flow-android/releases/download/v5.3.87/NikonFlow-v5.3.87-release.apk",
+            "updated_at": "2026-12-26T10:39:34Z",
+            "digest": "sha256:cfc6f2dc8ed6d7bdf016d5e97c752d6ade70c04b447adb8f666081b4017022b3"
           }
         ]
       },
       "releases": [
+        {
+          "tag_name": "v5.3.87",
+          "name": "Nikon Flow Android v5.3.87",
+          "body": "## Nikon Flow Android `v5.3.87`（`versionCode = 684`）\r\n\r\n### 核心更新（`T-131` · 汇总 `T-130 Batch 2`）\r\n- **WL 构建器崩溃防线与体验升级（配套 `wl_builder v1.2.10`）**：\r\n  - 顶部「相机扩展资源」卡片置顶新增 **「从仓库拉取构建器（最新版）」**，支持已装/未装双态一键联网更新。\r\n  - **未连机「确认输出」弹窗无损跳转连机**：编完 LUT / NP3 / 快门音 / `WL.PATCH` 若尚未连接 Z30，可直接点 **「前往连接相机 ›」**，连上返回自动重弹并默认勾选推送，绝不丢失已编译成品。\r\n  - **自动清理临时缓存**：构建/导出/取消/失败结束自动清理 `wl-export-staging/`、`lut-src-*`、`built-WL.PATCH`、`*-stdout.log` 等临时产物（保护源码、固件、Python 与 `WL_ASM_CACHE`）。\r\n  - 二级弹窗切换新增 `runSafeUiPopup` 异常兜底与 `2.5s` 节流进度日志落盘；修复 `FilterActivity` 有界 `LruCache` 编译问题。\r\n- **应用内更新下载与校验安装**：\r\n  - 「检查更新」支持应用内带进度条下载 APK（主源失败回退镜像 1 次），强制校验 `size`、`SHA-256`、包名、防降级 `versionCode` 与 **官方签名证书一致** 后拉起系统安装器（新增 `REQUEST_INSTALL_PACKAGES` 权限）；「历史版本与更新说明」保留打开项目发布页。\r\n- **P1 安全加固与实锤 Bug 修复（`T-130 Batch 2`）**：\r\n  - 启用 `usesCleartextTraffic=\"false\"` + `network_security_config.xml`；收敛 `ExternalFilterImportActivity`、`QrScanActivity`、`OnlineCatalogWebActivity` 边界；`WonderLanternBuilderActivity` 增加 `configChanges`。\r\n  - 加固 `BridgeAutoConnectManager`、`BridgeClient`、`LocalAccount`、`LocalGroup`（权限前置到 `PTP1`）、`FtpPushServer`、`AppUpdateChecker`、`FeaturePackStoreClient`。\r\n  - 修复快门音 `.wav.wav` 双后缀 Bug 与 `FeaturePackSharing` 漏 `\"wl_builder\"`；修复 `SettingsActivity` / `CameraFragment` / `WindowsBridgeActivity` / `BridgeRenderCoordinator` 泄漏与 `WonderLanternBuilderRuntime` 取消标志时序。\r\n\r\n### 校验信息\r\n- **APK**：`NikonFlow-v5.3.87-release.apk`（`33,641,448 B` / `32.08 MB`）\r\n- **SHA-256**：`cfc6f2dc8ed6d7bdf016d5e97c752d6ade70c04b447adb8f666081b4017022b3`\r\n- **单元测试**：`313 suites / 1724 passed / 0 failed / 2 skipped`\r\n- **配套功能包**：建议同步拉取 [`wl-builder-v1.2.10`](https://github.com/linxibuyanwu-droid/nikon-flow-feature-packs/releases/tag/wl-builder-v1.2.10) 并重启应用。\r\n",
+          "html_url": "https://github.com/linxibuyanwu-droid/nikon-flow-android/releases/tag/v5.3.87",
+          "published_at": "2026-12-26T10:39:35Z",
+          "prerelease": false,
+          "assets": [
+            {
+              "name": "NikonFlow-v5.3.87-release.apk",
+              "size": 33641448,
+              "download_count": 0,
+              "browser_download_url": "https://github.com/linxibuyanwu-droid/nikon-flow-android/releases/download/v5.3.87/NikonFlow-v5.3.87-release.apk",
+              "updated_at": "2026-12-26T10:39:34Z",
+              "digest": "sha256:cfc6f2dc8ed6d7bdf016d5e97c752d6ade70c04b447adb8f666081b4017022b3"
+            }
+          ]
+        },
         {
           "tag_name": "v5.3.86",
           "name": "Nikon Flow 安卓版 v5.3.86 (versionCode 683)",
@@ -44,7 +62,7 @@
             {
               "name": "NikonFlow-v5.3.86-release.apk",
               "size": 33632284,
-              "download_count": 0,
+              "download_count": 5,
               "browser_download_url": "https://github.com/linxibuyanwu-droid/nikon-flow-android/releases/download/v5.3.86/NikonFlow-v5.3.86-release.apk",
               "updated_at": "2026-12-26T06:55:34Z",
               "digest": "sha256:f3d42a20b6738f4d354c1f85f87047ae26ab714c1d0c1560b845f093d5e64a0c"
@@ -317,28 +335,28 @@
       "category": "Android 功能包",
       "description": "Nikon Flow 功能包合集（合规公开版）— 仅发布不含 .NP3/商业 SDK/固件的已签名 .nflowpack",
       "html_url": "https://github.com/linxibuyanwu-droid/nikon-flow-feature-packs",
-      "pushed_at": "2026-12-26T06:58:57Z",
+      "pushed_at": "2026-12-26T10:39:53Z",
       "stargazers_count": 0,
       "default_branch": "main",
       "source_zip_url": "https://github.com/linxibuyanwu-droid/nikon-flow-feature-packs/archive/refs/heads/main.zip",
-      "readme_md": "# Nikon Flow 功能包 / Nikon Flow Feature Packs\n\n本仓库用于发布适用于 **Nikon Flow Android 端** 的已签名 `.nflowpack` 功能包（**非商用开源生态配套，不含 Nikon 官方商业 SDK、原厂固件 `Z_30_0120.bin` 或任何私钥**）。\n\n---\n\n## 原作者与上游开源致谢（重要声明）\n\n**`wl_builder`（WL 构建器功能包）是对开源项目 [WonderLantern/wonder-lantern-z30](https://github.com/WonderLantern/wonder-lantern-z30)（维护者与贡献者：`RealCaCl2` / Wonder Lantern Z30 contributors）的移动端构建器移植与封装成果，并非本仓库原创核心构建算法。**\n\n- **上游原仓库**：[https://github.com/WonderLantern/wonder-lantern-z30](https://github.com/WonderLantern/wonder-lantern-z30)\n- **原版许可证遵循**：\n  - 上游原创代码与文档：**MIT License**（`Copyright (c) 2026 Wonder Lantern Z30 contributors`）；\n  - 白盒色彩引擎相关文件（`whitebox_fc.py`、`nonfc_ops.py`、`whitebox_compiler.py` 等）：**MIT Non-Commercial（MIT-NC，仅限非商用）**；\n  - 部分功能模块（声音 / 菜单 / LUT 等）：**Wonder Lantern Community License**（详见上游仓库 `THIRD_PARTY_NOTICES.md` 与 `licenses/`）；\n  - 第三方软件及尼康官方固件/资源不因上述许可证获得再许可；本功能包**仅用于个人学习与非商用用途**。\n\n---\n\n## 已发布功能包\n\n| 功能包 | 版本 | 体积 | 说明 | 校验值 |\n| --- | --- | --- | --- | --- |\n| **`NikonFlow-wl_builder-v1.2.9.nflowpack`** | `v1.2.9` | `26.61 MB` | **WL 构建器功能包**（基于 [WonderLantern/wonder-lantern-z30](https://github.com/WonderLantern/wonder-lantern-z30) 移植，**非商用**）：升级 `wl_runner.py` 复用单一 Keystone ARM 引擎（修复二次构建崩溃）、逐汇编响应取消、实时汇报 `[1/2]`/`[2/2]` 构建进度并持久化 `WL_ASM_CACHE`（同版本二次构建大幅提速）；内置嵌入式 Python 3.12（`DT_SONAME`、`PyEval_SaveThread`、`dynload` 43/43 与 `numpy` 19/19 `RUNPATH` 修复）、`libkeystone.so`、注入器与上游 `cloud_np3` / `builtin_luts.zip` 资产。**不含 `Z_30_0120.bin` 原厂固件。** | 见 [SHA256SUMS.txt](SHA256SUMS.txt) |\n| **`NikonFlow-watermark-v1.2.0.nflowpack`** | `v1.2.0` | `19.55 MB` | **水印功能包**：**135 款**已校验 EXIF 全字符字体（剔除 `Adobe Blank` 等 3 款不可用字体，新增 `Cinzel`、`Cormorant Garamond`、`DM Sans`、`Inter`、`JetBrains Mono`、`Montserrat`、`Oswald`、`Playfair Display`、`Poppins`、`Space Mono`、`Great Vibes`、`Dancing Script` 12 款 SIL OFL 字体及官方 `OFL.txt`）、**16 个** Tabler MIT 相机/取景 SVG 图标、**564/564 唯一模板**（压缩省 `381.8 KB`，修复 `size=0.004` 越界与 16 组重复），`0` 个 `.NP3` / `0` 个 `.bin`。 | 见 [SHA256SUMS.txt](SHA256SUMS.txt) |\n\n> 注：`wl_builder v1.2.9` 推荐配合 **Nikon Flow Android 端 `v5.3.86`（`versionCode = 683`）及以上**使用；`watermark v1.2.0` 兼容 **`versionCode >= 229`** 全版本；历史版本（`wl-builder-v1.2.8`、`wl-builder-v1.2.5`、`wl-builder-v1.2.3`、`watermark-v1.1.0`）保留在 Releases 中。`NikonFlow-filters-v2.3.0.nflowpack` 因含 162 套独立 `.NP3` 云创文件，未在本公开仓库发布。\n\n## 安装方法\n\n1. **App 内直拉（推荐）**：打开 **Nikon Flow（`v5.3.85` 及以上）→ 设置 → 功能包管理 → 从仓库检查并拉取最新功能包**，一键校验并导入；\n2. **手动导入**：从右侧 **Releases**（或 [Nikon Flow 下载中心](https://linxibuyanwu-droid.github.io/)）下载对应 `.nflowpack` 文件到手机，在 **设置 → 功能包管理 → 加载下载好的功能包（可多选）** 选择导入；\n3. 替换升级 `wl_builder` 后请彻底关闭并重启 App；构建 `WL.PATCH` 时，请自行准备尼康官方原厂 **`Z_30_0120.bin`** 并在 App 内首次选择记忆路径。\n",
+      "readme_md": "# Nikon Flow 功能包 / Nikon Flow Feature Packs\n\n本仓库用于发布适用于 **Nikon Flow Android 端** 的已签名 `.nflowpack` 功能包（**非商用开源生态配套，不含 Nikon 官方商业 SDK、原厂固件 `Z_30_0120.bin` 或任何私钥**）。\n\n---\n\n## 原作者与上游开源致谢（重要声明）\n\n**`wl_builder`（WL 构建器功能包）是对开源项目 [WonderLantern/wonder-lantern-z30](https://github.com/WonderLantern/wonder-lantern-z30)（维护者与贡献者：`RealCaCl2` / Wonder Lantern Z30 contributors）的移动端构建器移植与封装成果，并非本仓库原创核心构建算法。**\n\n- **上游原仓库**：[https://github.com/WonderLantern/wonder-lantern-z30](https://github.com/WonderLantern/wonder-lantern-z30)\n- **原版许可证遵循**：\n  - 上游原创代码与文档：**MIT License**（`Copyright (c) 2026 Wonder Lantern Z30 contributors`）；\n  - 白盒色彩引擎相关文件（`whitebox_fc.py`、`nonfc_ops.py`、`whitebox_compiler.py` 等）：**MIT Non-Commercial（MIT-NC，仅限非商用）**；\n  - 部分功能模块（声音 / 菜单 / LUT 等）：**Wonder Lantern Community License**（详见上游仓库 `THIRD_PARTY_NOTICES.md` 与 `licenses/`）；\n  - 第三方软件及尼康官方固件/资源不因上述许可证获得再许可；本功能包**仅用于个人学习与非商用用途**。\n\n---\n\n## 已发布功能包\n\n| 功能包 | 版本 | 体积 | 说明 | 校验值 |\n| --- | --- | --- | --- | --- |\n| **`NikonFlow-wl_builder-v1.2.10.nflowpack`** | `v1.2.10` | `26.61 MB` | **WL 构建器功能包**（基于 [WonderLantern/wonder-lantern-z30](https://github.com/WonderLantern/wonder-lantern-z30) 移植，**非商用**）：回退 `v1.2.9` `shared_ks` 单例复用、重编 16KB 对齐 **8 MB 栈独立 `pthread` `libwlpybridge.so`**、逐汇编记录 `last-breadcrumb.txt`、将 `WL_ASM_CACHE` 迁至非易失 `wl-builder-py/asm_cache/` 并容错加载、补回 `signatureAlgorithm`；内置嵌入式 Python 3.12（`DT_SONAME`、`PyEval_SaveThread`、`dynload` 43/43 与 `numpy` 19/19 `RUNPATH` 修复）、`libkeystone.so`、注入器与上游 `cloud_np3` / `builtin_luts.zip` 资产。**不含 `Z_30_0120.bin` 原厂固件。** | 见 [SHA256SUMS.txt](SHA256SUMS.txt) |\n| **`NikonFlow-watermark-v1.2.0.nflowpack`** | `v1.2.0` | `19.55 MB` | **水印功能包**：**135 款**已校验 EXIF 全字符字体（剔除 `Adobe Blank` 等 3 款不可用字体，新增 12 款 SIL OFL 字体及官方 `OFL.txt`）、**16 个** Tabler MIT 相机/取景 SVG 图标、**564/564 唯一模板**（压缩省 `381.8 KB`，修复 `size=0.004` 越界与 16 组重复），`0` 个 `.NP3` / `0` 个 `.bin`。 | 见 [SHA256SUMS.txt](SHA256SUMS.txt) |\n\n> 注：`wl_builder v1.2.10` 推荐配合 **Nikon Flow Android 端 `v5.3.87`（`versionCode = 684`）及以上**使用；`watermark v1.2.0` 兼容 **`versionCode >= 229`** 全版本；历史版本（`wl-builder-v1.2.9`、`wl-builder-v1.2.8`、`wl-builder-v1.2.5`、`wl-builder-v1.2.3`、`watermark-v1.1.0`）保留在 Releases 中。`NikonFlow-filters-v2.3.0.nflowpack` 因含 162 套独立 `.NP3` 云创文件，未在本公开仓库发布。\n\n## 安装方法\n\n1. **App 内直拉（推荐）**：打开 **Nikon Flow（`v5.3.87` 及以上）→ 设置**，在顶部「相机扩展资源」卡片直接点 **「从仓库拉取构建器（最新版）」**，或在「功能包管理」中一键校验导入；\n2. **手动导入**：从右侧 **Releases**（或 [Nikon Flow 下载中心](https://linxibuyanwu-droid.github.io/)）下载对应 `.nflowpack` 文件到手机，在 **设置 → 功能包管理 → 加载下载好的功能包（可多选）** 选择导入；\n3. 替换升级 `wl_builder` 后请彻底关闭并重启 App；构建 `WL.PATCH` 时，请自行准备尼康官方原厂 **`Z_30_0120.bin`** 并在 App 内首次选择记忆路径。\n",
       "latest_release": {
         "tag_name": "2 个功能包",
-        "name": "WL 构建器功能包 v1.2.9（致谢 WonderLantern Z30 · 非商用）",
-        "body": "【wl-builder-v1.2.9】WL 构建器功能包 v1.2.9（致谢 WonderLantern Z30 · 非商用）\n【watermark-v1.2.0】Nikon Flow 水印功能包 v1.2.0",
+        "name": "WL Builder Feature Pack v1.2.10",
+        "body": "【wl-builder-v1.2.10】WL Builder Feature Pack v1.2.10\n【watermark-v1.2.0】Nikon Flow 水印功能包 v1.2.0",
         "html_url": "https://github.com/linxibuyanwu-droid/nikon-flow-feature-packs/releases",
-        "published_at": "2026-12-26T06:55:55Z",
+        "published_at": "2026-12-26T10:39:44Z",
         "prerelease": false,
         "assets": [
           {
-            "name": "NikonFlow-wl_builder-v1.2.9.nflowpack",
-            "size": 27897609,
+            "name": "NikonFlow-wl_builder-v1.2.10.nflowpack",
+            "size": 27899440,
             "download_count": 0,
-            "browser_download_url": "https://github.com/linxibuyanwu-droid/nikon-flow-feature-packs/releases/download/wl-builder-v1.2.9/NikonFlow-wl_builder-v1.2.9.nflowpack",
-            "updated_at": "2026-12-26T06:55:54Z",
-            "digest": "sha256:361c45598b569e8e9bc7b11ab95ac38687880be118daa87cba5d650453c75288",
-            "published_at": "2026-12-26T06:55:55Z",
-            "tag_name": "wl-builder-v1.2.9"
+            "browser_download_url": "https://github.com/linxibuyanwu-droid/nikon-flow-feature-packs/releases/download/wl-builder-v1.2.10/NikonFlow-wl_builder-v1.2.10.nflowpack",
+            "updated_at": "2026-12-26T10:39:42Z",
+            "digest": "sha256:e2fb95afd3eb88154e08d584afdffc2cf7eb011f51494c06f3301958795d3c9a",
+            "published_at": "2026-12-26T10:39:44Z",
+            "tag_name": "wl-builder-v1.2.10"
           },
           {
             "name": "NikonFlow-watermark-v1.2.0.nflowpack",
@@ -364,7 +382,7 @@
             {
               "name": "NikonFlow-wl_builder-v1.2.9.nflowpack",
               "size": 27897609,
-              "download_count": 0,
+              "download_count": 2,
               "browser_download_url": "https://github.com/linxibuyanwu-droid/nikon-flow-feature-packs/releases/download/wl-builder-v1.2.9/NikonFlow-wl_builder-v1.2.9.nflowpack",
               "updated_at": "2026-12-26T06:55:54Z",
               "digest": "sha256:361c45598b569e8e9bc7b11ab95ac38687880be118daa87cba5d650453c75288"
@@ -387,6 +405,25 @@
               "browser_download_url": "https://github.com/linxibuyanwu-droid/nikon-flow-feature-packs/releases/download/wl-builder-v1.2.8/NikonFlow-wl_builder-v1.2.8.nflowpack",
               "updated_at": "2026-12-26T05:25:06Z",
               "digest": "sha256:f8ad325db5d80c23a28a121300ff95e7f482692247ddfa44084592c3f1121433"
+            }
+          ],
+          "pack_group": "wl-builder"
+        },
+        {
+          "tag_name": "wl-builder-v1.2.10",
+          "name": "WL Builder Feature Pack v1.2.10",
+          "body": "## WL 构建器功能包 `wl-builder-v1.2.10`\r\n\r\n> 基于开源项目 [WonderLantern/wonder-lantern-z30](https://github.com/WonderLantern/wonder-lantern-z30) 移植与封装，**仅限个人学习与非商用用途**。不含原厂固件 `Z_30_0120.bin` 或任何私钥。\r\n\r\n### 核心修复\r\n- **修复 `WL.PATCH` 原生闪退（`pid=11055` / `3483` / `3990`）**：\r\n  - 回退 `v1.2.9` 引入的 `shared_ks` 单例复用与 `gc.collect()`，恢复每次汇编独立 `Ks(KS_ARCH_ARM, KS_MODE_THUMB | KS_MODE_V8)`（与上游一致）。\r\n  - 使用 NDK 27.2 重编 **16KB (`0x4000`) 对齐 `libwlpybridge.so`**（`26,440 B`），将 Python 执行派发至 **8 MB 栈独立 `pthread`**（含 `AttachCurrentThread` / `NewGlobalRef` 线程安全 JNI 回调），根治默认 ~1 MB 工作线程栈压力。\r\n  - 每次 `keystone_assemble` 前刷新 `last-breadcrumb.txt`，精确记录计数/地址/首行汇编。\r\n  - 将持久化 `WL_ASM_CACHE` 迁至非易失 `filesDir/wl-builder-py/asm_cache/`（容错加载），不受缓存清理影响；保留 `rc=130` 取消轮询与 `[1/2]`/`[2/2]` 进度日志。\r\n  - 补回 `manifest.json` 的 `\"signatureAlgorithm\": \"SHA256withRSA\"`，`python312.zip` `494/494 ZIP_STORED`。\r\n\r\n### 校验信息\r\n- **文件**：`NikonFlow-wl_builder-v1.2.10.nflowpack`（`27,899,440 B` / `26.61 MB`，`145` 文件）\r\n- **SHA-256**：`e2fb95afd3eb88154e08d584afdffc2cf7eb011f51494c06f3301958795d3c9a`\r\n- **说明**：升级后请**彻底关闭并重启 App** 以加载新版 `.so`。因构建机无 `Z_30_0120.bin`，本包未预置静态 `asm_cache_main_4902bda.gz`；机上首次成功构建后会自动持久化缓存供后续秒级重编。\r\n",
+          "html_url": "https://github.com/linxibuyanwu-droid/nikon-flow-feature-packs/releases/tag/wl-builder-v1.2.10",
+          "published_at": "2026-12-26T10:39:44Z",
+          "prerelease": false,
+          "assets": [
+            {
+              "name": "NikonFlow-wl_builder-v1.2.10.nflowpack",
+              "size": 27899440,
+              "download_count": 0,
+              "browser_download_url": "https://github.com/linxibuyanwu-droid/nikon-flow-feature-packs/releases/download/wl-builder-v1.2.10/NikonFlow-wl_builder-v1.2.10.nflowpack",
+              "updated_at": "2026-12-26T10:39:42Z",
+              "digest": "sha256:e2fb95afd3eb88154e08d584afdffc2cf7eb011f51494c06f3301958795d3c9a"
             }
           ],
           "pack_group": "wl-builder"
