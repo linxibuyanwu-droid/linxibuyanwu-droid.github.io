@@ -62,11 +62,7 @@
       gap: 10px;
       margin-bottom: 18px;
     }
-    .back-link {
-      font-size: 13px;
-      color: var(--muted);
-      text-decoration: none;
-    }
+    .back-link { font-size: 13px; color: var(--muted); text-decoration: none; }
     .back-link:hover { color: var(--accent); }
     .card {
       background: var(--card);
@@ -126,16 +122,8 @@
       color: var(--text);
       cursor: pointer;
     }
-    .btn-primary {
-      background: var(--btn-bg);
-      color: var(--btn-ink);
-      border-color: transparent;
-    }
-    .meta {
-      margin-top: 14px;
-      font-size: 12.5px;
-      color: var(--muted);
-    }
+    .btn-primary { background: var(--btn-bg); color: var(--btn-ink); border-color: transparent; }
+    .meta { margin-top: 14px; font-size: 12.5px; color: var(--muted); }
     .sha {
       margin-top: 8px;
       padding: 8px 12px;
@@ -176,8 +164,8 @@
 
     <div class="card">
       <div class="badge-row">
-        <span class="badge">v1.0.0</span>
-        <span class="badge ok">纯本地离线 · 无联网权限</span>
+        <span class="badge">v1.0.1（闪退修复 + 软件内更新）</span>
+        <span class="badge ok">SHA-256 校验 · 离线诊断日志</span>
         <span class="badge warn">已适配小米澎湃 OS 4</span>
       </div>
       <h1>息屏管家 (SleepGuard)</h1>
@@ -186,29 +174,32 @@
       <div class="toolbar">
         <label for="mirror">下载线路</label>
         <select id="mirror">
-          <option value="https://gh-proxy.com/">国内加速 · gh-proxy.com</option>
-          <option value="https://ghfast.top/">国内加速 · ghfast.top</option>
-          <option value="">GitHub 直连</option>
+          <option value="https://gh-proxy.org/">主加速节点（gh-proxy.org）</option>
+          <option value="https://hk.gh-proxy.org/">香港加速节点</option>
+          <option value="https://edgeone.gh-proxy.org/">EdgeOne 加速节点</option>
+          <option value="https://cdn.gh-proxy.org/">CDN 加速节点</option>
+          <option value="https://ghfast.top/">极速镜像节点（ghfast.top）</option>
+          <option value="https://ghproxy.net/">备用镜像节点（ghproxy.net）</option>
+          <option value="">GitHub 官方直连</option>
         </select>
-        <span style="font-size:12px;color:var(--muted);">如手机无法直连 GitHub，切换国内加速即可下载</span>
+        <span style="font-size:12px;color:var(--muted);">已与软件内更新线路及 NikonFlow 保持一致</span>
       </div>
 
       <div class="actions">
-        <a id="downloadBtn" class="btn btn-primary" href="#" target="_blank" rel="noopener">下载 SleepGuard-v1.0.0.apk</a>
-        <a id="releaseBtn" class="btn" href="https://github.com/linxibuyanwu-droid/sleep-guard-android/releases/tag/v1.0.0" target="_blank" rel="noopener">查看 Release 页面</a>
+        <a id="downloadBtn" class="btn btn-primary" href="#" target="_blank" rel="noopener">下载 SleepGuard-v1.0.1.apk</a>
+        <a id="releaseBtn" class="btn" href="https://github.com/linxibuyanwu-droid/sleep-guard-android/releases/tag/v1.0.1" target="_blank" rel="noopener">查看 Release 页面</a>
       </div>
 
-      <div class="meta">文件大小：5.54 MB（5,810,068 字节） · 支持 Android 8.0–15/16 · 标准 Debug 签名可直装测试</div>
-      <div id="shaBox" class="sha" title="点击复制 SHA-256">SHA-256: 220041f8e7ebd13f1f8998d32b1cd9cff225364530d18a30b5089ef66a476644（点击复制）</div>
+      <div class="meta">文件大小：5.57 MB（5,842,156 字节） · 支持 Android 8.0–15/16 · 可直接覆盖升级 v1.0.0</div>
+      <div id="shaBox" class="sha" title="点击复制 SHA-256">SHA-256: 58c381ef6135f09ddf374abf545f10f83c011ba72c13339f1e5c7bbde6d69016（点击复制）</div>
     </div>
 
     <div class="card">
-      <h2>核心功能</h2>
+      <h2>v1.0.1 更新内容</h2>
       <ul>
-        <li><strong>自定义倒计时与定时计划</strong>：预设 10–120 分钟 + 任意「时 / 分 / 秒」自定义时长；支持每日/工作日多条定时计划，重启自动恢复。</li>
-        <li><strong>悬浮窗剩余时间胶囊与弹窗提醒</strong>：刷视频/直播时常驻可拖动小胶囊；支持自定义提醒节点（如剩 5 分钟、3 分钟、1 分钟等）及锁前倒计时弹窗，可直接点 <strong>+5 分钟</strong>、<strong>立即关闭</strong>、<strong>取消</strong>。</li>
-        <li><strong>31 项短视频/视频/直播预设 + 全量扫描</strong>：内置抖音、抖音精选、小红书、快手、B 站、西瓜、腾讯/爱奇艺/优酷/芒果/央视频/咪咕/搜狐、斗鱼、虎牙、映客、花椒、CC、淘宝直播等，并可勾选手机全部已装应用或手动添加分身包名。</li>
-        <li><strong>完整关闭与锁屏流程</strong>：暂停媒体播放 → 收起自身悬浮窗 → 无障碍点击「强行停止 / 结束运行」→ 后台清理兜底 → 返回桌面 → 无障碍锁屏（保留指纹/面容解锁）。</li>
+        <li><strong>全面闪退修复与加固</strong>：修复前台服务未先调 <code>startForeground()</code> 与后台启动受限异常；加固无障碍服务节点操作、悬浮窗拖动增删、图标加载防 OOM、<code>AlarmManager</code> 与页面生命周期；适配 Android 15/16 <code>WindowInsets</code> 并移除 <code>itemActiveIndicatorStyle="@null"</code>；消除首页每秒系统 IPC 刷新。</li>
+        <li><strong>本地离线异常诊断日志</strong>：若仍遇到特定机型异常退出，下次打开会自动弹窗提示，并可在「设置 → 异常诊断日志」一键复制完整堆栈。</li>
+        <li><strong>软件内更新（与 NikonFlow Android 一致）</strong>：支持 <code>latest.json</code> 主源 + <code>gh-proxy.org</code> 镜像 + GitHub API 回退、6 小时自动检测冷却、7 节点下载线路切换、严格 HTTPS 白名单、<code>SHA-256</code> + 包名 + 版本号递增 + 签名一致性校验、<code>FileProvider</code> 引导安装及红点提示。</li>
       </ul>
     </div>
 
@@ -221,15 +212,14 @@
         <li><strong>开启自启动 & 后台弹出界面</strong>：在应用内点击「自启动管理」「后台弹窗权限」逐一允许，并在多任务界面下拉锁定本应用卡片。</li>
         <li>完成后点首页<strong>「试运行（5 秒）」</strong>切到抖音或小红书测试效果。</li>
       </ol>
-      <p class="meta" style="margin-top:10px;">说明：若手机已处于锁屏密码未解锁状态，安卓系统不允许自动点击设置页强行停止，此时仅执行暂停媒体与后台清理并在日志中提示。</p>
     </div>
   </div>
 
   <div id="toast" class="toast">已复制</div>
 
   <script>
-    const RAW_APK = "https://github.com/linxibuyanwu-droid/sleep-guard-android/releases/download/v1.0.0/SleepGuard-v1.0.0.apk";
-    const SHA = "220041f8e7ebd13f1f8998d32b1cd9cff225364530d18a30b5089ef66a476644";
+    const RAW_APK = "https://github.com/linxibuyanwu-droid/sleep-guard-android/releases/download/v1.0.1/SleepGuard-v1.0.1.apk";
+    const SHA = "58c381ef6135f09ddf374abf545f10f83c011ba72c13339f1e5c7bbde6d69016";
     const mirror = document.getElementById("mirror");
     const dl = document.getElementById("downloadBtn");
     const shaBox = document.getElementById("shaBox");
@@ -238,7 +228,7 @@
     function updateLinks() {
       const prefix = mirror.value;
       dl.href = prefix ? prefix + RAW_APK : RAW_APK;
-      dl.textContent = prefix ? "加速下载 SleepGuard-v1.0.0.apk" : "直连下载 SleepGuard-v1.0.0.apk";
+      dl.textContent = prefix ? "加速下载 SleepGuard-v1.0.1.apk" : "直连下载 SleepGuard-v1.0.1.apk";
     }
     mirror.addEventListener("change", updateLinks);
     updateLinks();
