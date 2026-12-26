@@ -365,7 +365,14 @@
       border-color: transparent;
     }
     .assets { display: flex; flex-direction: column; gap: 10px; }
+    .route-report { width: 100%; font-size: 12px; overflow-wrap: anywhere; }
+    .route-report summary { cursor: pointer; font-weight: 600; }
+    .route-report p, .route-report span { color: var(--muted); }
+    .route-report a { display: flex; justify-content: space-between; gap: 6px; padding: 9px 0; border-top: 1px solid var(--border); }
+    .route-report span { flex-shrink: 0; }
+    .route-report button { margin-top: 6px; }
     .asset-row {
+      flex-wrap: wrap;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -543,7 +550,7 @@
     </section>
 
     <div class="notice">
-      <strong>说明：</strong>本页面由 GitHub Pages 托管，状态清单 <code>latest.json</code> 由 GitHub Actions 每小时自动更新（避免浏览器触发 API 限流）。自动模式会在下载前并行试读文件（最多等待 3 秒），同一文件的优选线路保留 10 分钟。若下载较慢，可在上方手动切换线路。<br>
+      <strong>说明：</strong>本页面由 GitHub Pages 托管，状态清单 <code>latest.json</code> 由 GitHub Actions 每小时自动更新（避免浏览器触发 API 限流）。自动模式会在下载前并行试读文件（先初测，再复测优选线路，最多等待 6 秒），同一文件的优选线路最多保留 3 分钟。若下载较慢，可在上方手动切换线路。<br>
       <strong>合规声明：</strong>所有公开仓库与 Release 均不包含 Nikon 官方商业 SDK、原厂固件（如 <code>Z_30_0120.bin</code>）、私钥或受版权保护的 <code>.NP3</code> 云创滤镜原件；Android 版为闭源发布，仅提供已签名 APK 与校验值。
     </div>
   </div>
@@ -647,17 +654,17 @@
     navigator.connection?.addEventListener("change", () => routeCache.clear());
     window.addEventListener("pagehide", resetRoutes);
 
-    async function sample(mirror, url, size, signal) {
+    async function sample(mirror, url, size, signal, cap, verified) {
       const start = performance.now();
-      const limit = Math.min(size || Infinity, 256 * 1024);
-      let reader, bytes = 0;
+      const limit = Math.min(size || Infinity, cap);
+      let reader, bytes = 0, midpoint, halfBytes;
       try {
         const response = await fetch(mirror.prefix + url, {
-          headers: { Range: "bytes=0-" + (limit - 1) },
+          headers: verified ? {} : { Range: "bytes=0-" + (limit - 1) },
           credentials: "omit", cache: "no-store", referrerPolicy: "no-referrer", signal
         });
         reader = response.body.getReader();
-        if (![200, 206].includes(response.status) ||
+        if ((verified && response.status !== 200) || ![200, 206].includes(response.status) ||
             /html|json|xml/i.test(response.headers.get("content-type") || "")) return;
         const length = Number(response.headers.get("content-length"));
         const range = response.headers.get("content-range");
@@ -675,6 +682,10 @@
           if (zip && ((bytes === 0 && value[0] !== 80) ||
               (bytes < 2 && value.length + bytes >= 2 && value[1 - bytes] !== 75))) return;
           bytes += Math.min(value.length, limit - bytes);
+          if (!midpoint && bytes >= limit / 2) {
+            midpoint = performance.now();
+            halfBytes = bytes;
+          }
         }
       } catch {
         // A slow route can still supply a useful partial sample at the deadline.
@@ -682,33 +693,80 @@
       } finally {
         reader?.cancel().catch(() => {});
       }
-      if (bytes) return { mirror, speed: bytes * 1000 / Math.max(1, performance.now() - start) };
+      if (!bytes) return;
+      const end = performance.now();
+      const average = bytes * 1000 / Math.max(1, end - start);
+      // Penalize a burst followed by a stall. Never inflate the estimate above the average.
+      const tail = midpoint && end - midpoint > 50
+        ? (bytes - halfBytes) * 1000 / (end - midpoint) : average;
+      return { mirror, verified, speed: 0.3 * average + 0.7 * Math.min(tail, average) };
     }
 
     async function selectRoute(url, size, signal) {
       const cached = routeCache.get(url);
       if (cached && cached.until > Date.now()) return cached;
-      const probes = new AbortController();
-      const stop = () => probes.abort();
-      signal.addEventListener("abort", stop);
-      const timer = setTimeout(stop, 3000);
-      try {
-        let completed = 0;
-        const results = await Promise.all(MIRRORS.map(async mirror => {
-          const result = await sample(mirror, url, size, probes.signal);
-          if (result && ++completed === 2) stop();
-          return result;
-        }));
-        const best = results.filter(Boolean).sort((a, b) => b.speed - a.speed)[0];
-        if (best && !signal.aborted) {
-          best.until = Date.now() + 600000;
-          routeCache.set(url, best);
+      const deadline = performance.now() + 6000;
+      const light = navigator.connection?.saveData || /Android|iPhone|iPad/i.test(navigator.userAgent);
+      async function round(routes, budget, limit, verify) {
+        const controller = new AbortController();
+        const stop = () => controller.abort();
+        signal.addEventListener("abort", stop);
+        const timer = setTimeout(stop, Math.min(budget, deadline - performance.now()));
+        try {
+          const samples = await Promise.all(routes.map(m =>
+            sample(m, url, size, controller.signal, limit, verify)));
+          return samples.filter(Boolean).sort((a, b) => b.speed - a.speed);
+        } finally {
+          clearTimeout(timer);
+          signal.removeEventListener("abort", stop);
         }
-        return best;
-      } finally {
-        clearTimeout(timer);
-        signal.removeEventListener("abort", stop);
       }
+      const first = await round(MIRRORS, 3200, light ? 128 * 1024 : 512 * 1024, false);
+      if (signal.aborted) return;
+      let ranked = first;
+      if (first.length && (!size || size > 512 * 1024)) {
+        // Use ordinary GETs for the finalists. Some mirrors serve cached ranges much faster.
+        const finalists = first.slice(0, 2).map(r => r.mirror);
+        const confirmed = await round(finalists, 3000, light ? 512 * 1024 : 1536 * 1024, true);
+        if (signal.aborted) return;
+        if (confirmed.length) ranked = confirmed;
+      }
+      const result = { best: ranked[0], first, ranked, until: Date.now() + 180000 };
+      if (result.best && result.best.speed >= 200 * 1024 && (ranked !== first || size && size <= 512 * 1024))
+        routeCache.set(url, result);
+      return result;
+    }
+
+    function showRoutes(link, url, result) {
+      const { best, first = [], ranked = [] } = result || {};
+      const box = document.createElement("details");
+      box.className = "route-report";
+      const summary = document.createElement("summary");
+      summary.textContent = best
+        ? "已选 " + best.mirror.name + " · " + (best.verified ? "复测 " : "初测 ") + fmtSize(best.speed) + "/s"
+        : "无法测速，使用 GitHub 直连";
+      box.append(summary);
+      const note = document.createElement("p");
+      note.textContent = "采样速度仅供参考。点击线路可直接下载，切换前请先暂停原下载。";
+      box.append(note);
+      for (const m of MIRRORS) {
+        const r = ranked.find(r => r.mirror === m) || first.find(r => r.mirror === m);
+        const a = document.createElement("a");
+        a.href = m.prefix + url;
+        a.textContent = m.name;
+        const stat = document.createElement("span");
+        stat.textContent = r ? (r.verified ? "复测 " : "初测 ") + fmtSize(r.speed) + "/s" : "未测得";
+        a.append(stat);
+        box.append(a);
+      }
+      const retry = document.createElement("button");
+      retry.className = "btn btn-ghost";
+      retry.textContent = "重新测速并下载";
+      retry.onclick = () => { routeCache.delete(url); link.click(); };
+      box.append(retry);
+      const actions = link.parentElement;
+      if (actions.nextElementSibling?.classList.contains("route-report")) actions.nextElementSibling.remove();
+      actions.after(box);
     }
 
     function enableAuto(link, url, size = 0) {
@@ -724,9 +782,9 @@
         const task = pending = new AbortController();
         link.setAttribute("aria-busy", "true");
         link.textContent = "正在测速…";
-        let best;
+        let result;
         try {
-          best = await selectRoute(url, size, task.signal);
+          result = await selectRoute(url, size, task.signal);
         } catch {
           // Browsers may block all cross-origin reads while allowing a direct download.
         } finally {
@@ -735,6 +793,8 @@
           if (pending === task) pending = null;
         }
         if (task.signal.aborted || !link.isConnected) return;
+        showRoutes(link, url, result);
+        const best = result?.best;
         showToast(best ? best.mirror.name + " · 预估 " + fmtSize(best.speed) + "/s"
                        : "无法测速，已使用 GitHub 直连，可手动切换线路");
         location.assign((best?.mirror.prefix || "") + url);
