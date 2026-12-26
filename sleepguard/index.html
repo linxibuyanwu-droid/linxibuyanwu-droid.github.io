@@ -3,6 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
   <title>息屏管家 · 安卓下载页</title>
   <style>
     :root {
@@ -62,7 +65,7 @@
       gap: 10px;
       margin-bottom: 18px;
     }
-    .back-link { font-size: 13px; color: var(--muted); text-decoration: none; }
+    .back-link { font-size: 13px; color: var(--muted); text-decoration: none; cursor: pointer; background: none; border: 0; padding: 0; font-family: inherit; }
     .back-link:hover { color: var(--accent); }
     .card {
       background: var(--card);
@@ -135,7 +138,13 @@
       word-break: break-all;
       cursor: pointer;
     }
-    ul, ol { margin: 8px 0 0; padding-left: 20px; color: var(--muted); font-size: 14px; }
+    .notes {
+      font-size: 13.5px;
+      color: var(--muted);
+      white-space: pre-wrap;
+      margin: 0;
+    }
+    ol { margin: 8px 0 0; padding-left: 20px; color: var(--muted); font-size: 14px; }
     li { margin-bottom: 6px; }
     strong { color: var(--text); }
     .toast {
@@ -159,12 +168,15 @@
   <div class="wrap">
     <div class="topbar">
       <a class="back-link" href="/">← 返回主页</a>
-      <a class="back-link" href="https://github.com/linxibuyanwu-droid/sleep-guard-android" target="_blank" rel="noopener">GitHub 源码仓库 ↗</a>
+      <div style="display:flex;gap:14px;align-items:center;">
+        <button id="refreshBtn" class="back-link" type="button">↻ 刷新最新</button>
+        <a class="back-link" href="https://github.com/linxibuyanwu-droid/sleep-guard-android" target="_blank" rel="noopener">GitHub 源码仓库 ↗</a>
+      </div>
     </div>
 
     <div class="card">
       <div class="badge-row">
-        <span class="badge">v1.0.2（精准修复闪退）</span>
+        <span id="versionBadge" class="badge">v1.0.2（精准修复闪退）</span>
         <span class="badge ok">已实证补齐 ListenableFuture</span>
         <span class="badge warn">已适配小米澎湃 OS 4</span>
       </div>
@@ -190,16 +202,16 @@
         <a id="releaseBtn" class="btn" href="https://github.com/linxibuyanwu-droid/sleep-guard-android/releases/tag/v1.0.2" target="_blank" rel="noopener">查看 Release 页面</a>
       </div>
 
-      <div class="meta">文件大小：6.47 MB（6,786,574 字节） · 支持 Android 8.0–17 · 可直接覆盖升级 v1.0.1 / 在软件内点「检查更新」升级</div>
+      <div id="metaLine" class="meta">文件大小：6.47 MB（6,786,574 字节） · 支持 Android 8.0–17 · 可直接覆盖升级 v1.0.1 / 在软件内点「检查更新」升级</div>
       <div id="shaBox" class="sha" title="点击复制 SHA-256">SHA-256: 7e1d681aab5a5f1d17097712ca12993bb7b075b248a4abe6b1d50a9b804bcf6b（点击复制）</div>
     </div>
 
     <div class="card">
-      <h2>v1.0.2 修复说明</h2>
-      <ul>
-        <li><strong>精准根治启动必现闪退</strong>：根据 Xiaomi 14（<code>OS4.0.2.0.XNCCNXM</code> / Android 17）异常堆栈，离线缓存中的 <code>listenablefuture</code> 空占位包导致 <code>ProfileInstaller</code> 抛出 <code>NoClassDefFoundError: com.google.common.util.concurrent.ListenableFuture</code>。现已引入完整 <code>guava:27.0.1-android</code>（对齐 <code>checker-compat-qual:2.5.3</code>），并经 <code>dexdump</code> 实证 <code>classes.dex</code> 已包含完整类定义。</li>
-        <li><strong>动态版本号诊断</strong>：<code>CrashLogger</code> 日志头改为动态读取 <code>BuildConfig</code> 版本与 build 号。</li>
-      </ul>
+      <h2 id="notesTitle">v1.0.2 修复说明</h2>
+      <p id="notesBody" class="notes">精准修复 Xiaomi 14 / 澎湃 OS 4（Android 17 / OS4.0.2.0.XNCCNXM）启动必现闪退：
+- 根因：离线缓存将 com.google.guava:listenablefuture 固定为空占位包 9999.0-empty，导致 ProfileInstaller 抛出 NoClassDefFoundError: com.google.common.util.concurrent.ListenableFuture。
+- 修复：引入完整 guava:27.0.1-android（对齐 checker-compat-qual:2.5.3），经 dexdump 实证 classes.dex 已包含完整类定义。
+- 优化：CrashLogger 动态读取 BuildConfig 版本与 build 号。</p>
     </div>
 
     <div class="card">
@@ -217,31 +229,78 @@
   <div id="toast" class="toast">已复制</div>
 
   <script>
-    const RAW_APK = "https://github.com/linxibuyanwu-droid/sleep-guard-android/releases/download/v1.0.2/SleepGuard-v1.0.2.apk";
-    const SHA = "7e1d681aab5a5f1d17097712ca12993bb7b075b248a4abe6b1d50a9b804bcf6b";
+    const state = {
+      tag: "v1.0.2",
+      assetName: "SleepGuard-v1.0.2.apk",
+      url: "https://github.com/linxibuyanwu-droid/sleep-guard-android/releases/download/v1.0.2/SleepGuard-v1.0.2.apk",
+      sha: "7e1d681aab5a5f1d17097712ca12993bb7b075b248a4abe6b1d50a9b804bcf6b",
+      size: 6786574
+    };
     const mirror = document.getElementById("mirror");
     const dl = document.getElementById("downloadBtn");
+    const relBtn = document.getElementById("releaseBtn");
+    const versionBadge = document.getElementById("versionBadge");
+    const metaLine = document.getElementById("metaLine");
     const shaBox = document.getElementById("shaBox");
+    const notesTitle = document.getElementById("notesTitle");
+    const notesBody = document.getElementById("notesBody");
     const toast = document.getElementById("toast");
 
-    function updateLinks() {
-      const prefix = mirror.value;
-      dl.href = prefix ? prefix + RAW_APK : RAW_APK;
-      dl.textContent = prefix ? "加速下载 SleepGuard-v1.0.2.apk" : "直连下载 SleepGuard-v1.0.2.apk";
-    }
-    mirror.addEventListener("change", updateLinks);
-    updateLinks();
-
-    shaBox.addEventListener("click", async () => {
-      try {
-        await navigator.clipboard.writeText(SHA);
-        toast.textContent = "已复制 SHA-256";
-      } catch {
-        toast.textContent = "请手动选取复制";
-      }
+    function showToast(msg) {
+      toast.textContent = msg;
       toast.classList.add("show");
       setTimeout(() => toast.classList.remove("show"), 1800);
+    }
+
+    function fmtSize(b) {
+      return (b / (1024 * 1024)).toFixed(2) + " MB（" + b.toLocaleString("zh-CN") + " 字节）";
+    }
+
+    function render() {
+      const prefix = mirror.value;
+      dl.href = prefix ? prefix + state.url : state.url;
+      dl.textContent = (prefix ? "加速下载 " : "直连下载 ") + state.assetName;
+      relBtn.href = "https://github.com/linxibuyanwu-droid/sleep-guard-android/releases/tag/" + state.tag;
+      versionBadge.textContent = state.tag + "（最新）";
+      metaLine.textContent = "文件大小：" + fmtSize(state.size) + " · 支持 Android 8.0–17 · 可直接覆盖升级或软件内「检查更新」";
+      shaBox.textContent = "SHA-256: " + state.sha + "（点击复制）";
+    }
+
+    async function refreshLatest(manual) {
+      try {
+        const res = await fetch("./latest.json?t=" + Date.now(), { cache: "no-store" });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const data = await res.json();
+        const rel = data && data.repos && data.repos[0] && data.repos[0].latest_release;
+        if (!rel || !rel.assets || !rel.assets[0]) return;
+        const a = rel.assets[0];
+        state.tag = rel.tag_name || state.tag;
+        state.assetName = a.name || state.assetName;
+        state.url = a.browser_download_url || state.url;
+        state.sha = (a.digest || state.sha).replace(/^sha256:/i, "");
+        state.size = a.size || state.size;
+        notesTitle.textContent = state.tag + " 更新说明";
+        if (rel.body) notesBody.textContent = rel.body;
+        render();
+        if (manual) showToast("已同步最新版本 " + state.tag);
+      } catch {
+        if (manual) showToast("刷新失败，请稍后再试");
+      }
+    }
+
+    mirror.addEventListener("change", render);
+    document.getElementById("refreshBtn").addEventListener("click", () => refreshLatest(true));
+    shaBox.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(state.sha);
+        showToast("已复制 SHA-256");
+      } catch {
+        showToast("请手动选取复制");
+      }
     });
+
+    render();
+    refreshLatest(false);
   </script>
 </body>
 </html>
