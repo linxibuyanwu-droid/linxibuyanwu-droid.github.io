@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-26T19:20:00Z",
+  "repos": [
+    {
+      "name": "sleep-guard-android",
+      "full_name": "linxibuyanwu-droid/sleep-guard-android",
+      "html_url": "https://github.com/linxibuyanwu-droid/sleep-guard-android",
+      "latest_release": {
+        "tag_name": "v1.0.1",
+        "name": "息屏管家 v1.0.1",
+        "published_at": "2026-12-26T19:20:00Z",
+        "body": "1. 全面闪退修复与稳定性加固（Android 14–16 / 小米澎湃 OS 4）：\n- 修复 CountdownOverlayService / CloseTaskService 未先调 startForeground() 导致的 ForegroundServiceDidNotStartInTimeException 及后台启动受限闪退。\n- 加固无障碍服务节点访问、悬浮窗增删拖动、图标加载（防 OOM）、AlarmManager 与 Activity 生命周期。\n- 移除 BottomNavigationView 的 itemActiveIndicatorStyle=\"@null\"，适配 targetSdk 35 Edge-to-Edge WindowInsets，并将首页 1s 刷新改为零 IPC 轻量更新。\n- 新增本地离线 CrashLogger，若再发生异常退出下次打开自动弹窗并可在「设置 → 异常诊断日志」一键复制堆栈。\n\n2. 新增软件内更新（逻辑对齐 NikonFlow Android）：\n- static latest.json 主源 + gh-proxy.org 镜像 + GitHub Releases API 回退。\n- 6 小时自动检测冷却、7 节点下载线路切换、严格 HTTPS 域名白名单。\n- SHA-256 + 包名 + 版本号递增 + 签名一致性校验，以及 FileProvider 引导安装与红点角标。",
+        "assets": [
+          {
+            "name": "SleepGuard-v1.0.1.apk",
+            "size": 5842156,
+            "digest": "sha256:58c381ef6135f09ddf374abf545f10f83c011ba72c13339f1e5c7bbde6d69016",
+            "browser_download_url": "https://github.com/linxibuyanwu-droid/sleep-guard-android/releases/download/v1.0.1/SleepGuard-v1.0.1.apk"
+          }
+        ]
+      }
+    }
+  ]
+}
