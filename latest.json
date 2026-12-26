@@ -1,6 +1,6 @@
 {
   "owner": "linxibuyanwu-droid",
-  "generated_at": "2026-12-26T10:43:33Z",
+  "generated_at": "2026-12-26T11:23:20Z",
   "repos": [
     {
       "name": "nikon-flow-android",
@@ -25,7 +25,7 @@
           {
             "name": "NikonFlow-v5.3.87-release.apk",
             "size": 33641448,
-            "download_count": 0,
+            "download_count": 6,
             "browser_download_url": "https://github.com/linxibuyanwu-droid/nikon-flow-android/releases/download/v5.3.87/NikonFlow-v5.3.87-release.apk",
             "updated_at": "2026-12-26T10:39:34Z",
             "digest": "sha256:cfc6f2dc8ed6d7bdf016d5e97c752d6ade70c04b447adb8f666081b4017022b3"
@@ -44,7 +44,7 @@
             {
               "name": "NikonFlow-v5.3.87-release.apk",
               "size": 33641448,
-              "download_count": 0,
+              "download_count": 6,
               "browser_download_url": "https://github.com/linxibuyanwu-droid/nikon-flow-android/releases/download/v5.3.87/NikonFlow-v5.3.87-release.apk",
               "updated_at": "2026-12-26T10:39:34Z",
               "digest": "sha256:cfc6f2dc8ed6d7bdf016d5e97c752d6ade70c04b447adb8f666081b4017022b3"
@@ -62,7 +62,7 @@
             {
               "name": "NikonFlow-v5.3.86-release.apk",
               "size": 33632284,
-              "download_count": 5,
+              "download_count": 7,
               "browser_download_url": "https://github.com/linxibuyanwu-droid/nikon-flow-android/releases/download/v5.3.86/NikonFlow-v5.3.86-release.apk",
               "updated_at": "2026-12-26T06:55:34Z",
               "digest": "sha256:f3d42a20b6738f4d354c1f85f87047ae26ab714c1d0c1560b845f093d5e64a0c"
@@ -351,7 +351,7 @@
           {
             "name": "NikonFlow-portrait-v2.1.0.nflowpack",
             "size": 83043640,
-            "download_count": 0,
+            "download_count": 1,
             "browser_download_url": "https://github.com/linxibuyanwu-droid/nikon-flow-feature-packs/releases/download/portrait-v2.1.0/NikonFlow-portrait-v2.1.0.nflowpack",
             "updated_at": "2026-12-26T10:42:12Z",
             "digest": "sha256:cb90f8440b2dc9eb2d475cd8dfea84099aa0feb7efaba5664fc25fe8b6677e95",
@@ -361,7 +361,7 @@
           {
             "name": "NikonFlow-watermark-v1.3.0.nflowpack",
             "size": 20504802,
-            "download_count": 0,
+            "download_count": 1,
             "browser_download_url": "https://github.com/linxibuyanwu-droid/nikon-flow-feature-packs/releases/download/watermark-v1.3.0/NikonFlow-watermark-v1.3.0.nflowpack",
             "updated_at": "2026-12-26T10:42:00Z",
             "digest": "sha256:ef766159b8dcd8787f7810b6ffbf45d406bbf27149f35035536274e37d1dfd39",
@@ -371,7 +371,7 @@
           {
             "name": "NikonFlow-wl_builder-v1.2.10.nflowpack",
             "size": 27899440,
-            "download_count": 0,
+            "download_count": 1,
             "browser_download_url": "https://github.com/linxibuyanwu-droid/nikon-flow-feature-packs/releases/download/wl-builder-v1.2.10/NikonFlow-wl_builder-v1.2.10.nflowpack",
             "updated_at": "2026-12-26T10:39:42Z",
             "digest": "sha256:e2fb95afd3eb88154e08d584afdffc2cf7eb011f51494c06f3301958795d3c9a",
@@ -430,7 +430,7 @@
             {
               "name": "NikonFlow-wl_builder-v1.2.10.nflowpack",
               "size": 27899440,
-              "download_count": 0,
+              "download_count": 1,
               "browser_download_url": "https://github.com/linxibuyanwu-droid/nikon-flow-feature-packs/releases/download/wl-builder-v1.2.10/NikonFlow-wl_builder-v1.2.10.nflowpack",
               "updated_at": "2026-12-26T10:39:42Z",
               "digest": "sha256:e2fb95afd3eb88154e08d584afdffc2cf7eb011f51494c06f3301958795d3c9a"
@@ -449,7 +449,7 @@
             {
               "name": "NikonFlow-watermark-v1.3.0.nflowpack",
               "size": 20504802,
-              "download_count": 0,
+              "download_count": 1,
               "browser_download_url": "https://github.com/linxibuyanwu-droid/nikon-flow-feature-packs/releases/download/watermark-v1.3.0/NikonFlow-watermark-v1.3.0.nflowpack",
               "updated_at": "2026-12-26T10:42:00Z",
               "digest": "sha256:ef766159b8dcd8787f7810b6ffbf45d406bbf27149f35035536274e37d1dfd39"
@@ -487,7 +487,7 @@
             {
               "name": "NikonFlow-portrait-v2.1.0.nflowpack",
               "size": 83043640,
-              "download_count": 0,
+              "download_count": 1,
               "browser_download_url": "https://github.com/linxibuyanwu-droid/nikon-flow-feature-packs/releases/download/portrait-v2.1.0/NikonFlow-portrait-v2.1.0.nflowpack",
               "updated_at": "2026-12-26T10:42:12Z",
               "digest": "sha256:cb90f8440b2dc9eb2d475cd8dfea84099aa0feb7efaba5664fc25fe8b6677e95"
