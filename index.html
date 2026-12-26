@@ -479,6 +479,9 @@
     }
     .notice a { color: var(--accent); text-decoration: none; }
     .toast {
+      z-index: 1100;
+      width: max-content;
+      max-width: 90vw;
       position: fixed;
       bottom: 20px;
       left: 50%;
@@ -540,11 +543,11 @@
     </section>
 
     <div class="notice">
-      <strong>说明：</strong>本页面由 GitHub Pages 托管，状态清单 <code>latest.json</code> 由 GitHub Actions 每小时自动更新（避免浏览器触发 API 限流）。国内用户默认使用加速镜像前缀下载；若某个节点临时失效，请在上方切换其他线路或选择「GitHub 直连」。<br>
+      <strong>说明：</strong>本页面由 GitHub Pages 托管，状态清单 <code>latest.json</code> 由 GitHub Actions 每小时自动更新（避免浏览器触发 API 限流）。自动模式会在下载前并行试读文件（最多等待 3 秒），同一文件的优选线路保留 10 分钟。若下载较慢，可在上方手动切换线路。<br>
       <strong>合规声明：</strong>所有公开仓库与 Release 均不包含 Nikon 官方商业 SDK、原厂固件（如 <code>Z_30_0120.bin</code>）、私钥或受版权保护的 <code>.NP3</code> 云创滤镜原件；Android 版为闭源发布，仅提供已签名 APK 与校验值。
     </div>
   </div>
-  <div class="toast" id="toast">已复制 SHA-256</div>
+  <div class="toast" id="toast" role="status">已复制 SHA-256</div>
 
   <div class="modal-backdrop" id="donateModal" role="dialog" aria-modal="true" aria-labelledby="donateTitle">
     <div class="modal donate-modal">
@@ -587,7 +590,7 @@
 
   <script>
     const MIRRORS = [
-      { id: "ghproxyorg", name: "gh-proxy.org（推荐）", prefix: "https://gh-proxy.org/" },
+      { id: "ghproxyorg", name: "gh-proxy.org", prefix: "https://gh-proxy.org/" },
       { id: "ghproxyhk",  name: "hk.gh-proxy.org（香港）", prefix: "https://hk.gh-proxy.org/" },
       { id: "ghproxyeo",  name: "edgeone.gh-proxy.org（EdgeOne）", prefix: "https://edgeone.gh-proxy.org/" },
       { id: "ghproxycdn", name: "cdn.gh-proxy.org（CDN）", prefix: "https://cdn.gh-proxy.org/" },
@@ -609,13 +612,15 @@
     const updatedAt = document.getElementById("updatedAt");
     const toast = document.getElementById("toast");
 
+    mirrorSelect.add(new Option("自动测速（推荐）", "auto"));
     MIRRORS.forEach(m => {
       const opt = document.createElement("option");
       opt.value = m.id;
       opt.textContent = m.name;
       mirrorSelect.appendChild(opt);
     });
-    const savedMirror = localStorage.getItem("nf_mirror");
+    let savedMirror;
+    try { savedMirror = localStorage.getItem("nf_mirror"); } catch {}
     if (savedMirror && MIRRORS.some(m => m.id === savedMirror)) {
       mirrorSelect.value = savedMirror;
     }
@@ -633,6 +638,109 @@
       return p && url.startsWith("https://github.com/") ? p + url : url;
     }
 
+    const routeCache = new Map();
+    let pending = null;
+    function resetRoutes() {
+      routeCache.clear();
+      pending?.abort();
+    }
+    navigator.connection?.addEventListener("change", () => routeCache.clear());
+    window.addEventListener("pagehide", resetRoutes);
+
+    async function sample(mirror, url, size, signal) {
+      const start = performance.now();
+      const limit = Math.min(size || Infinity, 256 * 1024);
+      let reader, bytes = 0;
+      try {
+        const response = await fetch(mirror.prefix + url, {
+          headers: { Range: "bytes=0-" + (limit - 1) },
+          credentials: "omit", cache: "no-store", referrerPolicy: "no-referrer", signal
+        });
+        reader = response.body.getReader();
+        if (![200, 206].includes(response.status) ||
+            /html|json|xml/i.test(response.headers.get("content-type") || "")) return;
+        const length = Number(response.headers.get("content-length"));
+        const range = response.headers.get("content-range");
+        if (response.status === 206) {
+          if (length && length !== limit && size) return;
+          if (range && (!range.startsWith("bytes 0-") || (size && !range.endsWith("/" + size)))) return;
+        } else if (size && length && length !== size) return;
+        const zip = /\.(apk|zip|nflowpack)$/i.test(url);
+        while (bytes < limit) {
+          const { done, value } = await reader.read();
+          if (done) {
+            if (size || (length && bytes !== length)) return;
+            break;
+          }
+          if (zip && ((bytes === 0 && value[0] !== 80) ||
+              (bytes < 2 && value.length + bytes >= 2 && value[1 - bytes] !== 75))) return;
+          bytes += Math.min(value.length, limit - bytes);
+        }
+      } catch {
+        // A slow route can still supply a useful partial sample at the deadline.
+        if (!signal.aborted || bytes < 32768) return;
+      } finally {
+        reader?.cancel().catch(() => {});
+      }
+      if (bytes) return { mirror, speed: bytes * 1000 / Math.max(1, performance.now() - start) };
+    }
+
+    async function selectRoute(url, size, signal) {
+      const cached = routeCache.get(url);
+      if (cached && cached.until > Date.now()) return cached;
+      const probes = new AbortController();
+      const stop = () => probes.abort();
+      signal.addEventListener("abort", stop);
+      const timer = setTimeout(stop, 3000);
+      try {
+        let completed = 0;
+        const results = await Promise.all(MIRRORS.map(async mirror => {
+          const result = await sample(mirror, url, size, probes.signal);
+          if (result && ++completed === 2) stop();
+          return result;
+        }));
+        const best = results.filter(Boolean).sort((a, b) => b.speed - a.speed)[0];
+        if (best && !signal.aborted) {
+          best.until = Date.now() + 600000;
+          routeCache.set(url, best);
+        }
+        return best;
+      } finally {
+        clearTimeout(timer);
+        signal.removeEventListener("abort", stop);
+      }
+    }
+
+    function enableAuto(link, url, size = 0) {
+      if (mirrorSelect.value !== "auto" ||
+          !/^https:\/\/github\.com\/linxibuyanwu-droid\/[\w.-]+\/(?:releases\/download\/|archive\/)/.test(url)) return;
+      const label = url.includes("/archive/") ? "自动下载源码 ZIP" : "自动下载";
+      link.textContent = label;
+      link.addEventListener("click", async event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        if (link.hasAttribute("aria-busy")) return;
+        pending?.abort();
+        const task = pending = new AbortController();
+        link.setAttribute("aria-busy", "true");
+        link.textContent = "正在测速…";
+        let best;
+        try {
+          best = await selectRoute(url, size, task.signal);
+        } catch {
+          // Browsers may block all cross-origin reads while allowing a direct download.
+        } finally {
+          link.removeAttribute("aria-busy");
+          link.textContent = label;
+          if (pending === task) pending = null;
+        }
+        if (task.signal.aborted || !link.isConnected) return;
+        showToast(best ? best.mirror.name + " · 预估 " + fmtSize(best.speed) + "/s"
+                       : "无法测速，已使用 GitHub 直连，可手动切换线路");
+        location.assign((best?.mirror.prefix || "") + url);
+      });
+    }
+
     function fmtSize(bytes) {
       if (!bytes || bytes <= 0) return "";
       if (bytes >= 1024 * 1024) return (bytes / (1024 * 1024)).toFixed(2) + " MB";
@@ -646,10 +754,12 @@
       return d.toLocaleString("zh-CN", { hour12: false });
     }
 
+    let toastTimer;
     function showToast(msg) {
+      clearTimeout(toastTimer);
       toast.textContent = msg;
       toast.classList.add("show");
-      setTimeout(() => toast.classList.remove("show"), 1600);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 3200);
     }
 
     function escapeHtml(s) {
@@ -808,6 +918,7 @@
       dl.target = "_blank";
       dl.rel = "noopener";
       dl.textContent = activePrefix() ? "加速下载" : "直连下载";
+      enableAuto(dl, a.browser_download_url, a.size);
       acts.appendChild(dl);
 
       row.append(info, acts);
@@ -1081,6 +1192,7 @@
           zipBtn.target = "_blank";
           zipBtn.rel = "noopener";
           zipBtn.textContent = activePrefix() ? "加速下载源码 ZIP" : "下载源码 ZIP";
+          enableAuto(zipBtn, zipUrl);
           acts.appendChild(zipBtn);
           assetsBox.appendChild(acts);
         }
@@ -1140,7 +1252,8 @@
     }
 
     mirrorSelect.addEventListener("change", () => {
-      localStorage.setItem("nf_mirror", mirrorSelect.value);
+      resetRoutes();
+      try { localStorage.setItem("nf_mirror", mirrorSelect.value); } catch {}
       if (currentManifest) render(currentManifest);
     });
     document.getElementById("refreshBtn").addEventListener("click", loadManifest);
