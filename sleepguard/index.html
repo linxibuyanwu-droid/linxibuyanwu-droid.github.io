@@ -164,12 +164,12 @@
 
     <div class="card">
       <div class="badge-row">
-        <span class="badge">v1.0.1（闪退修复 + 软件内更新）</span>
-        <span class="badge ok">SHA-256 校验 · 离线诊断日志</span>
+        <span class="badge">v1.0.2（精准修复闪退）</span>
+        <span class="badge ok">已实证补齐 ListenableFuture</span>
         <span class="badge warn">已适配小米澎湃 OS 4</span>
       </div>
       <h1>息屏管家 (SleepGuard)</h1>
-      <p class="subtitle">免 Root 定时关闭抖音、抖音精选、小红书、快手、B 站及斗鱼/虎牙等直播视频应用，支持悬浮窗剩余时间提醒与保留指纹/面容解锁的自动锁屏。</p>
+      <p class="subtitle">免 Root 定时关闭抖音、抖音精选、小红书、快手、B 站及斗鱼/虎牙等直播视频应用，支持悬浮窗剩余时间提醒、保留指纹/面容解锁自动锁屏与对齐 NikonFlow 的软件内更新。</p>
 
       <div class="toolbar">
         <label for="mirror">下载线路</label>
@@ -186,20 +186,19 @@
       </div>
 
       <div class="actions">
-        <a id="downloadBtn" class="btn btn-primary" href="#" target="_blank" rel="noopener">下载 SleepGuard-v1.0.1.apk</a>
-        <a id="releaseBtn" class="btn" href="https://github.com/linxibuyanwu-droid/sleep-guard-android/releases/tag/v1.0.1" target="_blank" rel="noopener">查看 Release 页面</a>
+        <a id="downloadBtn" class="btn btn-primary" href="#" target="_blank" rel="noopener">下载 SleepGuard-v1.0.2.apk</a>
+        <a id="releaseBtn" class="btn" href="https://github.com/linxibuyanwu-droid/sleep-guard-android/releases/tag/v1.0.2" target="_blank" rel="noopener">查看 Release 页面</a>
       </div>
 
-      <div class="meta">文件大小：5.57 MB（5,842,156 字节） · 支持 Android 8.0–15/16 · 可直接覆盖升级 v1.0.0</div>
-      <div id="shaBox" class="sha" title="点击复制 SHA-256">SHA-256: 58c381ef6135f09ddf374abf545f10f83c011ba72c13339f1e5c7bbde6d69016（点击复制）</div>
+      <div class="meta">文件大小：6.47 MB（6,786,574 字节） · 支持 Android 8.0–17 · 可直接覆盖升级 v1.0.1 / 在软件内点「检查更新」升级</div>
+      <div id="shaBox" class="sha" title="点击复制 SHA-256">SHA-256: 7e1d681aab5a5f1d17097712ca12993bb7b075b248a4abe6b1d50a9b804bcf6b（点击复制）</div>
     </div>
 
     <div class="card">
-      <h2>v1.0.1 更新内容</h2>
+      <h2>v1.0.2 修复说明</h2>
       <ul>
-        <li><strong>全面闪退修复与加固</strong>：修复前台服务未先调 <code>startForeground()</code> 与后台启动受限异常；加固无障碍服务节点操作、悬浮窗拖动增删、图标加载防 OOM、<code>AlarmManager</code> 与页面生命周期；适配 Android 15/16 <code>WindowInsets</code> 并移除 <code>itemActiveIndicatorStyle="@null"</code>；消除首页每秒系统 IPC 刷新。</li>
-        <li><strong>本地离线异常诊断日志</strong>：若仍遇到特定机型异常退出，下次打开会自动弹窗提示，并可在「设置 → 异常诊断日志」一键复制完整堆栈。</li>
-        <li><strong>软件内更新（与 NikonFlow Android 一致）</strong>：支持 <code>latest.json</code> 主源 + <code>gh-proxy.org</code> 镜像 + GitHub API 回退、6 小时自动检测冷却、7 节点下载线路切换、严格 HTTPS 白名单、<code>SHA-256</code> + 包名 + 版本号递增 + 签名一致性校验、<code>FileProvider</code> 引导安装及红点提示。</li>
+        <li><strong>精准根治启动必现闪退</strong>：根据 Xiaomi 14（<code>OS4.0.2.0.XNCCNXM</code> / Android 17）异常堆栈，离线缓存中的 <code>listenablefuture</code> 空占位包导致 <code>ProfileInstaller</code> 抛出 <code>NoClassDefFoundError: com.google.common.util.concurrent.ListenableFuture</code>。现已引入完整 <code>guava:27.0.1-android</code>（对齐 <code>checker-compat-qual:2.5.3</code>），并经 <code>dexdump</code> 实证 <code>classes.dex</code> 已包含完整类定义。</li>
+        <li><strong>动态版本号诊断</strong>：<code>CrashLogger</code> 日志头改为动态读取 <code>BuildConfig</code> 版本与 build 号。</li>
       </ul>
     </div>
 
@@ -218,8 +217,8 @@
   <div id="toast" class="toast">已复制</div>
 
   <script>
-    const RAW_APK = "https://github.com/linxibuyanwu-droid/sleep-guard-android/releases/download/v1.0.1/SleepGuard-v1.0.1.apk";
-    const SHA = "58c381ef6135f09ddf374abf545f10f83c011ba72c13339f1e5c7bbde6d69016";
+    const RAW_APK = "https://github.com/linxibuyanwu-droid/sleep-guard-android/releases/download/v1.0.2/SleepGuard-v1.0.2.apk";
+    const SHA = "7e1d681aab5a5f1d17097712ca12993bb7b075b248a4abe6b1d50a9b804bcf6b";
     const mirror = document.getElementById("mirror");
     const dl = document.getElementById("downloadBtn");
     const shaBox = document.getElementById("shaBox");
@@ -228,7 +227,7 @@
     function updateLinks() {
       const prefix = mirror.value;
       dl.href = prefix ? prefix + RAW_APK : RAW_APK;
-      dl.textContent = prefix ? "加速下载 SleepGuard-v1.0.1.apk" : "直连下载 SleepGuard-v1.0.1.apk";
+      dl.textContent = prefix ? "加速下载 SleepGuard-v1.0.2.apk" : "直连下载 SleepGuard-v1.0.2.apk";
     }
     mirror.addEventListener("change", updateLinks);
     updateLinks();
