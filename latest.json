@@ -1,6 +1,6 @@
 {
   "owner": "linxibuyanwu-droid",
-  "generated_at": "2026-12-27T11:31:32Z",
+  "generated_at": "2026-12-27T15:49:09Z",
   "repos": [
     {
       "name": "nikon-flow-android",
@@ -25,7 +25,7 @@
           {
             "name": "NikonFlow-v5.3.92-release.apk",
             "size": 33704478,
-            "download_count": 1,
+            "download_count": 4,
             "browser_download_url": "https://github.com/linxibuyanwu-droid/nikon-flow-android/releases/download/v5.3.92/NikonFlow-v5.3.92-release.apk",
             "updated_at": "2026-12-27T11:12:26Z",
             "digest": "sha256:81060b478201b9347568b38f4e93e47a5933fb8f41659c59ac7a8e2675f9dcc5"
@@ -52,7 +52,7 @@
             {
               "name": "NikonFlow-v5.3.92-release.apk",
               "size": 33704478,
-              "download_count": 1,
+              "download_count": 4,
               "browser_download_url": "https://github.com/linxibuyanwu-droid/nikon-flow-android/releases/download/v5.3.92/NikonFlow-v5.3.92-release.apk",
               "updated_at": "2026-12-27T11:12:26Z",
               "digest": "sha256:81060b478201b9347568b38f4e93e47a5933fb8f41659c59ac7a8e2675f9dcc5"
@@ -347,7 +347,7 @@
           {
             "name": "NikonFlow-FlexibleColor-v5.0.0-preview.42-win-x64-oss.zip",
             "size": 169374859,
-            "download_count": 0,
+            "download_count": 1,
             "browser_download_url": "https://github.com/linxibuyanwu-droid/nikon-flow-flexible-color/releases/download/v5.0.0-preview.42/NikonFlow-FlexibleColor-v5.0.0-preview.42-win-x64-oss.zip",
             "updated_at": "2026-12-27T11:23:00Z",
             "digest": "sha256:86afcf95937d908848a528e3ec6c06b765a5ae95eb8f05a3107b2890b0bca5ff"
@@ -355,7 +355,7 @@
           {
             "name": "SHA256SUMS-oss.txt",
             "size": 124,
-            "download_count": 0,
+            "download_count": 1,
             "browser_download_url": "https://github.com/linxibuyanwu-droid/nikon-flow-flexible-color/releases/download/v5.0.0-preview.42/SHA256SUMS-oss.txt",
             "updated_at": "2026-12-27T11:22:34Z",
             "digest": "sha256:2c622bb041fd90055e36c5de8ef12986dd7fbd5d4910978543c007369be84101"
@@ -374,7 +374,7 @@
             {
               "name": "NikonFlow-FlexibleColor-v5.0.0-preview.42-win-x64-oss.zip",
               "size": 169374859,
-              "download_count": 0,
+              "download_count": 1,
               "browser_download_url": "https://github.com/linxibuyanwu-droid/nikon-flow-flexible-color/releases/download/v5.0.0-preview.42/NikonFlow-FlexibleColor-v5.0.0-preview.42-win-x64-oss.zip",
               "updated_at": "2026-12-27T11:23:00Z",
               "digest": "sha256:86afcf95937d908848a528e3ec6c06b765a5ae95eb8f05a3107b2890b0bca5ff"
@@ -382,7 +382,7 @@
             {
               "name": "SHA256SUMS-oss.txt",
               "size": 124,
-              "download_count": 0,
+              "download_count": 1,
               "browser_download_url": "https://github.com/linxibuyanwu-droid/nikon-flow-flexible-color/releases/download/v5.0.0-preview.42/SHA256SUMS-oss.txt",
               "updated_at": "2026-12-27T11:22:34Z",
               "digest": "sha256:2c622bb041fd90055e36c5de8ef12986dd7fbd5d4910978543c007369be84101"
