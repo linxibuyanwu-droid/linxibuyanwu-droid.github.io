@@ -1,6 +1,6 @@
 {
   "owner": "linxibuyanwu-droid",
-  "generated_at": "2026-12-26T21:15:36Z",
+  "generated_at": "2026-12-27T05:43:38Z",
   "repos": [
     {
       "name": "nikon-flow-android",
@@ -9,38 +9,64 @@
       "category": "Android 客户端",
       "description": "Nikon Flow 安卓版（闭源发布）— 仅发布已签名 APK 与软件说明文档",
       "html_url": "https://github.com/linxibuyanwu-droid/nikon-flow-android",
-      "pushed_at": "2026-12-26T16:18:29Z",
+      "pushed_at": "2026-12-27T04:00:47Z",
       "stargazers_count": 0,
       "default_branch": "main",
       "source_zip_url": "https://github.com/linxibuyanwu-droid/nikon-flow-android/archive/refs/heads/main.zip",
       "readme_md": "# Nikon Flow - 安卓版（闭源发布） / Nikon Flow Android (Releases Only)\n\n> **本仓库为闭源发布仓库，不包含任何 Android 源代码。**  \n> 仅用于发布已封装签名的官方 APK 安装包、校验值（`SHA256SUMS.txt`）与软件说明文档。\n\n## 软件简介\n\n**Nikon Flow** 是一款面向尼康 Z 系列相机（以 **Nikon Z30** 为主要实测机型，兼顾 Z6II / Z6III / Z8 / Z9 / Zf / Z50II / Z5II / ZR 等）的相机伴侣应用：\n\n- **三通道连接与高速传输**：支持 Wi-Fi AP、Wi-Fi STA 与 USB 有线连接，分块高速备份照片与视频。\n- **实时取景与远程控制**：LiveView 监看、触摸对焦、拍照、录像、连拍与常用参数控制。\n- **灵活色彩跨端桥接**：配合 [Nikon Flow - 灵活色彩（Windows V5）](https://github.com/linxibuyanwu-droid/nikon-flow-flexible-color) 或 [Linux ARM64 服务端](https://github.com/linxibuyanwu-droid/nikon-flow-linux-arm64)，实现 RAW + `.NP3` 显影与自动返图。\n- **色彩、水印与实况工具**：支持 `.NP3` / 3D LUT、水印合成、1–5 星 `.xmp` 无损评级、后台 GPS 写入及实况照片导出。\n- **WonderLantern Z30 扩展支持**：兼容 Z30 `WL.PATCH` 只读实况扩展协议（`0x9FA0` / `0x9FA2` / `0x9FA1`）与端上构建器。\n\n## 最新版本：`v5.3.90`（`versionCode = 687`）\n\n- **安装包下载**：请前往本仓库右侧 **Releases** 页面下载 `NikonFlow-v5.3.90-release.apk`（`32.11 MB`），或在 App「设置 → 检查更新」通过智能测速选线直接下载并校验安装。\n- **配套功能包**：建议在 App「设置 → 功能包管理」在线拉取 `wl-builder-v1.2.10`、`watermark-v1.3.0`、`portrait-v2.1.0`（[nikon-flow-feature-packs](https://github.com/linxibuyanwu-droid/nikon-flow-feature-packs/releases)）。\n- **系统要求**：Android 8.0（API 26）及以上，推荐 Android 10–15。\n- **SHA-256 校验值**：见 [SHA256SUMS.txt](SHA256SUMS.txt)\n  - `8a212ccaaab5671caef852203e7c81b6e92e48ebdc655844b26504bf7c27e747  NikonFlow-v5.3.90-release.apk`\n\n## `v5.3.90` 主要更新（`T-134`）\n\n- **智能下载系统第二阶段升级（软件更新 + 全部现有/未来功能包统一加速）**：\n  - **两阶段智能测速**：Stage-1 7 节点全并行 Range 初测（Wi-Fi `512 KB` / 移动 `128 KB`，无前 2 节点早停截断）+ Stage-2 前 2 名普通 `GET` 真实复测（Wi-Fi `1.5 MiB` / 移动 `512 KB`，小文件自动跳过复测），识破 Range 缓存假高速与瞬时突发限速。\n  - **优胜连接实时复用**：第二阶段优胜节点通过全部安全校验后直接保留活跃连接与 `1.5 MiB / 512 KB` 已读有效数据移交正式下载，落选连接立即关闭，消除重连掉速。\n  - **8 秒阻塞读停滞看门狗**：新增按单次连接绑定的独立看门狗，阻塞读取无数据满 8 秒或用户取消即刻断开唤醒，切换新节点前彻底解除旧看门狗，防误杀新连接；建连超时容灾与低速切线上限解耦。\n  - **多因子评分与 3 分钟缓存**：综合持续吞吐量、后半段持续速度、TTFB、速度波动度与按网络指纹隔离的历史真实下载 EWMA；`< 200 KB/s` 不缓存；下载弹窗支持展开查看各节点初测/复测速度详情。\n- **WL.PATCH 构建器功能冲突拦截、自动联动与错误原因透传**：\n  - 补齐 `focus-lock` vs `battery-percent` 互斥、`level-type-a` 依赖 `focus-lock`、`oversampled-1080p` 依赖 `open-gate` 校验及最新上游 4 项中文名；\n  - 勾选互斥项（如「电量百分比」）自动取消「对焦范围锁」并提示，失败弹窗直接展示 Python 真实异常与中文说明。\n- **构建与审计**：官方单签名 `v2/v3` 校验通过，权限零增删，单元测试 `317 suites / 1,768 passed / 0 failed / 0 errors / 2 skipped`，`11/11` R8 JNI 防删通过，`forbiddenInApk: []`。\n\n## 历史版本\n\n- `v5.3.89`（`versionCode = 686`）：`T-133` 智能下载系统第一阶段升级，软件更新与全部现有/未来功能包统一接入 7 节点并行测速、动态低速切换与跨线路 HTTP 206 断点续传。\n- `v5.3.88`（`versionCode = 685`）：`T-132` P2 安全/隐私/泄漏/缓存与热路径性能加固（`PublicUrlGuard`、单签名完整性校验、地理缓存 TTL、正则预编译等）。\n- `v5.3.87`（`versionCode = 684`）：`T-131` + `T-130 Batch 2`，应用内 APK 下载安装、顶部构建器仓库拉取、未连机无损跳转连机、自动清理临时缓存及 P1 安全收口。\n- `v5.3.86`（`versionCode = 683`）：`T-130 Batch 1` R8 JNI 防删与 P0 安全稳定性加固、`WL.PATCH` 两段式流程升级。\n- `v5.3.85`（`versionCode = 682`）：WL 构建器两阶段进度与 UI 优化（`T-129`），新增功能包在线拉取客户端与就绪状态语义绿高亮。\n- `v5.3.84`（`versionCode = 681`）：修复 WL 构建器跨线程 GIL 死锁与 `DT_SONAME` 问题；清理旧版 `.nflut` 导入入口。\n- `v5.3.83`（`versionCode = 680`）：WL 构建器桥接诊断、取消标记与输出弹窗默认值优化。\n- `v5.3.69`（`versionCode = 666`）：修复 HyperOS / 夜间模式开关样式与后台守护恢复顺序。\n\n## 使用与免责声明\n\n- 本项目为第三方工具，与尼康公司（Nikon Corporation）无官方关联。\n- 下载后请核对 `SHA256SUMS.txt` 与 Release 页面一致再安装。\n",
       "latest_release": {
-        "tag_name": "v5.3.90",
-        "name": "Nikon Flow Android v5.3.90",
-        "body": "# Nikon Flow Android `v5.3.90`（`versionCode = 687`）更新说明\n\n> 发布任务：`T-134` · 基线版本：`v5.3.89 / 686`\n\n## 一、智能下载系统第二阶段升级（软件更新 + 全部功能包统一加速）\n\n覆盖 **Android 在线更新（APK）** 及 **全部功能包在线商店**（水印、人像姿势、滤镜与灵活色彩、WL 构建器及未来新增的所有 `.nflowpack` 功能包）：\n\n1. **两阶段智能测速选线**：\n   - **第一阶段（全线路并行 Range 初测）**：7 条候选线路（`gh-proxy.org`、`hk.gh-proxy.org`、`edgeone.gh-proxy.org`、`cdn.gh-proxy.org`、`ghfast.top`、`ghproxy.net`、`GitHub 官方直连`）全部并行参与初测，取消“前 2 节点完成即截断”的早停，避免漏掉延迟略高但带宽大得多的优质节点；预算为 Wi-Fi `512 KB` / 移动网络 `128 KB`，超时上限 `3 秒`；\n   - **第二阶段（前 2 名普通 GET 真实复测）**：针对初测前 2 名发起不含 `Range` 头的普通 `GET` 复测（Wi-Fi `1.5 MiB` / 移动网络 `512 KB`，上限 `3 秒`，两阶段合计不超过 `6 秒`；`<= 512 KB` 小文件自动跳过复测），精准识破“仅对 Range 缓存快、正式下载慢”以及“前几十 KB 瞬时飙高、后半段限速”的伪高速节点。\n2. **Android 原生连接复用（零重连损耗）**：\n   - 全新下载场景下，第二阶段复测优胜节点在通过 HTTP 200、非 HTML、有效 ZIP 文件头与文件大小校验后，**直接保留其活跃连接及已读取的 `1.5 MiB / 512 KB` 有效数据无缝移交正式下载流**，同时立即关闭并释放落选节点连接，避免重新建连导致速度回落与流量浪费。\n3. **多因子线路评分 + 按网络隔离的历史学习**：\n   - 综合持续有效吞吐量（`0.25 * avg + 0.75 * min(tail, data)`）、首字节延迟（TTFB）、速度波动度（变异系数）、Range 支持度及该网络指纹下的历史真实下载 EWMA 表现；\n   - 优选线路缓存缩短至 **3 分钟**；持续速度低于 `200 KB/s` 的节点不缓存；一旦发生低速切换、停滞或失败立即使缓存失效并对异常节点冷却 `5 分钟`。\n4. **8 秒阻塞读取停滞看门狗修复**：\n   - 新增按单次 HTTP 连接绑定的独立守护看门狗 `StreamWatchToken`，在 `in.read()` 阻塞无数据满 **8 秒** 或用户点击取消时立即主动断开当前连接唤醒阻塞读，并在切换新节点前彻底解除旧看门狗，杜绝误杀新连接；\n   - 将建连超时/HTTP 错误的队列容灾遍历与下载中低速/停滞切换上限（`3 次`）解耦，同时支持跨线路 HTTP 206 + `Content-Range` 严格校验断点续传与全文件 `SHA-256` 重校验。\n5. **下载界面与防并发保护**：\n   - 进度弹窗新增可折叠/展开的 **「查看线路测速详情 ▾」**，真实展示各节点初测/复测速度、首字节延迟与当前线路标记，明确区分测速估值与正式下载实时速度；线路选择弹窗同步展示最新实测速度；\n   - 新增按 `packId` 防重复并发安装锁及页面销毁弹窗防泄漏处理。\n\n## 二、WL.PATCH 构建器功能冲突拦截、自动联动与错误原因透传\n\n1. **补齐上游 `build.py` 全部 3 条功能互斥/依赖校验**：\n   - **`focus-lock`（对焦范围锁）与 `battery-percent`（电量百分比）互斥**（共用原厂 `0x103BC4D0` 绘制入口）；\n   - **`level-type-a`（Type A 水平仪）依赖 `focus-lock`**；\n   - **`oversampled-1080p`（1080p 超采样）依赖 `open-gate`**；\n   - 补全最新上游 `main` 新增 4 项功能的中文名称（`1080p 超采样`、`主体防遮挡（实验）`、`跟踪找回（实验）`、`对焦跳动确认`）。\n2. **勾选自动联动**：勾选「电量百分比」时自动取消互斥的「对焦范围锁」并弹窗提示，勾选依赖项时自动补选必需前置项，避免直接点击构建后报错退出。\n3. **可读失败原因透传**：构建失败弹窗优先从构建输出日志提取最后一条 `ValueError` / `Error` 并附带中文冲突说明，不再只显示冷冰冰的 `构建器退出码=1`。\n\n## 三、校验信息\n- **APK 文件**：`NikonFlow-v5.3.90-release.apk`（`33,670,397 B` / `32.11 MB`）\n- **SHA-256**：`8a212ccaaab5671caef852203e7c81b6e92e48ebdc655844b26504bf7c27e747`\n- **签名证书**：官方单签名 `v2/v3`（与 `v5.3.89` 证书一致，`3d155c94…48b198a`）\n- **权限变更**：相对 `v5.3.89` 零新增、零删减\n",
-        "html_url": "https://github.com/linxibuyanwu-droid/nikon-flow-android/releases/tag/v5.3.90",
-        "published_at": "2026-12-26T16:18:23Z",
+        "tag_name": "v5.3.91",
+        "name": "Nikon Flow Android v5.3.91",
+        "body": "# Nikon Flow Android `v5.3.91`（`versionCode = 688`）测试预发布版\n\n> **预发布说明（`T-135` · 待真机验收）**：本版本已通过离线全量单测、Lint 与官方签名审计，现以 **Pre-release** 发布供真机测试，暂不替换稳定版 `v5.3.90`。欢迎在测试后通过 Issues 反馈问题与体验建议；**首轮测试请使用照片副本，选择「另存为新照片」，并提前备份原有功能包。**\n\n## 主要更新内容\n\n- **在线功能包与下载体验**\n  - 在线仓库卡片分开展示仓库版本、本地版本、状态、日期、大小与下载线路；功能包管理三按钮统一小圆角与单行自适应文字。\n  - WL 源码下载改为针对目标 ZIP 真实测速与优选复测，新增安全解压边界校验（8 MiB 单项 / 32 MiB 总量 / 20 MiB 归档 / 2,000 条目 / CRC 与树校验），隔离失败并保留旧缓存；未获可信文件清单时回退官方通道。\n  - 弱网补测修复与 GET 补测文案修正，本地解压和缓存失败明确提示原因，避免反复换源。\n- **滤镜预览与导入**\n  - 按可见区域限量加载缩略图，主预览优先响应最后一次点击并立即清除过期结果。\n  - 导入列表与底栏放大至 `16 sp`；支持实况角标与原片叠加播放（标记不写入成品）。\n  - 接入 `PackLuts` 3D LUT 包读取与同源/WonderLantern 白盒兜底（白盒内部 65³、当前预览采样 33³，保留第三方导入）。\n- **水印工作台、旋转辅助与批次隔离**\n  - 修复批量导入 5 张却展示整个图库的问题，严格限定本次选片；支持按当前、勾选、全部三种范围分别保存。\n  - 旋转新增固定参考线、网格、2° 吸附（4° 释放）与精细调整；辅助线与实况标记仅在编辑界面显示。\n  - 配套 `watermark-v1.4.0`（须搭配本版 `versionCode >= 688`），保留旧 564 项并新增 24 节气与 20 节日模板。\n- **实况编辑与智能拼图**\n  - 水印与滤镜支持同步处理实况封面与视频、仅改封面或导出静态图。\n  - 三张横图默认上下排列，支持拖动换位、缩放、平移与独立拼图保存；动态拼图按封面时刻对齐，支持主音轨选择、静音及单独导出 MP4（24 fps、长边 ≤ 1280、最多 4 动态格、每段 ≤ 60 秒）。\n\n## 待真机重点验证项\n\n1. 浅/深色、窄屏与 `100%/130%/150%` 字号下功能包三按钮、仓库版本列、导入页与书签图标；Wi-Fi / 5G 下源码 ZIP、APK 与功能包测速选线与取消。\n2. 131+ 张 JPEG/NEF 混合集快速连点切换的缩略图保留、首帧耗时与内存。\n3. 批量选 5 张的展开/关闭/恢复隔离与「覆盖保存（保留原片）」。\n4. 实况回放、音画同步、三张横向实况拼图换位/撤销/加框裁切后格子命中与 MP4 导出。\n5. 损坏视频、无音轨、空间不足、中断与缺 EXIF 等异常分支。\n\n## 校验信息\n\n- **APK 文件**：`NikonFlow-v5.3.91-release.apk`（`33,696,239 B` / `32.14 MB`）\n- **SHA-256**：`7288450ac6e6433a1a73248a56f18307d727bd4daf67ee11e2b6bf23d2366290`\n- **签名证书**：官方单签名 `v2/v3`（与 `v5.3.90` 一致，`3d155c94…48b198a`）\n- **权限变更**：相对 `v5.3.90` 零新增、零删减\n- **自动化验证**：321 套 1,784 项单测（1,782 通过、0 失败、2 项因未配置 `T036_BRIDGE_FIXTURE` 跳过），`lintVitalRelease` 通过\n",
+        "html_url": "https://github.com/linxibuyanwu-droid/nikon-flow-android/releases/tag/v5.3.91",
+        "published_at": "2026-12-27T04:00:47Z",
         "prerelease": false,
         "assets": [
           {
-            "name": "NikonFlow-v5.3.90-release.apk",
-            "size": 33670397,
-            "download_count": 9,
-            "browser_download_url": "https://github.com/linxibuyanwu-droid/nikon-flow-android/releases/download/v5.3.90/NikonFlow-v5.3.90-release.apk",
-            "updated_at": "2026-12-26T16:18:22Z",
-            "digest": "sha256:8a212ccaaab5671caef852203e7c81b6e92e48ebdc655844b26504bf7c27e747"
+            "name": "NikonFlow-v5.3.91-release.apk",
+            "size": 33696239,
+            "download_count": 1,
+            "browser_download_url": "https://github.com/linxibuyanwu-droid/nikon-flow-android/releases/download/v5.3.91/NikonFlow-v5.3.91-release.apk",
+            "updated_at": "2026-12-27T04:00:46Z",
+            "digest": "sha256:7288450ac6e6433a1a73248a56f18307d727bd4daf67ee11e2b6bf23d2366290"
           },
           {
             "name": "SHA256SUMS.txt",
-            "size": 97,
+            "size": 96,
             "download_count": 1,
-            "browser_download_url": "https://github.com/linxibuyanwu-droid/nikon-flow-android/releases/download/v5.3.90/SHA256SUMS.txt",
-            "updated_at": "2026-12-26T16:18:02Z",
-            "digest": "sha256:47b6f4ca8e36bf90b04167a8bfedb26a30fdb425e002ca3488d28897b7e0af31"
+            "browser_download_url": "https://github.com/linxibuyanwu-droid/nikon-flow-android/releases/download/v5.3.91/SHA256SUMS.txt",
+            "updated_at": "2026-12-27T04:02:04Z",
+            "digest": "sha256:dde40b000dffad456fc7adee8f936df331ad5d0a4a7acdf915495385b89370c2"
           }
         ]
       },
       "releases": [
+        {
+          "tag_name": "v5.3.91",
+          "name": "Nikon Flow Android v5.3.91",
+          "body": "# Nikon Flow Android `v5.3.91`（`versionCode = 688`）测试预发布版\n\n> **预发布说明（`T-135` · 待真机验收）**：本版本已通过离线全量单测、Lint 与官方签名审计，现以 **Pre-release** 发布供真机测试，暂不替换稳定版 `v5.3.90`。欢迎在测试后通过 Issues 反馈问题与体验建议；**首轮测试请使用照片副本，选择「另存为新照片」，并提前备份原有功能包。**\n\n## 主要更新内容\n\n- **在线功能包与下载体验**\n  - 在线仓库卡片分开展示仓库版本、本地版本、状态、日期、大小与下载线路；功能包管理三按钮统一小圆角与单行自适应文字。\n  - WL 源码下载改为针对目标 ZIP 真实测速与优选复测，新增安全解压边界校验（8 MiB 单项 / 32 MiB 总量 / 20 MiB 归档 / 2,000 条目 / CRC 与树校验），隔离失败并保留旧缓存；未获可信文件清单时回退官方通道。\n  - 弱网补测修复与 GET 补测文案修正，本地解压和缓存失败明确提示原因，避免反复换源。\n- **滤镜预览与导入**\n  - 按可见区域限量加载缩略图，主预览优先响应最后一次点击并立即清除过期结果。\n  - 导入列表与底栏放大至 `16 sp`；支持实况角标与原片叠加播放（标记不写入成品）。\n  - 接入 `PackLuts` 3D LUT 包读取与同源/WonderLantern 白盒兜底（白盒内部 65³、当前预览采样 33³，保留第三方导入）。\n- **水印工作台、旋转辅助与批次隔离**\n  - 修复批量导入 5 张却展示整个图库的问题，严格限定本次选片；支持按当前、勾选、全部三种范围分别保存。\n  - 旋转新增固定参考线、网格、2° 吸附（4° 释放）与精细调整；辅助线与实况标记仅在编辑界面显示。\n  - 配套 `watermark-v1.4.0`（须搭配本版 `versionCode >= 688`），保留旧 564 项并新增 24 节气与 20 节日模板。\n- **实况编辑与智能拼图**\n  - 水印与滤镜支持同步处理实况封面与视频、仅改封面或导出静态图。\n  - 三张横图默认上下排列，支持拖动换位、缩放、平移与独立拼图保存；动态拼图按封面时刻对齐，支持主音轨选择、静音及单独导出 MP4（24 fps、长边 ≤ 1280、最多 4 动态格、每段 ≤ 60 秒）。\n\n## 待真机重点验证项\n\n1. 浅/深色、窄屏与 `100%/130%/150%` 字号下功能包三按钮、仓库版本列、导入页与书签图标；Wi-Fi / 5G 下源码 ZIP、APK 与功能包测速选线与取消。\n2. 131+ 张 JPEG/NEF 混合集快速连点切换的缩略图保留、首帧耗时与内存。\n3. 批量选 5 张的展开/关闭/恢复隔离与「覆盖保存（保留原片）」。\n4. 实况回放、音画同步、三张横向实况拼图换位/撤销/加框裁切后格子命中与 MP4 导出。\n5. 损坏视频、无音轨、空间不足、中断与缺 EXIF 等异常分支。\n\n## 校验信息\n\n- **APK 文件**：`NikonFlow-v5.3.91-release.apk`（`33,696,239 B` / `32.14 MB`）\n- **SHA-256**：`7288450ac6e6433a1a73248a56f18307d727bd4daf67ee11e2b6bf23d2366290`\n- **签名证书**：官方单签名 `v2/v3`（与 `v5.3.90` 一致，`3d155c94…48b198a`）\n- **权限变更**：相对 `v5.3.90` 零新增、零删减\n- **自动化验证**：321 套 1,784 项单测（1,782 通过、0 失败、2 项因未配置 `T036_BRIDGE_FIXTURE` 跳过），`lintVitalRelease` 通过\n",
+          "html_url": "https://github.com/linxibuyanwu-droid/nikon-flow-android/releases/tag/v5.3.91",
+          "published_at": "2026-12-27T04:00:47Z",
+          "prerelease": false,
+          "assets": [
+            {
+              "name": "NikonFlow-v5.3.91-release.apk",
+              "size": 33696239,
+              "download_count": 1,
+              "browser_download_url": "https://github.com/linxibuyanwu-droid/nikon-flow-android/releases/download/v5.3.91/NikonFlow-v5.3.91-release.apk",
+              "updated_at": "2026-12-27T04:00:46Z",
+              "digest": "sha256:7288450ac6e6433a1a73248a56f18307d727bd4daf67ee11e2b6bf23d2366290"
+            },
+            {
+              "name": "SHA256SUMS.txt",
+              "size": 96,
+              "download_count": 1,
+              "browser_download_url": "https://github.com/linxibuyanwu-droid/nikon-flow-android/releases/download/v5.3.91/SHA256SUMS.txt",
+              "updated_at": "2026-12-27T04:02:04Z",
+              "digest": "sha256:dde40b000dffad456fc7adee8f936df331ad5d0a4a7acdf915495385b89370c2"
+            }
+          ]
+        },
         {
           "tag_name": "v5.3.90",
           "name": "Nikon Flow Android v5.3.90",
@@ -398,13 +424,65 @@
       "category": "Z30 相机端扩展",
       "description": "Nikon Flow Z30 WL.PATCH 叠加补丁 — 面向 Wonder Lantern Z30 的零侵入实况/预设 PTP 扩展工具",
       "html_url": "https://github.com/linxibuyanwu-droid/nikon-flow-z30-lvp-bridge",
-      "pushed_at": "2026-12-24T10:52:26Z",
+      "pushed_at": "2026-12-27T04:01:33Z",
       "stargazers_count": 0,
       "default_branch": "main",
       "source_zip_url": "https://github.com/linxibuyanwu-droid/nikon-flow-z30-lvp-bridge/archive/refs/heads/main.zip",
       "readme_md": "# nikonflow-lvp-bridge\n\n面向 **Nikon Z30（C 1.20）** + 常驻底座 **Wonder Lantern Z30 `EG209020.BIN`（`resident v2.5`）** 的零侵入实况照片只读 + 白名单预设/快门音原子写入 PTP 叠加补丁工具。\n\n- **不修改** `wonder-lantern-z30` 上游仓库（保持 `git status` 干净）\n- **不修改** `EG209020.BIN` / `EG209020.json`，无需重刷机身固件\n- **不修改** `live_photo.c` 或 `live_photo_payload.py`\n- 仅在 `WL.PATCH` 尾部叠加 `lvp_ptp`（免 `WL.DEV`、严格白名单：`0x9FA0..0x9FA2` 只读实况照片、`0x9FA3..0x9FA7` 白名单 LUT/NP3/快门音列表与 `.TMP` 原子写入），通过 `DEBUG_STATE_CELL (0xC1832D40) + 0x60 (S_EXT_HANDLER)` 链式透传 `prev_ext_handler`，与作者未来任何新功能或 Core API (`0x9FFA`) 并行共存。\n\n## 目录结构\n\n- `lvp_ptp.py`：ARMv7 Thumb-2 汇编扩展（`0x9FA0 LvpCaps`、`0x9FA1 ReadLvp`、`0x9FA2 ProbeLvp`、`0x9FA3 AssetList`、`0x9FA4 AssetBeginWrite`、`0x9FA5 AssetWriteChunk`、`0x9FA6 AssetCommitWrite`、`0x9FA7 AssetAbortWrite`，末尾附 `NFLOWASSET1` 与 `NFLOWLVP1` 幂等标记；支持独立无源码汇编）\n- **`inject_wl_patch.py` + `inject_patch.bat`（主推，零源码依赖）**：直接把作者 GUI 生成的任意 `WL.PATCH` 无损追加 `lvp_ptp` 并重算 CRC32\n- `apply_and_build.py` + `build_patch.ps1`（备选）：从 `wonder-lantern-z30` 源码树执行 preflight 自检并叠加构建\n- `tests/test_lvp_ptp_unicorn.py`：Unicorn 2.1.4 离线 12 场景仿真测试（含成品 `WL.PATCH` 无损注入往返、自动找卡 mock、文件管理器选文件/双模式菜单与 `0x9FA3..0x9FA7` 原子写入/异常回滚校验）\n\n## 自定义 PTP 操作码（均免 `WL.DEV`）\n\n### 1. 实况照片只读通道（`0x9FA0..0x9FA2`）\n\n仅访问白名单路径：\n\n```text\nA:\\DCIM\\<folder>\\LVP_<num>.JPG\n  folder: ^[0-9]{3}[A-Z0-9_]{5}$   (例: 100NZ_30)\n  num:    0..9999                  (格式化为 4 位十进制)\n```\n\n拒绝 `..`、`/`、`\\`、小写字母、空字节、非 ASCII 及任意越界路径（返回 `0x201D INVALID_PARAMETER` 且零调用 `FS_OPEN`）。\n\n| Opcode | 名称 | 参数 (u32 LE) | 数据阶段 (camera → host, LE) | 响应码 |\n| --- | --- | --- | --- | --- |\n| `0x9FA0` | `LvpCaps` | 无 | 16 B：`{magic=0x3150564C(\"LVP1\"), version=1, flags=3, max_chunk=DATA_CAPACITY()}`（`bit 0`=LVP 只读，`bit 1`=预设/快门音列表与原子写入） | `0x2001` / `0x2007` / `0x2002` |\n| `0x9FA1` | `ReadLvp` | `(folder_le0, folder_le1, num, offset, max_len)` | 最多 `min(max_len, DATA_CAPACITY(), remaining)` 字节原始文件切片；`offset >= size` 返回 0 B | `0x2001` / `0x2002` / `0x2007` / `0x201D` |\n| `0x9FA2` | `ProbeLvp` | `(folder_le0, folder_le1, start_num, count)`（`1..64`） | `{u32 found_count, {u32 num, u32 size} * found_count}` | `0x2001` / `0x2002` / `0x2007` / `0x201D` |\n\n### 2. 白名单预设与快门音列表/原子写入（`0x9FA3..0x9FA7`，`flags & 0x02`）\n\n严格映射固定槽位路径（主机不传文件路径）：\n\n- `kind=1`（照片 LUT）：`slot=1..16` → `A:\\Z30\\LUT\\LUT01..16.YF4`（列表兼容旧名 `LUT1..9.YF4`），大小 `1..18 MiB`（`18,874,368` B）\n- `kind=2`（云创色彩 NP3）：`slot=1..16` → `A:\\Z30\\NP3\\B01..16.YF4`（列表兼容旧名 `B1..9.YF4`、`C1..9.YF4`），大小 `1..2 KiB`（`2,048` B）\n- `kind=3`（快门声音）：`slot=0` → `A:\\SHUTTER.WAV`，`slot=1..4` → `A:\\SHUTTER\\1..4.WAV`，大小 `46..17,324` B\n\n| Opcode | 名称 | 参数 (u32 LE) | 数据阶段 | 响应码 |\n| --- | --- | --- | --- | --- |\n| `0x9FA3` | `AssetList` | `(kind)` | Camera → Host：`{u32 kind, u32 count}` + `count × 44 B {u32 slot, u32 present, u32 size, char name[32]}`（`count=16/16/5`） | `0x2001` / `0x2002` / `0x2007` / `0x201D` |\n| `0x9FA4` | `AssetBeginWrite` | `(kind, slot, total_size, expected_crc32)` | 无（创建同目录 `.TMP` 文件，初始化 IEEE CRC-32） | `0x2001` / `0x2002` / `0x201D` |\n| `0x9FA5` | `AssetWriteChunk` | `(offset)` | Host → Camera（`DATA_OUT`），须顺序追加 `offset == written` | `0x2001` / `0x2002` / `0x201D` |\n| `0x9FA6` | `AssetCommitWrite` | 无 | 无（校验长度与 CRC-32，关 `.TMP`、删旧目标、原子 `FILE_RENAME`；失败清理 `.TMP`） | `0x2001` / `0x2002` |\n| `0x9FA7` | `AssetAbortWrite` | 无 | 无（关闭并删除 `.TMP`，幂等返回 `0x2001`） | `0x2001` |\n\n> **真机目录提示**：当前未挂接 `MKDIR`，若 SD 卡上尚不存在 `Z30\\LUT\\`、`Z30\\NP3\\` 或 `SHUTTER\\` 目录，首次写入 `OBJ_OPEN(CREATE)` 会返回 `0x2002`。请预先在 SD 卡建好对应空目录（作者构建器导卡时会自动创建）。\n> **`WL.PATCH` 远程更新**直接复用常驻底座 `EG209020.BIN` 已内置的 `0x9FF2..0x9FF5`（`target_id = 0` → `A:\\Z30\\WL.PATCH`），写入后重启相机生效。\n\n说明：\n- `folder_le0` / `folder_le1` 为 8 字节 ASCII 按小端拆分为两个 `u32`（例如 `\"100NZ_30\"` → `0x4E303031`, `0x30335F5A`）。\n- 读文件前先执行 `CACHE_CI (0x10204B7C)` 防止脏缓存行覆盖 DMA 读入数据；`got > 0` 时读取后执行 `CACHE_CI` + `CACHE_CLEAN (0x10204B0C)` 再调用 `SEND_DATA`。\n- `FS_SEEK (0x102C8A98)` 的返回值寄存器按 Z30 固件真实约定忽略，仅读取输出指针。\n- 无论 `FS_SEEK` / `FS_READ` 成功或失败，每次成功的 `FS_OPEN` 均成对调用 `FS_CLOSE`。\n\n## 方式 A（主推）：双击双模式 / 拖拽一键注入（零源码依赖）\n\n不需要作者源码、不需要 `Z_30_0120.bin`、不需要重新编译作者工程（只需 Python 3 + Keystone）：\n\n### A1. 双击选择模式（支持免插拔 SD 卡）\n直接**双击 `inject_patch.bat`**，按提示选择：\n- **`[1]` 自动检测已插 SD 卡/U 盘（`--auto-sd`）**：仅扫描 Windows 可移动驱动器（`DRIVE_REMOVABLE`，严格跳过固定硬盘与系统盘 `C:`），查找 `Z30\\WL.PATCH`（兼查同目录 FAT32 短名 `WL.PAT`）；单卡直接展示详情、多卡编号选择；输入 **`Y`** 后自动备份为 `.bak`、校验 CRC-32 与 `card.parse()` 并原子替换。\n- **`[2]` 打开文件管理器手动选择本地 `WL.PATCH`（`--pick`）**：无需拔 SD 卡，弹出系统文件选择框选定作者生成的 `WL.PATCH` 后，**不修改原文件**，直接打包输出至 `E:\\Antigravity_Workspace\\projects\\nikonflow-lvp-bridge\\output\\Z30\\WL.PATCH`（附 `inject-report.json` 与 `SHA256SUMS.txt`；若旧输出已存在会先询问 `Y/N` 并备份 `.bak`）；随后传到手机用 NikonFlow 设置页「更新相机 WL.PATCH」无线推送即可。\n\n### A2. 拖拽任意 `WL.PATCH` 到图标上\n1. 直接将作者 `WonderLanternZ30.exe` 输出的新 `WL.PATCH` 文件拖拽到 **`inject_patch.bat`** 图标上；\n2. 同样会先展示文件信息、提醒输入 `Y/N` 确认、自动备份为 `.bak`，校验通过后原子替换（若已含 `NFLOWLVP1` 会提示无需重复注入并跳过）。\n\n命令行调用示例：\n\n```powershell\n# 交互式模式选择（1=自动找卡，2=文件管理器选文件）\npython E:\\Antigravity_Workspace\\projects\\nikonflow-lvp-bridge\\inject_wl_patch.py --interactive --verify-repo \"E:\\Antigravity_Workspace\\projects\\wonder-lantern-z30\"\n\n# 直接打开文件管理器选择 WL.PATCH（输出到本项目 output\\Z30\\WL.PATCH）\npython E:\\Antigravity_Workspace\\projects\\nikonflow-lvp-bridge\\inject_wl_patch.py --pick --verify-repo \"E:\\Antigravity_Workspace\\projects\\wonder-lantern-z30\"\n\n# 自动找卡（仅预演不写入）\npython E:\\Antigravity_Workspace\\projects\\nikonflow-lvp-bridge\\inject_wl_patch.py --auto-sd --dry-run\n\n# 自动找卡（交互确认 + 备份 + 原子替换）\npython E:\\Antigravity_Workspace\\projects\\nikonflow-lvp-bridge\\inject_wl_patch.py --auto-sd --verify-repo \"E:\\Antigravity_Workspace\\projects\\wonder-lantern-z30\"\n\n# 指定输入并输出到本项目 output\\ 目录（不修改原文件）\npython E:\\Antigravity_Workspace\\projects\\nikonflow-lvp-bridge\\inject_wl_patch.py `\n  \"路径\\到\\作者新出的\\WL.PATCH\" `\n  --out-dir \"E:\\Antigravity_Workspace\\projects\\nikonflow-lvp-bridge\\output\" `\n  --verify-repo \"E:\\Antigravity_Workspace\\projects\\wonder-lantern-z30\" `\n  --overwrite\n```\n\n## 方式 B（备选）：从源码树一键重打 `WL.PATCH`\n\n```powershell\npowershell -ExecutionPolicy Bypass -File E:\\Antigravity_Workspace\\projects\\nikonflow-lvp-bridge\\build_patch.ps1 -OverwritePatch\n```\n\n若上游目录或输出目录变化，可显式传参：\n\n```powershell\npowershell -ExecutionPolicy Bypass -File E:\\Antigravity_Workspace\\projects\\nikonflow-lvp-bridge\\build_patch.ps1 `\n  -Repo \"E:\\Antigravity_Workspace\\projects\\wonder-lantern-z30\" `\n  -Source \"F:\\Users\\April\\Downloads\\Z_30_0120.bin\" `\n  -EgDir \"F:\\Users\\April\\Desktop\\APP\\WonderLanternZ30\\WonderLanternZ30-windows-x64 (3)\\WonderLanternZ30\\output\\card\" `\n  -Out \"E:\\Antigravity_Workspace\\projects\\nikonflow-lvp-bridge\\output\" `\n  -OverwritePatch\n```\n\n若上游改动了 `DEBUG_STATE_CELL`、`S_EXT_HANDLER`、`FS_*`、`DATA_*`、`LOOKUP_PROLOGUE`、`INFO_FIELDS` 或覆盖了 `0x102F8C74`，`apply_and_build.py` 会在 preflight 阶段立即报错中止，不会盲打补丁。\n\n## 离线仿真测试\n\n```powershell\npython E:\\Antigravity_Workspace\\projects\\nikonflow-lvp-bridge\\tests\\test_lvp_ptp_unicorn.py\n```\n\n## 放入 SD 卡与安全回退\n\n1. 备份 SD 卡原有 `Z30\\WL.PATCH`（若存在 `Z30\\WL.PAT` 也一并备份）。\n2. 将 `E:\\Antigravity_Workspace\\projects\\nikonflow-lvp-bridge\\output\\Z30\\WL.PATCH` 复制到 SD 卡 `Z30\\WL.PATCH`（若 SD 卡是 FAT32，建议加 `-Fat32Compat` 参数同时生成相同内容的 `Z30\\WL.PAT`）。\n3. **不要**替换或重刷 `EG209020.BIN`。\n4. 开机后检查 `Z30\\WL.LOG`，首行必须包含 `WL.PATCH S=01`。\n5. **应急回退（`WL.SKIP`）**：若出现任何异常，在 SD 卡 `Z30\\` 目录创建空文件 `WL.SKIP` 即可跳过补丁加载并回到原厂状态（`WL.LOG` 记录 `S=0F`）；随后删回备份的旧 `WL.PATCH` 并删除 `WL.SKIP` 即可恢复。\n\n## 真机实测清单\n\n1. 插卡开机，确认状态页显示已加载且 `Z30\\WL.LOG` 为 `S=01`。\n2. 确认实况照片、预拍摄、Open Gate、LUT、菜单等既有功能工作正常。\n3. 通过 **USB** 依次发送 `0x9FA0 LvpCaps`、`0x9FA2 ProbeLvp`（覆盖有/无 `LVP_nnnn.JPG` 及重号 `+20` 窗口）、`0x9FA1 ReadLvp`（分块下载并与读卡器取出的 `LVP_nnnn.JPG` 比对 SHA-256），同时验证非法 `folder` 返回 `0x201D`。\n4. 通过 **Wi-Fi（PTP/IP TCP 15740）** 重复步骤 3，并确认普通照片与实时取景无断连或降速。\n5. 将 `Z30\\WL.LOG`、USB/Wi-Fi 响应码与下载文件 SHA-256 比对结果回传供下一阶段 Android 对接验收。\n",
-      "latest_release": null,
-      "releases": []
+      "latest_release": {
+        "tag_name": "v2026.12.24",
+        "name": "nikonflow-lvp-bridge 2026-12-24（补丁打包器源码工具包）",
+        "body": "# nikonflow-lvp-bridge `2026-12-24` 补丁打包器（源码工具包）\n\n> 面向 **Nikon Z30（C 1.20）** + 常驻底座 Wonder Lantern Z30 `EG209020.BIN` 的零侵入实况只读 / 白名单扩展资源原子写入 PTP 叠加补丁工具包。**本 Release 仅包含干净的 Python / Bat 源码工具与 Unicorn 离线测试，不含任何 `WL.PATCH` 二进制或尼康原厂固件。**\n\n## 包内主要文件\n\n- `inject_patch.bat` / `inject_wl_patch.py`：主推，零源码依赖无损注入作者 `WL.PATCH` 并重算 CRC32\n- `lvp_ptp.py`：`0x9FA0..0x9FA7` ARMv7 Thumb-2 汇编扩展\n- `wifi_rcvwnd.py` / `build_experimental_rx.py`：Wi-Fi TCP 接收窗口实验挂钩模块\n- `apply_and_build.py` / `build_patch.ps1`：备选源码树构建入口\n- `tests/test_lvp_ptp_unicorn.py`、`tests/test_wifi_rcvwnd_unicorn.py`：Unicorn 离线仿真回归\n- `README.md`：协议与使用说明\n\n## 校验信息\n\n- **文件**：`nikonflow-lvp-bridge-20261224.zip`（`63,102 B`）\n- **SHA-256**：`d4aae53eb81eb63b549d3ecf55b12f2bcd5da588a127ebd53a96cf85ca0e7631`\n",
+        "html_url": "https://github.com/linxibuyanwu-droid/nikon-flow-z30-lvp-bridge/releases/tag/v2026.12.24",
+        "published_at": "2026-12-27T04:01:33Z",
+        "prerelease": false,
+        "assets": [
+          {
+            "name": "nikonflow-lvp-bridge-20261224.zip",
+            "size": 63102,
+            "download_count": 1,
+            "browser_download_url": "https://github.com/linxibuyanwu-droid/nikon-flow-z30-lvp-bridge/releases/download/v2026.12.24/nikonflow-lvp-bridge-20261224.zip",
+            "updated_at": "2026-12-27T04:01:32Z",
+            "digest": "sha256:d4aae53eb81eb63b549d3ecf55b12f2bcd5da588a127ebd53a96cf85ca0e7631"
+          },
+          {
+            "name": "SHA256SUMS.txt",
+            "size": 100,
+            "download_count": 1,
+            "browser_download_url": "https://github.com/linxibuyanwu-droid/nikon-flow-z30-lvp-bridge/releases/download/v2026.12.24/SHA256SUMS.txt",
+            "updated_at": "2026-12-27T04:02:08Z",
+            "digest": "sha256:405320ffcaa0d9d88302947290e54b5f6c8e00f8faa956ab38ffc615b42812e3"
+          }
+        ]
+      },
+      "releases": [
+        {
+          "tag_name": "v2026.12.24",
+          "name": "nikonflow-lvp-bridge 2026-12-24（补丁打包器源码工具包）",
+          "body": "# nikonflow-lvp-bridge `2026-12-24` 补丁打包器（源码工具包）\n\n> 面向 **Nikon Z30（C 1.20）** + 常驻底座 Wonder Lantern Z30 `EG209020.BIN` 的零侵入实况只读 / 白名单扩展资源原子写入 PTP 叠加补丁工具包。**本 Release 仅包含干净的 Python / Bat 源码工具与 Unicorn 离线测试，不含任何 `WL.PATCH` 二进制或尼康原厂固件。**\n\n## 包内主要文件\n\n- `inject_patch.bat` / `inject_wl_patch.py`：主推，零源码依赖无损注入作者 `WL.PATCH` 并重算 CRC32\n- `lvp_ptp.py`：`0x9FA0..0x9FA7` ARMv7 Thumb-2 汇编扩展\n- `wifi_rcvwnd.py` / `build_experimental_rx.py`：Wi-Fi TCP 接收窗口实验挂钩模块\n- `apply_and_build.py` / `build_patch.ps1`：备选源码树构建入口\n- `tests/test_lvp_ptp_unicorn.py`、`tests/test_wifi_rcvwnd_unicorn.py`：Unicorn 离线仿真回归\n- `README.md`：协议与使用说明\n\n## 校验信息\n\n- **文件**：`nikonflow-lvp-bridge-20261224.zip`（`63,102 B`）\n- **SHA-256**：`d4aae53eb81eb63b549d3ecf55b12f2bcd5da588a127ebd53a96cf85ca0e7631`\n",
+          "html_url": "https://github.com/linxibuyanwu-droid/nikon-flow-z30-lvp-bridge/releases/tag/v2026.12.24",
+          "published_at": "2026-12-27T04:01:33Z",
+          "prerelease": false,
+          "assets": [
+            {
+              "name": "nikonflow-lvp-bridge-20261224.zip",
+              "size": 63102,
+              "download_count": 1,
+              "browser_download_url": "https://github.com/linxibuyanwu-droid/nikon-flow-z30-lvp-bridge/releases/download/v2026.12.24/nikonflow-lvp-bridge-20261224.zip",
+              "updated_at": "2026-12-27T04:01:32Z",
+              "digest": "sha256:d4aae53eb81eb63b549d3ecf55b12f2bcd5da588a127ebd53a96cf85ca0e7631"
+            },
+            {
+              "name": "SHA256SUMS.txt",
+              "size": 100,
+              "download_count": 1,
+              "browser_download_url": "https://github.com/linxibuyanwu-droid/nikon-flow-z30-lvp-bridge/releases/download/v2026.12.24/SHA256SUMS.txt",
+              "updated_at": "2026-12-27T04:02:08Z",
+              "digest": "sha256:405320ffcaa0d9d88302947290e54b5f6c8e00f8faa956ab38ffc615b42812e3"
+            }
+          ]
+        }
+      ]
     },
     {
       "name": "nikon-flow-feature-packs",
@@ -413,38 +491,38 @@
       "category": "Android 功能包",
       "description": "Nikon Flow 功能包合集（合规公开版）— 仅发布不含 .NP3/商业 SDK/固件的已签名 .nflowpack",
       "html_url": "https://github.com/linxibuyanwu-droid/nikon-flow-feature-packs",
-      "pushed_at": "2026-12-26T10:43:25Z",
+      "pushed_at": "2026-12-27T04:01:29Z",
       "stargazers_count": 0,
       "default_branch": "main",
       "source_zip_url": "https://github.com/linxibuyanwu-droid/nikon-flow-feature-packs/archive/refs/heads/main.zip",
-      "readme_md": "# Nikon Flow 功能包 / Nikon Flow Feature Packs\n\n本仓库用于发布适用于 **Nikon Flow Android 端** 的已签名 `.nflowpack` 功能包（**非商用开源生态配套，不含 Nikon 官方商业 SDK、原厂固件 `Z_30_0120.bin`、受版权保护的 `.NP3` 云创文件、原始网络人像照片或任何私钥**）。\n\n---\n\n## 原作者与上游开源致谢（重要声明）\n\n**`wl_builder`（WL 构建器功能包）是对开源项目 [WonderLantern/wonder-lantern-z30](https://github.com/WonderLantern/wonder-lantern-z30)（维护者与贡献者：`RealCaCl2` / Wonder Lantern Z30 contributors）的移动端构建器移植与封装成果，并非本仓库原创核心构建算法。**\n\n- **上游原仓库**：[https://github.com/WonderLantern/wonder-lantern-z30](https://github.com/WonderLantern/wonder-lantern-z30)\n- **原版许可证遵循**：\n  - 上游原创代码与文档：**MIT License**（`Copyright (c) 2026 Wonder Lantern Z30 contributors`）；\n  - 白盒色彩引擎相关文件（`whitebox_fc.py`、`nonfc_ops.py`、`whitebox_compiler.py` 等）：**MIT Non-Commercial（MIT-NC，仅限非商用）**；\n  - 部分功能模块（声音 / 菜单 / LUT 等）：**Wonder Lantern Community License**（详见上游仓库 `THIRD_PARTY_NOTICES.md` 与 `licenses/`）；\n  - 第三方软件及尼康官方固件/资源不因上述许可证获得再许可；本功能包**仅用于个人学习与非商用用途**。\n\n**`portrait`（人像指导包公开剪影版）** 仅包含 `CC0-1.0` 极简几何构图剪影与多维姿势标签，**不含任何原始网络/社交媒体照片**；内含模型与运行库遵循：MediaPipe `pose_landmarker_lite.task` / `libmediapipe_tasks_jni.so`（**Apache-2.0**）、PP-HumanSeg `humanseg.onnx`（**Apache-2.0**）、ONNX Runtime（**MIT**），许可证原文均随包附带。\n\n---\n\n## 已发布功能包\n\n| 功能包 | 版本 | 体积 | 说明 | 校验值 |\n| --- | --- | --- | --- | --- |\n| **`NikonFlow-wl_builder-v1.2.10.nflowpack`** | `v1.2.10` | `26.61 MB` | **WL 构建器功能包**（基于 [WonderLantern/wonder-lantern-z30](https://github.com/WonderLantern/wonder-lantern-z30) 移植，**非商用**）：回退 `v1.2.9` `shared_ks` 单例复用、重编 16KB 对齐 **8 MB 栈独立 `pthread` `libwlpybridge.so`**、逐汇编记录 `last-breadcrumb.txt`、将 `WL_ASM_CACHE` 迁至非易失 `wl-builder-py/asm_cache/` 并容错加载、补回 `signatureAlgorithm`；内置嵌入式 Python 3.12（`DT_SONAME`、`PyEval_SaveThread`、`dynload` 43/43 与 `numpy` 19/19 `RUNPATH` 修复）、`libkeystone.so`、注入器与上游 `cloud_np3` / `builtin_luts.zip` 资产。**不含 `Z_30_0120.bin` 原厂固件。** | 见 [SHA256SUMS.txt](SHA256SUMS.txt) |\n| **`NikonFlow-watermark-v1.3.0.nflowpack`** | `v1.3.0` | `19.55 MB` | **水印功能包**：**564/564 唯一模板**（新增 **48 套** `camera-brand:*` / `camera-vector:0..3` 图文混排模板，覆盖品牌标识/相机参数/镜头档案/街头/夜景/自然/电影字幕/极简留白 8 类）、`watermark_sources/font_meta.json` 完整 **135 款** SIL OFL 1.1 字体元数据（含中文覆盖与 `fvar` 可变轴标记）、**16 个** Tabler MIT 相机/取景 SVG 图标，`0` 个 `.NP3` / `0` 个 `.bin`。 | 见 [SHA256SUMS.txt](SHA256SUMS.txt) |\n| **`NikonFlow-portrait-v2.1.0.nflowpack`** | `v2.1.0` | `79.20 MB` | **人像指导包（公开合规剪影版）**：**1,221 条** `CC0-1.0` 几何构图剪影与多体线稿（`withoutOutline=0`，原创扩充 `duo +60` / `trio +40` / `group +25` / `solo +35`，补齐海边/蓝调/黄昏夕阳/雪山/酒馆/树林），升级 `sceneTags` / `seasonTags` / `styleTags` 多维标签及 `cameraHint` / `recommendedLook`，含开放授权来源入口 `pose_online_sources.json` 与双 ABI 推理模型/运行库。**不含任何原图或社交媒体照片。** | 见 [SHA256SUMS.txt](SHA256SUMS.txt) |\n\n> 注：`wl_builder v1.2.10` 推荐配合 **Nikon Flow Android 端 `v5.3.87`（`versionCode = 684`）及以上**使用；`watermark v1.3.0` 兼容 **`versionCode >= 229`**（推荐 `v5.3.86` 及以上）；`portrait v2.1.0` 兼容 **`versionCode >= 249`**。历史版本（`wl-builder-v1.2.9`、`wl-builder-v1.2.8`、`wl-builder-v1.2.5`、`wl-builder-v1.2.3`、`watermark-v1.2.0`、`watermark-v1.1.0`）保留在 Releases 中。`NikonFlow-filters-v2.3.0.nflowpack` 因含 162 套独立 `.NP3` 云创文件，未在本公开仓库发布。\n\n## 安装方法\n\n1. **App 内直拉（推荐）**：打开 **Nikon Flow（`v5.3.87` 及以上）→ 设置**，在顶部「相机扩展资源」卡片直接点 **「从仓库拉取构建器（最新版）」**，或在「功能包管理」中一键校验导入；\n2. **手动导入**：从右侧 **Releases**（或 [Nikon Flow 下载中心](https://linxibuyanwu-droid.github.io/)）下载对应 `.nflowpack` 文件到手机，在 **设置 → 功能包管理 → 加载下载好的功能包（可多选）** 选择导入；\n3. 替换升级 `wl_builder` 或 `portrait` 后请彻底关闭并重启 App；构建 `WL.PATCH` 时，请自行准备尼康官方原厂 **`Z_30_0120.bin`** 并在 App 内首次选择记忆路径。\n",
+      "readme_md": "# Nikon Flow 功能包 / Nikon Flow Feature Packs\n\n本仓库用于发布适用于 **Nikon Flow Android 端** 的已签名 `.nflowpack` 功能包（**非商用开源生态配套，不含 Nikon 官方商业 SDK、原厂固件 `Z_30_0120.bin`、受版权保护的 `.NP3` 云创文件、原始网络人像照片或任何私钥**）。\n\n---\n\n## 原作者与上游开源致谢（重要声明）\n\n**`wl_builder`（WL 构建器功能包）是对开源项目 [WonderLantern/wonder-lantern-z30](https://github.com/WonderLantern/wonder-lantern-z30)（维护者与贡献者：`RealCaCl2` / Wonder Lantern Z30 contributors）的移动端构建器移植与封装成果，并非本仓库原创核心构建算法。**\n\n- **上游原仓库**：[https://github.com/WonderLantern/wonder-lantern-z30](https://github.com/WonderLantern/wonder-lantern-z30)\n- **原版许可证遵循**：\n  - 上游原创代码与文档：**MIT License**（`Copyright (c) 2026 Wonder Lantern Z30 contributors`）；\n  - 白盒色彩引擎相关文件（`whitebox_fc.py`、`nonfc_ops.py`、`whitebox_compiler.py` 等）：**MIT Non-Commercial（MIT-NC，仅限非商用）**；\n  - 部分功能模块（声音 / 菜单 / LUT 等）：**Wonder Lantern Community License**（详见上游仓库 `THIRD_PARTY_NOTICES.md` 与 `licenses/`）；\n  - 第三方软件及尼康官方固件/资源不因上述许可证获得再许可；本功能包**仅用于个人学习与非商用用途**。\n\n**`portrait`（人像指导包公开剪影版）** 提供构图剪影与多维姿势标签，具体素材来源见下文，**不含任何原始网络/社交媒体照片**；内含模型与运行库遵循：MediaPipe `pose_landmarker_lite.task` / `libmediapipe_tasks_jni.so`（**Apache-2.0**）、PP-HumanSeg `humanseg.onnx`（**Apache-2.0**）、ONNX Runtime（**MIT**），许可证原文均随包附带。\n\n---\n\n## 非营利用途、色彩偏差与下架联系\n\nNikon Flow 功能包用于非营利的摄影学习和交流。第三方配方、图片、字体、图标、模型和代码的权利归各自权利人所有。各项素材请按对应的许可与署名说明使用。\n\n- **滤镜**。项目对部分色彩配方进行采样和拟合，制作 33³ 查找表。受插值、输入色彩空间、曝光和白平衡影响，转换结果与相机直出或桌面显影可能存在色差。请保留原片。这里描述的是转换方式，实际可下载内容以 Releases 为准。\n- **水印**。节日、节气图案与文字模板由项目制作。字体、图标及其他第三方素材请查阅对应版本随附的许可文件。\n- **人像指导**。公开版 2.1.0 包含 160 项参数化生成的姿势。其余 1,061 项基于《拍照秘籍》参考资料整理，其中 1,060 项通过图片提取轮廓，1 项经参数化修复。这部分来源的分发许可仍在核实，请勿将旧版统一标注的 CC0 视为整套素材的授权。\n\n如发现侵权、署名遗漏或需要下架，请通过 [GitHub Issues 联系维护者](https://github.com/linxibuyanwu-droid/nikon-flow-feature-packs/issues/new)，注明功能包、版本、条目、原作链接及希望处理的方式。维护者将核查并视情况更正、替换或下架。请勿在公开留言中上传身份证件、合同或私人照片。\n\n## 已发布功能包\n\n| 功能包 | 版本 | 体积 | 说明 | 校验值 |\n| --- | --- | --- | --- | --- |\n| **`NikonFlow-wl_builder-v1.2.10.nflowpack`** | `v1.2.10` | `26.61 MB` | **WL 构建器功能包**（基于 [WonderLantern/wonder-lantern-z30](https://github.com/WonderLantern/wonder-lantern-z30) 移植，**非商用**）：回退 `v1.2.9` `shared_ks` 单例复用、重编 16KB 对齐 **8 MB 栈独立 `pthread` `libwlpybridge.so`**、逐汇编记录 `last-breadcrumb.txt`、将 `WL_ASM_CACHE` 迁至非易失 `wl-builder-py/asm_cache/` 并容错加载、补回 `signatureAlgorithm`；内置嵌入式 Python 3.12（`DT_SONAME`、`PyEval_SaveThread`、`dynload` 43/43 与 `numpy` 19/19 `RUNPATH` 修复）、`libkeystone.so`、注入器与上游 `cloud_np3` / `builtin_luts.zip` 资产。**不含 `Z_30_0120.bin` 原厂固件。** | 见 [SHA256SUMS.txt](SHA256SUMS.txt) |\n| **`NikonFlow-watermark-v1.3.0.nflowpack`** | `v1.3.0` | `19.55 MB` | **水印功能包**：**564/564 唯一模板**（新增 **48 套** `camera-brand:*` / `camera-vector:0..3` 图文混排模板，覆盖品牌标识/相机参数/镜头档案/街头/夜景/自然/电影字幕/极简留白 8 类）、`watermark_sources/font_meta.json` 完整 **135 款** SIL OFL 1.1 字体元数据（含中文覆盖与 `fvar` 可变轴标记）、**16 个** Tabler MIT 相机/取景 SVG 图标，`0` 个 `.NP3` / `0` 个 `.bin`。 | 见 [SHA256SUMS.txt](SHA256SUMS.txt) |\n| **`NikonFlow-portrait-v2.1.0.nflowpack`** | `v2.1.0` | `79.20 MB` | **人像指导包（公开剪影版）**：**1,221 条** 几何构图剪影与多体线稿（`withoutOutline=0`，原创扩充 `duo +60` / `trio +40` / `group +25` / `solo +35`，补齐海边/蓝调/黄昏夕阳/雪山/酒馆/树林），升级 `sceneTags` / `seasonTags` / `styleTags` 多维标签及 `cameraHint` / `recommendedLook`，含开放授权来源入口 `pose_online_sources.json` 与双 ABI 推理模型/运行库。**不含任何原图或社交媒体照片。** | 见 [SHA256SUMS.txt](SHA256SUMS.txt) |\n\n> 注：`wl_builder v1.2.10` 推荐配合 **Nikon Flow Android 端 `v5.3.87`（`versionCode = 684`）及以上**使用；`watermark v1.3.0` 兼容 **`versionCode >= 229`**（推荐 `v5.3.86` 及以上）；`portrait v2.1.0` 兼容 **`versionCode >= 249`**。历史版本（`wl-builder-v1.2.9`、`wl-builder-v1.2.8`、`wl-builder-v1.2.5`、`wl-builder-v1.2.3`、`watermark-v1.2.0`、`watermark-v1.1.0`）保留在 Releases 中。`NikonFlow-filters-v2.3.0.nflowpack` 因含 162 套独立 `.NP3` 云创文件，未在本公开仓库发布。\n\n## 安装方法\n\n1. **App 内直拉（推荐）**：打开 **Nikon Flow（`v5.3.87` 及以上）→ 设置**，在顶部「相机扩展资源」卡片直接点 **「从仓库拉取构建器（最新版）」**，或在「功能包管理」中一键校验导入；\n2. **手动导入**：从右侧 **Releases**（或 [Nikon Flow 下载中心](https://linxibuyanwu-droid.github.io/)）下载对应 `.nflowpack` 文件到手机，在 **设置 → 功能包管理 → 加载下载好的功能包（可多选）** 选择导入；\n3. 替换升级 `wl_builder` 或 `portrait` 后请彻底关闭并重启 App；构建 `WL.PATCH` 时，请自行准备尼康官方原厂 **`Z_30_0120.bin`** 并在 App 内首次选择记忆路径。\n",
       "latest_release": {
         "tag_name": "3 个功能包",
-        "name": "Nikon Flow 人像指导包 v2.1.0（几何剪影公开版）",
-        "body": "【portrait-v2.1.0】Nikon Flow 人像指导包 v2.1.0（几何剪影公开版）\n【watermark-v1.3.0】Nikon Flow 水印功能包 v1.3.0\n【wl-builder-v1.2.10】WL Builder Feature Pack v1.2.10",
+        "name": "Nikon Flow 人像指导精选包 v2.1.1（160 项参数化剪影）",
+        "body": "【portrait-v2.1.1】Nikon Flow 人像指导精选包 v2.1.1（160 项参数化剪影）\n【watermark-v1.4.0】Nikon Flow 水印功能包 v1.4.0（需 v5.3.91+）\n【wl-builder-v1.2.10】WL Builder Feature Pack v1.2.10",
         "html_url": "https://github.com/linxibuyanwu-droid/nikon-flow-feature-packs/releases",
-        "published_at": "2026-12-26T10:42:13Z",
+        "published_at": "2026-12-27T04:01:30Z",
         "prerelease": false,
         "assets": [
           {
-            "name": "NikonFlow-portrait-v2.1.0.nflowpack",
-            "size": 83043640,
-            "download_count": 24,
-            "browser_download_url": "https://github.com/linxibuyanwu-droid/nikon-flow-feature-packs/releases/download/portrait-v2.1.0/NikonFlow-portrait-v2.1.0.nflowpack",
-            "updated_at": "2026-12-26T10:42:12Z",
-            "digest": "sha256:cb90f8440b2dc9eb2d475cd8dfea84099aa0feb7efaba5664fc25fe8b6677e95",
-            "published_at": "2026-12-26T10:42:13Z",
-            "tag_name": "portrait-v2.1.0"
+            "name": "NikonFlow-portrait-v2.1.1.nflowpack",
+            "size": 53924379,
+            "download_count": 1,
+            "browser_download_url": "https://github.com/linxibuyanwu-droid/nikon-flow-feature-packs/releases/download/portrait-v2.1.1/NikonFlow-portrait-v2.1.1.nflowpack",
+            "updated_at": "2026-12-27T04:01:29Z",
+            "digest": "sha256:0324091cacab3db6784fcaa21ba0df6549ed1d42f15b556a8eb6da231f00c69b",
+            "published_at": "2026-12-27T04:01:30Z",
+            "tag_name": "portrait-v2.1.1"
           },
           {
-            "name": "NikonFlow-watermark-v1.3.0.nflowpack",
-            "size": 20504802,
-            "download_count": 25,
-            "browser_download_url": "https://github.com/linxibuyanwu-droid/nikon-flow-feature-packs/releases/download/watermark-v1.3.0/NikonFlow-watermark-v1.3.0.nflowpack",
-            "updated_at": "2026-12-26T10:42:00Z",
-            "digest": "sha256:ef766159b8dcd8787f7810b6ffbf45d406bbf27149f35035536274e37d1dfd39",
-            "published_at": "2026-12-26T10:42:01Z",
-            "tag_name": "watermark-v1.3.0"
+            "name": "NikonFlow-watermark-v1.4.0.nflowpack",
+            "size": 20504614,
+            "download_count": 1,
+            "browser_download_url": "https://github.com/linxibuyanwu-droid/nikon-flow-feature-packs/releases/download/watermark-v1.4.0/NikonFlow-watermark-v1.4.0.nflowpack",
+            "updated_at": "2026-12-27T04:01:05Z",
+            "digest": "sha256:45e5e2d5088a1959f16a84c0ad12c4e54dfd5792ed4f0e95f2c0e77e00bb14ef",
+            "published_at": "2026-12-27T04:01:07Z",
+            "tag_name": "watermark-v1.4.0"
           },
           {
             "name": "NikonFlow-wl_builder-v1.2.10.nflowpack",
@@ -459,6 +537,44 @@
         ]
       },
       "releases": [
+        {
+          "tag_name": "watermark-v1.4.0",
+          "name": "Nikon Flow 水印功能包 v1.4.0（需 v5.3.91+）",
+          "body": "# Nikon Flow 水印功能包 `v1.4.0`（测试预发布版）\n\n> **兼容要求**：**`minAppVersionCode = 688`**，须配合 **Nikon Flow Android `v5.3.91` 及以上**使用；旧版 APK 请继续使用 `watermark-v1.3.0`。安装前建议备份原有水印包，测试后欢迎反馈。\n\n## 更新内容\n\n- 完整保留 `watermark-v1.3.0` 全部 **564 项**模板（逐项核验一致，含 48 个旧模板原值及宽度）。\n- 新增 **44 项**模板：**24 节气** + **20 节日**，支持按拍摄月份推荐候选。\n- 新增原创装饰图案 `watermark_vectors/tabler/season-sprig.svg` 与说明文件 `watermark_vectors/SEASONS.txt`。\n- 保留 `watermark_sources/font_meta.json`（仅更新 `packVersion`），其余既有资源与旧包逐字节一致。\n- 已核验：`0` 个 `.NP3`、`0` 个 `.bin`、无私钥或可执行文件。\n\n## 校验信息\n\n- **文件**：`NikonFlow-watermark-v1.4.0.nflowpack`（`20,504,614 B` / `19.55 MB`）\n- **签名条目**：`167` 项（APK 内公钥 RSA-SHA256 验签与逐项 SHA-256 校验通过）\n- **SHA-256**：`45e5e2d5088a1959f16a84c0ad12c4e54dfd5792ed4f0e95f2c0e77e00bb14ef`\n",
+          "html_url": "https://github.com/linxibuyanwu-droid/nikon-flow-feature-packs/releases/tag/watermark-v1.4.0",
+          "published_at": "2026-12-27T04:01:07Z",
+          "prerelease": false,
+          "assets": [
+            {
+              "name": "NikonFlow-watermark-v1.4.0.nflowpack",
+              "size": 20504614,
+              "download_count": 1,
+              "browser_download_url": "https://github.com/linxibuyanwu-droid/nikon-flow-feature-packs/releases/download/watermark-v1.4.0/NikonFlow-watermark-v1.4.0.nflowpack",
+              "updated_at": "2026-12-27T04:01:05Z",
+              "digest": "sha256:45e5e2d5088a1959f16a84c0ad12c4e54dfd5792ed4f0e95f2c0e77e00bb14ef"
+            }
+          ],
+          "pack_group": "watermark"
+        },
+        {
+          "tag_name": "portrait-v2.1.1",
+          "name": "Nikon Flow 人像指导精选包 v2.1.1（160 项参数化剪影）",
+          "body": "# Nikon Flow 人像指导精选包 `v2.1.1`（160 项参数化剪影 · 测试预发布版）\n\n> **重要提示**：本包为**独立精选合规测试版**，仅保留可由参数生成器复核的 **160 项** `_nf_` 参数化剪影姿势，**已剔除** `portrait-v2.1.0` 中来源许可仍在核实的 1,061 项《拍照秘籍》参考轮廓。**如需保留全部 1,221 项姿势，请暂勿替换 `portrait-v2.1.0`。**\n\n## 包内内容\n\n- **160 项**参数化构图剪影（逐项与 `build_portrait_packs.py` 生成结果核对一致，缩略图与参考图均可解码）。\n- 配套推理模型与运行库（MediaPipe Apache-2.0、PP-HumanSeg Apache-2.0、ONNX Runtime MIT），许可证原文随包附带。\n- 兼容 `minAppVersionCode = 249` 及以上 Android 版本。\n\n## 校验信息\n\n- **文件**：`NikonFlow-portrait-v2.1.1.nflowpack`（`53,924,379 B` / `51.43 MB`）\n- **签名条目**：`497` 项（APK 内公钥 RSA-SHA256 验签与逐项 SHA-256 校验通过）\n- **SHA-256**：`0324091cacab3db6784fcaa21ba0df6549ed1d42f15b556a8eb6da231f00c69b`\n",
+          "html_url": "https://github.com/linxibuyanwu-droid/nikon-flow-feature-packs/releases/tag/portrait-v2.1.1",
+          "published_at": "2026-12-27T04:01:30Z",
+          "prerelease": false,
+          "assets": [
+            {
+              "name": "NikonFlow-portrait-v2.1.1.nflowpack",
+              "size": 53924379,
+              "download_count": 1,
+              "browser_download_url": "https://github.com/linxibuyanwu-droid/nikon-flow-feature-packs/releases/download/portrait-v2.1.1/NikonFlow-portrait-v2.1.1.nflowpack",
+              "updated_at": "2026-12-27T04:01:29Z",
+              "digest": "sha256:0324091cacab3db6784fcaa21ba0df6549ed1d42f15b556a8eb6da231f00c69b"
+            }
+          ],
+          "pack_group": "portrait"
+        },
         {
           "tag_name": "wl-builder-v1.2.9",
           "name": "WL 构建器功能包 v1.2.9（致谢 WonderLantern Z30 · 非商用）",
