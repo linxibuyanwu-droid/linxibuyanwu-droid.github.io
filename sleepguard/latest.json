@@ -1,22 +1,22 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-27T03:50:00Z",
+  "generated_at": "2026-12-27T04:04:00Z",
   "repos": [
     {
       "name": "sleep-guard-android",
       "full_name": "linxibuyanwu-droid/sleep-guard-android",
       "html_url": "https://github.com/linxibuyanwu-droid/sleep-guard-android",
       "latest_release": {
-        "tag_name": "v1.0.3",
-        "name": "息屏管家 v1.0.3",
-        "published_at": "2026-12-27T03:50:00Z",
-        "body": "本版本优化了底部导航栏布局、应用图标显示，并新增已 Root 设备双路径支持：\n- 底部导航栏修复：消除 rootMain 与 BottomNavigationView 的重复底部 WindowInsets 内边距，收紧指示器高度与上下间距，使图标与文字垂直居中。\n- 应用图标补齐：添加 QUERY_ALL_PACKAGES 权限与多级图标加载回退，并为未安装预设/无图标应用生成彩色圆角首字图标，未安装标签改为低饱和灰底。\n- 新增 Root 双路径支持：权限设置与引导拆分为「未 Root（无障碍）」与「已 Root（su 直达）」两条路径；Root 模式下直接调用 am force-stop 强行停止与 KEYCODE_SLEEP 锁屏（锁屏状态下同样有效，无需无障碍），并提供一键 Root 授权 Doze 白名单 / 悬浮窗 / 精确闹钟 / 通知 / 后台权限，授权失效时自动回退免 Root 路径。\n- 修复设置页软件更新副标题硬编码旧版本号的问题。\n\n可直接覆盖升级 v1.0.2（亦可在 v1.0.2 设置页点「检查更新」在线升级）。",
+        "tag_name": "v1.0.4",
+        "name": "息屏管家 v1.0.4",
+        "published_at": "2026-12-27T04:04:00Z",
+        "body": "紧急修复 v1.0.3 底部导航栏异常撑满整屏导致页面空白的问题：\n- 根因：v1.0.3 将 BottomNavigationView 的 minHeight 设为了 0dp，触发 material-1.12.0 中 BottomNavigationView.makeMinHeightSpec() 跳过 EXACTLY 转换，导致 BottomNavigationMenuView 直接占用整个屏幕高度并将页面内容区压成 0px。\n- 修复：恢复 android:minHeight=\"62dp\"（移除 setMinimumHeight(0)），保留单次底部 WindowInsets 适配（7dp 上 / 8dp 下内边距，54dp × 28dp 指示器），兼顾手机与平板横竖屏紧凑居中显示。\n- 完整保留 v1.0.3 的彩色首字应用图标兜底、QUERY_ALL_PACKAGES 与已 Root / 未 Root 双路径支持。\n\n可直接覆盖升级 v1.0.3（或从下载页直接覆盖安装）。",
         "assets": [
           {
-            "name": "SleepGuard-v1.0.3.apk",
-            "size": 6802044,
-            "digest": "sha256:4607d7b91cd3d5202d0c948d5129af3ac73a87eed61c5b8c422e4c5ac2ab4d79",
-            "browser_download_url": "https://github.com/linxibuyanwu-droid/sleep-guard-android/releases/download/v1.0.3/SleepGuard-v1.0.3.apk"
+            "name": "SleepGuard-v1.0.4.apk",
+            "size": 6801936,
+            "digest": "sha256:dbe511ca4fda5d97ec48f1b6504fa98ff010adbc802d4abd1439e20636722a79",
+            "browser_download_url": "https://github.com/linxibuyanwu-droid/sleep-guard-android/releases/download/v1.0.4/SleepGuard-v1.0.4.apk"
           }
         ]
       }
