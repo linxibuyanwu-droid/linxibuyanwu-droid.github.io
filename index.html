@@ -480,6 +480,29 @@
       border-color: transparent !important;
     }
     .donate-btn-accent:hover { opacity: 0.9; border-color: var(--accent) !important; }
+    .apps-modal { width: min(560px, 100%); height: auto; max-height: 88vh; }
+    .apps-body { padding: 16px 20px 22px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+    .app-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--code-bg);
+      text-decoration: none;
+      color: var(--text);
+      transition: border-color 0.15s ease;
+    }
+    .app-item:hover { border-color: var(--accent); }
+    .app-item-info { min-width: 0; flex: 1; }
+    .app-item-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .app-item-name { font-size: 15px; font-weight: 700; color: var(--text); }
+    .app-item-tag { font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-ink); }
+    .app-item-desc { margin-top: 4px; font-size: 12.5px; line-height: 1.5; color: var(--muted); }
+    .app-item-go { font-size: 13px; font-weight: 600; color: var(--accent); white-space: nowrap; flex-shrink: 0; }
+    .apps-tip { margin: 4px 0 0; font-size: 12px; color: var(--muted); text-align: center; }
     .notice {
       margin-top: 22px;
       font-size: 12.5px;
@@ -516,7 +539,7 @@
         <p class="subtitle">聚合安卓客户端、Linux ARM64 服务端、Windows 灵活色彩 V5 与 Z30 补丁模块的最新状态与 Release 下载</p>
       </div>
       <div class="actions">
-        <a class="btn btn-ghost" href="./sleepguard/">🌙 息屏管家</a>
+        <button class="btn btn-ghost" id="otherAppsBtn" type="button">📦 其他软件</button>
         <button class="btn donate-btn-accent" id="donateOpenBtn" type="button">☕ 支持 / 捐赠</button>
         <a class="btn btn-ghost" href="https://github.com/linxibuyanwu-droid" target="_blank" rel="noopener">GitHub 主页 ↗</a>
       </div>
@@ -580,6 +603,19 @@
     </div>
   </div>
 
+  <div class="modal-backdrop" id="otherAppsModal" role="dialog" aria-modal="true" aria-labelledby="otherAppsTitle">
+    <div class="modal apps-modal">
+      <div class="modal-head">
+        <div class="modal-title" id="otherAppsTitle">📦 其他软件</div>
+        <button class="tab-btn" id="otherAppsCloseBtn" type="button">关闭 (ESC)</button>
+      </div>
+      <div class="apps-body">
+        <div id="otherAppsList" style="display:flex;flex-direction:column;gap:10px;"></div>
+        <p class="apps-tip">后续新增的其他独立工具软件将统一收录在此。</p>
+      </div>
+    </div>
+  </div>
+
   <div class="modal-backdrop" id="docModal" role="dialog" aria-modal="true" aria-labelledby="docTitle">
     <div class="modal">
       <div class="modal-head">
@@ -608,6 +644,17 @@
       { id: "ghfast",     name: "ghfast.top", prefix: "https://ghfast.top/" },
       { id: "ghproxynet", name: "ghproxy.net", prefix: "https://ghproxy.net/" },
       { id: "direct",     name: "GitHub 直连（海外 / VPN）", prefix: "" }
+    ];
+
+    // 后续新增其他独立软件，只需在此数组追加一项即可。
+    const OTHER_APPS = [
+      {
+        icon: "🌙",
+        name: "息屏管家 (SleepGuard)",
+        tag: "Android",
+        desc: "支持免 Root（无障碍）与 Root 双路径定时关闭抖音、小红书、快手、B 站及直播应用，悬浮窗倒计时并自动锁屏。",
+        url: "./sleepguard/"
+      }
     ];
 
     const FALLBACK_TITLES = {
@@ -1164,8 +1211,57 @@
       if (e.key === "Escape") {
         if (docModal.classList.contains("open")) closeDocModal();
         if (donateModal.classList.contains("open")) closeDonateModal();
+        if (otherAppsModal.classList.contains("open")) closeOtherAppsModal();
       }
     });
+
+    const otherAppsModal = document.getElementById("otherAppsModal");
+    const otherAppsList = document.getElementById("otherAppsList");
+    function renderOtherApps() {
+      otherAppsList.innerHTML = "";
+      OTHER_APPS.forEach(app => {
+        const item = document.createElement("a");
+        item.className = "app-item";
+        item.href = app.url;
+        const isExternal = /^https?:\/\//i.test(app.url);
+        if (isExternal) { item.target = "_blank"; item.rel = "noopener"; }
+        const info = document.createElement("div");
+        info.className = "app-item-info";
+        const head = document.createElement("div");
+        head.className = "app-item-head";
+        const name = document.createElement("span");
+        name.className = "app-item-name";
+        name.textContent = (app.icon ? app.icon + " " : "") + app.name;
+        head.appendChild(name);
+        if (app.tag) {
+          const tag = document.createElement("span");
+          tag.className = "app-item-tag";
+          tag.textContent = app.tag;
+          head.appendChild(tag);
+        }
+        const desc = document.createElement("div");
+        desc.className = "app-item-desc";
+        desc.textContent = app.desc || "";
+        info.append(head, desc);
+        const go = document.createElement("span");
+        go.className = "app-item-go";
+        go.textContent = isExternal ? "访问 ↗" : "进入 →";
+        item.append(info, go);
+        otherAppsList.appendChild(item);
+      });
+    }
+    function openOtherAppsModal() {
+      renderOtherApps();
+      otherAppsModal.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+    function closeOtherAppsModal() {
+      otherAppsModal.classList.remove("open");
+      document.body.style.overflow = "";
+    }
+    document.getElementById("otherAppsBtn").addEventListener("click", openOtherAppsModal);
+    document.getElementById("otherAppsCloseBtn").addEventListener("click", closeOtherAppsModal);
+    otherAppsModal.addEventListener("click", e => { if (e.target === otherAppsModal) closeOtherAppsModal(); });
 
     const donateModal = document.getElementById("donateModal");
     const donateImg = document.getElementById("donateImg");
