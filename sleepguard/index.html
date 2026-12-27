@@ -176,8 +176,8 @@
 
     <div class="card">
       <div class="badge-row">
-        <span id="versionBadge" class="badge">v1.0.3（支持 Root 双路径）</span>
-        <span class="badge ok">已修复底部栏 & 应用图标</span>
+        <span id="versionBadge" class="badge">v1.0.4（紧急修复布局）</span>
+        <span class="badge ok">已修复底部栏撑满整屏</span>
         <span class="badge warn">已适配小米澎湃 OS 4</span>
       </div>
       <h1>息屏管家 (SleepGuard)</h1>
@@ -198,21 +198,20 @@
       </div>
 
       <div class="actions">
-        <a id="downloadBtn" class="btn btn-primary" href="#" target="_blank" rel="noopener">下载 SleepGuard-v1.0.3.apk</a>
-        <a id="releaseBtn" class="btn" href="https://github.com/linxibuyanwu-droid/sleep-guard-android/releases/tag/v1.0.3" target="_blank" rel="noopener">查看 Release 页面</a>
+        <a id="downloadBtn" class="btn btn-primary" href="#" target="_blank" rel="noopener">下载 SleepGuard-v1.0.4.apk</a>
+        <a id="releaseBtn" class="btn" href="https://github.com/linxibuyanwu-droid/sleep-guard-android/releases/tag/v1.0.4" target="_blank" rel="noopener">查看 Release 页面</a>
       </div>
 
-      <div id="metaLine" class="meta">文件大小：6.49 MB（6,802,044 字节） · 支持 Android 8.0–17 · 可直接覆盖升级 v1.0.2 / 在软件内点「检查更新」升级</div>
-      <div id="shaBox" class="sha" title="点击复制 SHA-256">SHA-256: 4607d7b91cd3d5202d0c948d5129af3ac73a87eed61c5b8c422e4c5ac2ab4d79（点击复制）</div>
+      <div id="metaLine" class="meta">文件大小：6.49 MB（6,801,936 字节） · 支持 Android 8.0–17 · 可直接覆盖升级 v1.0.3 / v1.0.2</div>
+      <div id="shaBox" class="sha" title="点击复制 SHA-256">SHA-256: dbe511ca4fda5d97ec48f1b6504fa98ff010adbc802d4abd1439e20636722a79（点击复制）</div>
     </div>
 
     <div class="card">
-      <h2 id="notesTitle">v1.0.3 更新说明</h2>
-      <p id="notesBody" class="notes">本版本优化了底部导航栏布局、应用图标显示，并新增已 Root 设备双路径支持：
-- 底部导航栏修复：消除 rootMain 与 BottomNavigationView 的重复底部 WindowInsets 内边距，收紧指示器高度与上下间距，使图标与文字垂直居中。
-- 应用图标补齐：添加 QUERY_ALL_PACKAGES 权限与多级图标加载回退，并为未安装预设/无图标应用生成彩色圆角首字图标，未安装标签改为低饱和灰底。
-- 新增 Root 双路径支持：权限设置与引导拆分为「未 Root（无障碍）」与「已 Root（su 直达）」两条路径；Root 模式下直接调用 am force-stop 强行停止与 KEYCODE_SLEEP 锁屏（锁屏状态下同样有效，无需无障碍），并提供一键 Root 授权辅助权限，授权失效时自动回退免 Root 路径。
-- 修复设置页软件更新副标题硬编码旧版本号的问题。</p>
+      <h2 id="notesTitle">v1.0.4 更新说明</h2>
+      <p id="notesBody" class="notes">紧急修复 v1.0.3 底部导航栏异常撑满整屏导致页面空白的问题：
+- 根因：v1.0.3 将 BottomNavigationView 的 minHeight 设为了 0dp，触发 material-1.12.0 中 BottomNavigationView.makeMinHeightSpec() 跳过 EXACTLY 转换，导致 BottomNavigationMenuView 直接占用整个屏幕高度并将页面内容区压成 0px。
+- 修复：恢复 android:minHeight="62dp"（移除 setMinimumHeight(0)），保留单次底部 WindowInsets 适配（7dp 上 / 8dp 下内边距，54dp × 28dp 指示器），兼顾手机与平板横竖屏紧凑居中显示。
+- 完整保留 v1.0.3 的彩色首字应用图标兜底、QUERY_ALL_PACKAGES 与已 Root / 未 Root 双路径支持。</p>
     </div>
 
     <div class="card">
@@ -231,11 +230,11 @@
 
   <script>
     const state = {
-      tag: "v1.0.3",
-      assetName: "SleepGuard-v1.0.3.apk",
-      url: "https://github.com/linxibuyanwu-droid/sleep-guard-android/releases/download/v1.0.3/SleepGuard-v1.0.3.apk",
-      sha: "4607d7b91cd3d5202d0c948d5129af3ac73a87eed61c5b8c422e4c5ac2ab4d79",
-      size: 6802044
+      tag: "v1.0.4",
+      assetName: "SleepGuard-v1.0.4.apk",
+      url: "https://github.com/linxibuyanwu-droid/sleep-guard-android/releases/download/v1.0.4/SleepGuard-v1.0.4.apk",
+      sha: "dbe511ca4fda5d97ec48f1b6504fa98ff010adbc802d4abd1439e20636722a79",
+      size: 6801936
     };
     const mirror = document.getElementById("mirror");
     const dl = document.getElementById("downloadBtn");
