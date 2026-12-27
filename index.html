@@ -516,6 +516,7 @@
         <p class="subtitle">聚合安卓客户端、Linux ARM64 服务端、Windows 灵活色彩 V5 与 Z30 补丁模块的最新状态与 Release 下载</p>
       </div>
       <div class="actions">
+        <a class="btn btn-ghost" href="./sleepguard/">🌙 息屏管家</a>
         <button class="btn donate-btn-accent" id="donateOpenBtn" type="button">☕ 支持 / 捐赠</button>
         <a class="btn btn-ghost" href="https://github.com/linxibuyanwu-droid" target="_blank" rel="noopener">GitHub 主页 ↗</a>
       </div>
@@ -942,7 +943,7 @@
     const docFullscreenBtn = document.getElementById("docFullscreenBtn");
     const docCloseBtn = document.getElementById("docCloseBtn");
 
-    function buildAssetRow(a, publishedAt) {
+    function buildAssetRow(a, publishedAt, onNotes) {
       const row = document.createElement("div");
       row.className = "asset-row";
 
@@ -983,6 +984,15 @@
       dl.textContent = activePrefix() ? "加速下载" : "直连下载";
       enableAuto(dl, a.browser_download_url, a.size);
       acts.appendChild(dl);
+
+      if (onNotes) {
+        const notesBtn = document.createElement("button");
+        notesBtn.type = "button";
+        notesBtn.className = "btn btn-ghost";
+        notesBtn.textContent = "更新说明";
+        notesBtn.addEventListener("click", onNotes);
+        acts.appendChild(notesBtn);
+      }
 
       row.append(info, acts);
       return row;
@@ -1095,8 +1105,8 @@
       return wrap;
     }
 
-    function openDocModal(repo, initialTab) {
-      const rel = repo.latest_release;
+    function openDocModal(repo, initialTab, overrideRelease) {
+      const rel = overrideRelease || repo.latest_release;
       const hasReadme = Boolean(repo.readme_md && repo.readme_md.trim());
       const hasNotes = Boolean(rel && rel.body && rel.body.trim());
       const histCount = (repo.releases || []).length;
@@ -1219,32 +1229,25 @@
 
         card.append(head, desc);
 
-        if (rel && rel.body) {
-          const notesWrap = document.createElement("div");
-          notesWrap.className = "notes-wrap";
-          const bar = document.createElement("div");
-          bar.className = "notes-bar";
-          const barLabel = document.createElement("span");
-          barLabel.textContent = "更新说明";
-          const expBtn = document.createElement("button");
-          expBtn.type = "button";
-          expBtn.className = "expand-btn";
-          expBtn.textContent = "⤢ 全屏阅读";
-          expBtn.addEventListener("click", () => openDocModal(repo, "release"));
-          bar.append(barLabel, expBtn);
-
-          const notes = document.createElement("div");
-          notes.className = "notes";
-          notes.innerHTML = formatNotesHtml(rel.body);
-          notesWrap.append(bar, notes);
-          card.appendChild(notesWrap);
-        }
-
         const assetsBox = document.createElement("div");
         assetsBox.className = "assets";
+        let attachedNotesBtn = false;
 
         if (rel && rel.assets && rel.assets.length > 0) {
-          rel.assets.forEach(a => assetsBox.appendChild(buildAssetRow(a, a.published_at || rel.published_at)));
+          rel.assets.forEach(a => {
+            const isChecksum = /sha256sums/i.test(a.name || "");
+            const matchedRel = a.tag_name
+              ? (repo.releases || []).find(r => r.tag_name === a.tag_name)
+              : null;
+            const targetRel = matchedRel && matchedRel.body && matchedRel.body.trim()
+              ? matchedRel
+              : (rel.body && rel.body.trim() ? rel : null);
+            const onNotes = (!isChecksum && targetRel)
+              ? () => openDocModal(repo, "release", targetRel !== rel ? targetRel : null)
+              : null;
+            if (onNotes) attachedNotesBtn = true;
+            assetsBox.appendChild(buildAssetRow(a, a.published_at || rel.published_at, onNotes));
+          });
         } else {
           const zipUrl = repo.source_zip_url || `https://github.com/${repo.full_name}/archive/refs/heads/${repo.default_branch || "main"}.zip`;
           const acts = document.createElement("div");
@@ -1257,11 +1260,28 @@
           zipBtn.textContent = activePrefix() ? "加速下载源码 ZIP" : "下载源码 ZIP";
           enableAuto(zipBtn, zipUrl);
           acts.appendChild(zipBtn);
+          if (rel && rel.body && rel.body.trim()) {
+            const notesBtn = document.createElement("button");
+            notesBtn.type = "button";
+            notesBtn.className = "btn btn-ghost";
+            notesBtn.textContent = "更新说明";
+            notesBtn.addEventListener("click", () => openDocModal(repo, "release"));
+            acts.appendChild(notesBtn);
+            attachedNotesBtn = true;
+          }
           assetsBox.appendChild(acts);
         }
 
         const footerActs = document.createElement("div");
         footerActs.className = "actions";
+        if (rel && rel.body && rel.body.trim() && !attachedNotesBtn) {
+          const notesBtn = document.createElement("button");
+          notesBtn.type = "button";
+          notesBtn.className = "btn";
+          notesBtn.textContent = "更新说明";
+          notesBtn.addEventListener("click", () => openDocModal(repo, "release"));
+          footerActs.appendChild(notesBtn);
+        }
         if (repo.readme_md && repo.readme_md.trim()) {
           const readmeBtn = document.createElement("button");
           readmeBtn.type = "button";
