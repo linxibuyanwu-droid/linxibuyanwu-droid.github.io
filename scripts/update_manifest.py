@@ -24,6 +24,11 @@ REPOS = [
         "category": "ARM64 服务端",
     },
     {
+        "name": "nikon-flow-desktop",
+        "title": "Nikon Flow 电脑端（Windows 伴侣版）",
+        "category": "Windows 客户端",
+    },
+    {
         "name": "nikon-flow-flexible-color",
         "title": "Nikon Flow 灵活色彩（Windows V5）",
         "category": "桌面显影与桥接",
