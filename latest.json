@@ -1,6 +1,6 @@
 {
   "owner": "linxibuyanwu-droid",
-  "generated_at": "2026-12-28T07:20:32Z",
+  "generated_at": "2026-12-28T07:31:06Z",
   "repos": [
     {
       "name": "nikon-flow-android",
@@ -9,38 +9,64 @@
       "category": "Android 客户端",
       "description": "Nikon Flow 安卓版（闭源发布）— 仅发布已签名 APK 与软件说明文档",
       "html_url": "https://github.com/linxibuyanwu-droid/nikon-flow-android",
-      "pushed_at": "2026-12-28T07:07:44Z",
+      "pushed_at": "2026-12-28T07:30:31Z",
       "stargazers_count": 0,
       "default_branch": "main",
       "source_zip_url": "https://github.com/linxibuyanwu-droid/nikon-flow-android/archive/refs/heads/main.zip",
-      "readme_md": "# Nikon Flow - 安卓版（闭源发布） / Nikon Flow Android (Releases Only)\n\n> **本仓库为闭源发布仓库，不包含任何 Android 源代码。**  \n> 仅用于发布已封装签名的官方 APK 安装包、校验值（`SHA256SUMS.txt`）与软件说明文档。\n\n## 软件简介\n\n**Nikon Flow** 是一款面向尼康 Z 系列相机（以 **Nikon Z30** 为主要实测机型，兼顾 Z6II / Z6III / Z8 / Z9 / Zf / Z50II / Z5II / ZR 等）的相机伴侣应用：\n\n- **三通道连接与高速传输**：支持 Wi-Fi AP、Wi-Fi STA 与 USB 有线连接，分块高速备份照片与视频。\n- **实时取景与远程控制**：LiveView 监看、触摸对焦、拍照、录像、连拍与常用参数控制。\n- **灵活色彩跨端桥接**：配合 [Nikon Flow - 灵活色彩（Windows V5）](https://github.com/linxibuyanwu-droid/nikon-flow-flexible-color) 或 [Linux ARM64 服务端](https://github.com/linxibuyanwu-droid/nikon-flow-linux-arm64)，实现 RAW + 原 `.NP3` 官方 SDK 显影与自动返图。\n- **色彩、水印与实况工具**：支持 `.NP3` / 3D LUT 即刻预览（内置 11 款 `33³` 同源 LUT 与非商用白盒 `65³→33³` 引擎）、水印合成、1–5 星 `.xmp` 无损评级、后台 GPS 写入及实况照片导出。\n- **WonderLantern Z30 扩展支持**：兼容 Z30 `WL.PATCH` 实况扩展协议（`0x9FA0` / `0x9FA2` / `0x9FA1` / `0x9FA9`）与端上构建器（基于 [WonderLantern/wonder-lantern-z30](https://github.com/WonderLantern/wonder-lantern-z30)，遵循上游 MIT / MIT-NC 非商用 / Community License 许可）。\n\n## 最新版本：`v5.3.94`（`versionCode = 691`）\n\n- **安装包下载**：请前往本仓库右侧 **Releases** 页面下载 `NikonFlow-v5.3.94-release.apk`（`32.15 MB` / `33,707,500 B`），或在 App「设置 → 检查更新」通过智能测速选线直接下载并校验安装。\n- **配套功能包**：建议在 App「设置 → 功能包管理」在线拉取已公开发布的功能包 `watermark-v1.4.0` 与 `wl-builder-v1.2.10`（[nikon-flow-feature-packs](https://github.com/linxibuyanwu-droid/nikon-flow-feature-packs/releases)）。本仓库及配套公开功能包仓库不分发人像参考照片包与独立云创 `.NP3` 滤镜合集包。\n- **系统要求**：Android 8.0（API 26）及以上，推荐 Android 10–15。\n- **SHA-256 校验值**：见 [SHA256SUMS.txt](SHA256SUMS.txt)\n  - `d358ead44b3a93277ca1dcee8e54c0de078be99a739d5c9bde113463df6becac  NikonFlow-v5.3.94-release.apk`\n- **测试说明**：已完成离线构建、相关专项单元测试（`T100` `13/13`、`T105` `7/7`、`T139` `3/3`，`0 failed / 0 errors`）、`lintVitalRelease`、R8 混淆与官方正式签名校验；**本版本尚未连接 Android 真机实测**。\n- **配套补丁说明**：删除相机 `LVP_nnnn.JPG` 需同步将 Z30 `WL.PATCH` 升级至支持 `0x9FA9`（`flags = 7` / `NFLOWLVPDEL1`）的新版本（详见 [nikon-flow-z30-lvp-bridge `v2026.12.28`](https://github.com/linxibuyanwu-droid/nikon-flow-z30-lvp-bridge/releases/tag/v2026.12.28)）；连接旧版只读 `WL.PATCH` 时自动保持只读提示，不会误删。\n\n## `v5.3.94` 主要更新\n\n- **支持从 App 内删除相机端实况 `LVP_nnnn.JPG`（需配套新版 `WL.PATCH` `0x9FA9`）**：\n  - 自动探测 `0x9FA0` `flags & 4`，新版补丁走 `0x9FA9 DeleteLvp` 白名单删除并同步清理 `lvpEntries`、单发缓存、慢速冷却、tombstone 与缩略图/预览缓存；遇 `0x2009`（卡上已不存在）自动清理幽灵条目。\n  - 完整覆盖手动删除（预览页 / 批量选删）、自动备份后删除（单文件 `0x9FA2` 复核大小后执行 `0x9FA9`）与手动备份后弹窗删除。\n  - 5 个删除确认入口（相机预览 / 相机批量 / 本地预览 / 本地批量 / 备份后删除弹窗）均新增**「同时删除配对实况」（默认不勾选，防误删）**选项。\n  - 旧版只读 `WL.PATCH` 自动保留「实况 LVP 文件为只读通道，请用机身或读卡器删除」安全提示。\n\n## 历史版本\n\n- `v5.3.93`（`versionCode = 690`）：辅助构图快捷栏降噪与稳定性收口、功能包管理优化、暗/浅色主题与挖孔屏边距修复、本地即刻 LUT 链路一致性修复。\n\n- `v5.3.92`（`versionCode = 689`）：辅助构图缓存/目录与姿态指导相关修复。\n- `v5.3.91`（`versionCode = 688`）：适配 `watermark-v1.4.0`（24 节气 + 20 节日模板推荐）。\n- `v5.3.90`（`versionCode = 687`）：智能下载系统第二阶段升级（两阶段测速、连接复用、8s 看门狗）与 `WL.PATCH` 互斥校验。\n- `v5.3.89`（`versionCode = 686`）：智能下载系统第一阶段升级（7 节点并行测速、跨线路断点续传）。\n- `v5.3.88`（`versionCode = 685`）：P2 安全/隐私/泄漏/缓存与热路径性能加固。\n- `v5.3.87`（`versionCode = 684`）：应用内 APK 下载安装、构建器仓库拉取与 P1 安全收口。\n- `v5.3.86`（`versionCode = 683`）：R8 JNI 防删、P0 安全稳定性加固与 `WL.PATCH` 两段式流程。\n- `v5.3.85`（`versionCode = 682`）：WL 构建器两阶段进度与功能包在线拉取客户端。\n- `v5.3.84`（`versionCode = 681`）：修复 WL 构建器跨线程 GIL 死锁与 `DT_SONAME` 问题；清理旧版 `.nflut` 导入入口。\n- `v5.3.83`（`versionCode = 680`）：WL 构建器桥接诊断、取消标记与输出弹窗默认值优化。\n- `v5.3.69`（`versionCode = 666`）：修复 HyperOS / 夜间模式开关样式与后台守护恢复顺序。\n\n## 使用与免责声明\n\n- 本项目为第三方非商用工具，与尼康公司（Nikon Corporation）无官方关联。\n- 下载后请核对 `SHA256SUMS.txt` 与 Release 页面一致再安装。\n",
+      "readme_md": "# Nikon Flow - 安卓版（闭源发布） / Nikon Flow Android (Releases Only)\n\n> **本仓库为闭源发布仓库，不包含任何 Android 源代码。**  \n> 仅用于发布已封装签名的官方 APK 安装包、校验值（`SHA256SUMS.txt`）与软件说明文档。\n\n## 软件简介\n\n**Nikon Flow** 是一款面向尼康 Z 系列相机（以 **Nikon Z30** 为主要实测机型，兼顾 Z6II / Z6III / Z8 / Z9 / Zf / Z50II / Z5II / ZR 等）的相机伴侣应用：\n\n- **三通道连接与高速传输**：支持 Wi-Fi AP、Wi-Fi STA 与 USB 有线连接，分块高速备份照片与视频。\n- **实时取景与远程控制**：LiveView 监看、触摸对焦、拍照、录像、连拍与常用参数控制。\n- **灵活色彩跨端桥接**：配合 [Nikon Flow - 灵活色彩（Windows V5）](https://github.com/linxibuyanwu-droid/nikon-flow-flexible-color) 或 [Linux ARM64 服务端](https://github.com/linxibuyanwu-droid/nikon-flow-linux-arm64)，实现 RAW + 原 `.NP3` 官方 SDK 显影与自动返图。\n- **色彩、水印与实况工具**：支持 `.NP3` / 3D LUT 即刻预览（内置 11 款 `33³` 同源 LUT 与非商用白盒 `65³→33³` 引擎）、水印合成、1–5 星 `.xmp` 无损评级、后台 GPS 写入及实况照片导出。\n- **WonderLantern Z30 扩展支持**：兼容 Z30 `WL.PATCH` 实况扩展协议（`0x9FA0` / `0x9FA2` / `0x9FA1` / `0x9FA9`）与端上构建器（基于 [WonderLantern/wonder-lantern-z30](https://github.com/WonderLantern/wonder-lantern-z30)，遵循上游 MIT / MIT-NC 非商用 / Community License 许可）。\n\n## 最新版本：`v5.3.95`（`versionCode = 692`）\n\n- **安装包下载**：请前往本仓库右侧 **Releases** 页面下载 `NikonFlow-v5.3.95-release.apk`（`32.15 MB` / `33,707,648 B`），或在 App「设置 → 检查更新」通过智能测速选线直接下载并校验安装。\n- **配套功能包**：建议在 App「设置 → 功能包管理」或「从仓库拉取构建器（最新版）」在线拉取 `watermark-v1.4.0` 与 **`wl-builder-v1.2.11`**（[nikon-flow-feature-packs](https://github.com/linxibuyanwu-droid/nikon-flow-feature-packs/releases)）。本仓库及配套公开功能包仓库不分发人像参考照片包与独立云创 `.NP3` 滤镜合集包。\n- **系统要求**：Android 8.0（API 26）及以上，推荐 Android 10–15。\n- **SHA-256 校验值**：见 [SHA256SUMS.txt](SHA256SUMS.txt)\n  - `9e9ef6fbfac75173c8fe666f8c1430f471e721685483bdd5d847421c73c4c356  NikonFlow-v5.3.95-release.apk`\n- **测试说明**：已完成离线构建、专项单元测试（`T100` `13/13`、`T105` `7/7`、`T123` `3/3`、`T125` `4/4`、`T139` `4/4`，`0 failed / 0 errors`）、`lintVitalRelease`、R8 混淆与官方正式签名 `apksigner verify` 校验；**本版本尚未连接 Android 真机实测**。\n- **配套补丁说明**：删除相机 `LVP_nnnn.JPG` 需同步将 Z30 `WL.PATCH` 升级至支持 `0x9FA9`（`flags = 7` / `NFLOWLVPDEL1`）的新版本（手机端拉取 `wl-builder-v1.2.11` 重新构建或导入外部补丁自动升级，电脑端见 [nikon-flow-z30-lvp-bridge `v2026.12.28`](https://github.com/linxibuyanwu-droid/nikon-flow-z30-lvp-bridge/releases/tag/v2026.12.28)）。\n\n## `v5.3.95` 主要更新\n\n- **补齐外部 `WL.PATCH` 自动升级检测 `NFLOWLVPDEL1`**：\n  - `WonderLanternAssetProtocol.PatchInfo` 新增 `lvpDelete` 字段，`validateWlPatch()` 增加 `NFLOWLVPDEL1` 检测并将跨 64 KB 读块重叠窗口扩至 `16` 字节。\n  - 「导入外部 `WL.PATCH`」入口改为检测 `!info.lvp() || !info.assets() || !info.lvpDelete()`：即使导入的是**旧版已注入过 `NFLOWLVP1 + NFLOWASSET1` 的 `WL.PATCH`**，也会自动升级补齐 `0x9FA9 DeleteLvp`。\n  - 相机补丁导入确认框新增 `NFLOWLVPDEL1` 状态与缺失提示；两处构建器文案同步更新为 `0x9FA0..0x9FA9`。\n\n## 历史版本\n\n- `v5.3.94`（`versionCode = 691`）：新增通过 Z30 `WL.PATCH` `0x9FA9 DeleteLvp` 删除相机实况 `LVP_nnnn.JPG`（手动/自动/备份后弹窗及 5 个入口可选连带删除配对实况）。\n\n- `v5.3.93`（`versionCode = 690`）：辅助构图快捷栏降噪与稳定性收口、功能包管理优化、暗/浅色主题与挖孔屏边距修复、本地即刻 LUT 链路一致性修复。\n\n- `v5.3.92`（`versionCode = 689`）：辅助构图缓存/目录与姿态指导相关修复。\n- `v5.3.91`（`versionCode = 688`）：适配 `watermark-v1.4.0`（24 节气 + 20 节日模板推荐）。\n- `v5.3.90`（`versionCode = 687`）：智能下载系统第二阶段升级（两阶段测速、连接复用、8s 看门狗）与 `WL.PATCH` 互斥校验。\n- `v5.3.89`（`versionCode = 686`）：智能下载系统第一阶段升级（7 节点并行测速、跨线路断点续传）。\n- `v5.3.88`（`versionCode = 685`）：P2 安全/隐私/泄漏/缓存与热路径性能加固。\n- `v5.3.87`（`versionCode = 684`）：应用内 APK 下载安装、构建器仓库拉取与 P1 安全收口。\n- `v5.3.86`（`versionCode = 683`）：R8 JNI 防删、P0 安全稳定性加固与 `WL.PATCH` 两段式流程。\n- `v5.3.85`（`versionCode = 682`）：WL 构建器两阶段进度与功能包在线拉取客户端。\n- `v5.3.84`（`versionCode = 681`）：修复 WL 构建器跨线程 GIL 死锁与 `DT_SONAME` 问题；清理旧版 `.nflut` 导入入口。\n- `v5.3.83`（`versionCode = 680`）：WL 构建器桥接诊断、取消标记与输出弹窗默认值优化。\n- `v5.3.69`（`versionCode = 666`）：修复 HyperOS / 夜间模式开关样式与后台守护恢复顺序。\n\n## 使用与免责声明\n\n- 本项目为第三方非商用工具，与尼康公司（Nikon Corporation）无官方关联。\n- 下载后请核对 `SHA256SUMS.txt` 与 Release 页面一致再安装。\n",
       "latest_release": {
-        "tag_name": "v5.3.94",
-        "name": "Nikon Flow Android v5.3.94",
-        "body": "## Nikon Flow Android v5.3.94 (`versionCode = 691`)\n\n- 新增支持通过 Z30 `WL.PATCH` `0x9FA9 DeleteLvp`（`flags = 7` / `NFLOWLVPDEL1`）白名单通道从 App 内删除相机端 `LVP_nnnn.JPG`（免 `WL.DEV`；连接旧版只读补丁时自动保留只读提示）。\n- 覆盖手动删除（预览页 / 批量选删）、自动备份后删除（单文件 `0x9FA2` 复核大小）与手动备份后弹窗删除，并同步清理缓存/幽灵条目（`0x2009` 安全收口）。\n- 5 个删除确认入口均新增**「同时删除配对实况」（默认未勾选）**可选项。\n- 配套工具包：[`nikon-flow-z30-lvp-bridge v2026.12.28`](https://github.com/linxibuyanwu-droid/nikon-flow-z30-lvp-bridge/releases/tag/v2026.12.28)（需在本地使用工具包注入/构建新版 `WL.PATCH` 后更新到相机 SD 卡）。\n\n### 校验信息\n- `NikonFlow-v5.3.94-release.apk`：`33,707,500 B`（`32.15 MB`）\n- SHA-256：`d358ead44b3a93277ca1dcee8e54c0de078be99a739d5c9bde113463df6becac`\n- 专项单测：`T100` `13/13`、`T105` `7/7`、`T139` `3/3` 通过；`lintVitalRelease` 与 R8 Release 构建通过；**真机实测待验证**。\n",
-        "html_url": "https://github.com/linxibuyanwu-droid/nikon-flow-android/releases/tag/v5.3.94",
-        "published_at": "2026-12-28T07:07:45Z",
+        "tag_name": "v5.3.95",
+        "name": "Nikon Flow Android v5.3.95",
+        "body": "## Nikon Flow Android v5.3.95 (`versionCode = 692`)\n\n- **补齐外部 `WL.PATCH` 自动升级检测 `NFLOWLVPDEL1`**：\n  - `PatchInfo` 新增 `lvpDelete` 字段，`validateWlPatch()` 跨块窗口扩至 `16` 字节并检测 `NFLOWLVPDEL1`。\n  - 导入**旧版已注入过 `NFLOWLVP1 + NFLOWASSET1` 的外部 `WL.PATCH`** 时自动升级注入 `0x9FA9 DeleteLvp`。\n  - 补丁写入确认框新增 `NFLOWLVPDEL1` 状态与缺失提示；构建器文案更新为 `0x9FA0..0x9FA9`。\n- 配套构建器功能包：[`wl-builder-v1.2.11`](https://github.com/linxibuyanwu-droid/nikon-flow-feature-packs/releases/tag/wl-builder-v1.2.11)（App「设置 → 从仓库拉取构建器（最新版）」直拉）。\n\n### 校验信息\n- `NikonFlow-v5.3.95-release.apk`：`33,707,648 B`（`32.15 MB`）\n- SHA-256：`9e9ef6fbfac75173c8fe666f8c1430f471e721685483bdd5d847421c73c4c356`\n- 专项单测：`T100` `13/13`、`T105` `7/7`、`T123` `3/3`、`T125` `4/4`、`T139` `4/4` 全部通过；`lintVitalRelease`、R8 与 `apksigner verify` 通过；**真机实测待验证**。\n",
+        "html_url": "https://github.com/linxibuyanwu-droid/nikon-flow-android/releases/tag/v5.3.95",
+        "published_at": "2026-12-28T07:30:32Z",
         "prerelease": false,
         "assets": [
           {
-            "name": "NikonFlow-v5.3.94-release.apk",
-            "size": 33707500,
+            "name": "NikonFlow-v5.3.95-release.apk",
+            "size": 33707648,
             "download_count": 0,
-            "browser_download_url": "https://github.com/linxibuyanwu-droid/nikon-flow-android/releases/download/v5.3.94/NikonFlow-v5.3.94-release.apk",
-            "updated_at": "2026-12-28T07:07:44Z",
-            "digest": "sha256:d358ead44b3a93277ca1dcee8e54c0de078be99a739d5c9bde113463df6becac"
+            "browser_download_url": "https://github.com/linxibuyanwu-droid/nikon-flow-android/releases/download/v5.3.95/NikonFlow-v5.3.95-release.apk",
+            "updated_at": "2026-12-28T07:30:31Z",
+            "digest": "sha256:9e9ef6fbfac75173c8fe666f8c1430f471e721685483bdd5d847421c73c4c356"
           },
           {
             "name": "SHA256SUMS.txt",
             "size": 96,
             "download_count": 0,
-            "browser_download_url": "https://github.com/linxibuyanwu-droid/nikon-flow-android/releases/download/v5.3.94/SHA256SUMS.txt",
-            "updated_at": "2026-12-28T07:07:28Z",
-            "digest": "sha256:0ecc8f61f27bc11815bcc23ba8852c49471bb38c69998c17d04ef7a7ffa76ab0"
+            "browser_download_url": "https://github.com/linxibuyanwu-droid/nikon-flow-android/releases/download/v5.3.95/SHA256SUMS.txt",
+            "updated_at": "2026-12-28T07:30:27Z",
+            "digest": "sha256:42de3f14bff7d4b640dddecc27b3ee5b8db7960115e26ad03404fb3825aa7fe6"
           }
         ]
       },
       "releases": [
+        {
+          "tag_name": "v5.3.95",
+          "name": "Nikon Flow Android v5.3.95",
+          "body": "## Nikon Flow Android v5.3.95 (`versionCode = 692`)\n\n- **补齐外部 `WL.PATCH` 自动升级检测 `NFLOWLVPDEL1`**：\n  - `PatchInfo` 新增 `lvpDelete` 字段，`validateWlPatch()` 跨块窗口扩至 `16` 字节并检测 `NFLOWLVPDEL1`。\n  - 导入**旧版已注入过 `NFLOWLVP1 + NFLOWASSET1` 的外部 `WL.PATCH`** 时自动升级注入 `0x9FA9 DeleteLvp`。\n  - 补丁写入确认框新增 `NFLOWLVPDEL1` 状态与缺失提示；构建器文案更新为 `0x9FA0..0x9FA9`。\n- 配套构建器功能包：[`wl-builder-v1.2.11`](https://github.com/linxibuyanwu-droid/nikon-flow-feature-packs/releases/tag/wl-builder-v1.2.11)（App「设置 → 从仓库拉取构建器（最新版）」直拉）。\n\n### 校验信息\n- `NikonFlow-v5.3.95-release.apk`：`33,707,648 B`（`32.15 MB`）\n- SHA-256：`9e9ef6fbfac75173c8fe666f8c1430f471e721685483bdd5d847421c73c4c356`\n- 专项单测：`T100` `13/13`、`T105` `7/7`、`T123` `3/3`、`T125` `4/4`、`T139` `4/4` 全部通过；`lintVitalRelease`、R8 与 `apksigner verify` 通过；**真机实测待验证**。\n",
+          "html_url": "https://github.com/linxibuyanwu-droid/nikon-flow-android/releases/tag/v5.3.95",
+          "published_at": "2026-12-28T07:30:32Z",
+          "prerelease": false,
+          "assets": [
+            {
+              "name": "NikonFlow-v5.3.95-release.apk",
+              "size": 33707648,
+              "download_count": 0,
+              "browser_download_url": "https://github.com/linxibuyanwu-droid/nikon-flow-android/releases/download/v5.3.95/NikonFlow-v5.3.95-release.apk",
+              "updated_at": "2026-12-28T07:30:31Z",
+              "digest": "sha256:9e9ef6fbfac75173c8fe666f8c1430f471e721685483bdd5d847421c73c4c356"
+            },
+            {
+              "name": "SHA256SUMS.txt",
+              "size": 96,
+              "download_count": 0,
+              "browser_download_url": "https://github.com/linxibuyanwu-droid/nikon-flow-android/releases/download/v5.3.95/SHA256SUMS.txt",
+              "updated_at": "2026-12-28T07:30:27Z",
+              "digest": "sha256:42de3f14bff7d4b640dddecc27b3ee5b8db7960115e26ad03404fb3825aa7fe6"
+            }
+          ]
+        },
         {
           "tag_name": "v5.3.94",
           "name": "Nikon Flow Android v5.3.94",
@@ -52,7 +78,7 @@
             {
               "name": "NikonFlow-v5.3.94-release.apk",
               "size": 33707500,
-              "download_count": 0,
+              "download_count": 1,
               "browser_download_url": "https://github.com/linxibuyanwu-droid/nikon-flow-android/releases/download/v5.3.94/NikonFlow-v5.3.94-release.apk",
               "updated_at": "2026-12-28T07:07:44Z",
               "digest": "sha256:d358ead44b3a93277ca1dcee8e54c0de078be99a739d5c9bde113463df6becac"
@@ -60,7 +86,7 @@
             {
               "name": "SHA256SUMS.txt",
               "size": 96,
-              "download_count": 0,
+              "download_count": 1,
               "browser_download_url": "https://github.com/linxibuyanwu-droid/nikon-flow-android/releases/download/v5.3.94/SHA256SUMS.txt",
               "updated_at": "2026-12-28T07:07:28Z",
               "digest": "sha256:0ecc8f61f27bc11815bcc23ba8852c49471bb38c69998c17d04ef7a7ffa76ab0"
@@ -694,7 +720,7 @@
           {
             "name": "nikonflow-lvp-bridge-20261228.zip",
             "size": 65617,
-            "download_count": 0,
+            "download_count": 1,
             "browser_download_url": "https://github.com/linxibuyanwu-droid/nikon-flow-z30-lvp-bridge/releases/download/v2026.12.28/nikonflow-lvp-bridge-20261228.zip",
             "updated_at": "2026-12-28T07:08:38Z",
             "digest": "sha256:132afe9aedc5653557dbe57af1d770b2ec86c85d5f242f9edd02b9c831a0d5aa"
@@ -702,7 +728,7 @@
           {
             "name": "SHA256SUMS.txt",
             "size": 100,
-            "download_count": 0,
+            "download_count": 1,
             "browser_download_url": "https://github.com/linxibuyanwu-droid/nikon-flow-z30-lvp-bridge/releases/download/v2026.12.28/SHA256SUMS.txt",
             "updated_at": "2026-12-28T07:08:38Z",
             "digest": "sha256:8417ab0f34f4f96813e672906e39932fd2b82205be60ef027b1e42ef46ef69ba"
@@ -721,7 +747,7 @@
             {
               "name": "nikonflow-lvp-bridge-20261228.zip",
               "size": 65617,
-              "download_count": 0,
+              "download_count": 1,
               "browser_download_url": "https://github.com/linxibuyanwu-droid/nikon-flow-z30-lvp-bridge/releases/download/v2026.12.28/nikonflow-lvp-bridge-20261228.zip",
               "updated_at": "2026-12-28T07:08:38Z",
               "digest": "sha256:132afe9aedc5653557dbe57af1d770b2ec86c85d5f242f9edd02b9c831a0d5aa"
@@ -729,7 +755,7 @@
             {
               "name": "SHA256SUMS.txt",
               "size": 100,
-              "download_count": 0,
+              "download_count": 1,
               "browser_download_url": "https://github.com/linxibuyanwu-droid/nikon-flow-z30-lvp-bridge/releases/download/v2026.12.28/SHA256SUMS.txt",
               "updated_at": "2026-12-28T07:08:38Z",
               "digest": "sha256:8417ab0f34f4f96813e672906e39932fd2b82205be60ef027b1e42ef46ef69ba"
