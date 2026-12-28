@@ -1,6 +1,6 @@
 {
   "owner": "linxibuyanwu-droid",
-  "generated_at": "2026-12-28T15:17:44Z",
+  "generated_at": "2026-12-28T18:23:09Z",
   "repos": [
     {
       "name": "nikon-flow-android",
@@ -25,7 +25,7 @@
           {
             "name": "NikonFlow-v5.3.97-release.apk",
             "size": 33726277,
-            "download_count": 0,
+            "download_count": 19,
             "browser_download_url": "https://github.com/linxibuyanwu-droid/nikon-flow-android/releases/download/v5.3.97/NikonFlow-v5.3.97-release.apk",
             "updated_at": "2026-12-28T15:17:19Z",
             "digest": "sha256:5a362d5983aa2d8a9bf19ae1576782064c0dd8675535bd0d928bddc206ec5e35"
@@ -33,7 +33,7 @@
           {
             "name": "SHA256SUMS.txt",
             "size": 96,
-            "download_count": 0,
+            "download_count": 1,
             "browser_download_url": "https://github.com/linxibuyanwu-droid/nikon-flow-android/releases/download/v5.3.97/SHA256SUMS.txt",
             "updated_at": "2026-12-28T15:17:14Z",
             "digest": "sha256:5642ea439258e3b35c5f1a6fb7ecb2546e280d7777f0716d58325657d82e0c28"
@@ -52,7 +52,7 @@
             {
               "name": "NikonFlow-v5.3.97-release.apk",
               "size": 33726277,
-              "download_count": 0,
+              "download_count": 19,
               "browser_download_url": "https://github.com/linxibuyanwu-droid/nikon-flow-android/releases/download/v5.3.97/NikonFlow-v5.3.97-release.apk",
               "updated_at": "2026-12-28T15:17:19Z",
               "digest": "sha256:5a362d5983aa2d8a9bf19ae1576782064c0dd8675535bd0d928bddc206ec5e35"
@@ -60,7 +60,7 @@
             {
               "name": "SHA256SUMS.txt",
               "size": 96,
-              "download_count": 0,
+              "download_count": 1,
               "browser_download_url": "https://github.com/linxibuyanwu-droid/nikon-flow-android/releases/download/v5.3.97/SHA256SUMS.txt",
               "updated_at": "2026-12-28T15:17:14Z",
               "digest": "sha256:5642ea439258e3b35c5f1a6fb7ecb2546e280d7777f0716d58325657d82e0c28"
@@ -78,7 +78,7 @@
             {
               "name": "NikonFlow-v5.3.96-release.apk",
               "size": 33716207,
-              "download_count": 1,
+              "download_count": 10,
               "browser_download_url": "https://github.com/linxibuyanwu-droid/nikon-flow-android/releases/download/v5.3.96/NikonFlow-v5.3.96-release.apk",
               "updated_at": "2026-12-28T08:13:30Z",
               "digest": "sha256:3cf24d36dc20dadd75bc9efdc3060db342021e25b2bb6c831f1c3e49d0214e60"
@@ -865,7 +865,7 @@
           {
             "name": "NikonFlow-wl_builder-v1.2.11.nflowpack",
             "size": 27647009,
-            "download_count": 6,
+            "download_count": 15,
             "browser_download_url": "https://github.com/linxibuyanwu-droid/nikon-flow-feature-packs/releases/download/wl-builder-v1.2.11/NikonFlow-wl_builder-v1.2.11.nflowpack",
             "updated_at": "2026-12-28T07:19:45Z",
             "digest": "sha256:5cfe8f9f4850102bc9c2ac7b82fb72bb6e654faea721a0fc9f4ab51644a28d8f",
@@ -896,7 +896,7 @@
             {
               "name": "NikonFlow-wl_builder-v1.2.11.nflowpack",
               "size": 27647009,
-              "download_count": 6,
+              "download_count": 15,
               "browser_download_url": "https://github.com/linxibuyanwu-droid/nikon-flow-feature-packs/releases/download/wl-builder-v1.2.11/NikonFlow-wl_builder-v1.2.11.nflowpack",
               "updated_at": "2026-12-28T07:19:45Z",
               "digest": "sha256:5cfe8f9f4850102bc9c2ac7b82fb72bb6e654faea721a0fc9f4ab51644a28d8f"
