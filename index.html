@@ -503,6 +503,17 @@
     .app-item-desc { margin-top: 4px; font-size: 12.5px; line-height: 1.5; color: var(--muted); }
     .app-item-go { font-size: 13px; font-weight: 600; color: var(--accent); white-space: nowrap; flex-shrink: 0; }
     .apps-tip { margin: 4px 0 0; font-size: 12px; color: var(--muted); text-align: center; }
+    .thanks-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.85;
+    }
+    .thanks-list li { margin: 2px 0; overflow-wrap: anywhere; }
+    .thanks-list a { color: var(--accent); text-decoration: none; }
+    .thanks-list a:hover { text-decoration: underline; }
+    .thanks-note { margin: 10px 0 0; font-size: 12.5px; color: var(--muted); }
     .notice {
       margin-top: 22px;
       font-size: 12.5px;
@@ -574,6 +585,21 @@
           下载源码 ZIP 解压，按仓库 README 运行 <code>inject_patch.bat</code> 或 <code>inject_wl_patch.py</code> 无损叠加到你自己的 <code>WL.PATCH</code> 中，放回 SD 卡重启 Z30 生效。
         </div>
       </div>
+    </section>
+
+    <section class="guide thanks" aria-labelledby="thanksTitle">
+      <h3 id="thanksTitle">致谢上游项目</h3>
+      <p class="thanks-note" style="margin: 0 0 8px;">感谢以下开源项目与创作者（各组件遵循其各自许可证，详见对应仓库说明）：</p>
+      <ul class="thanks-list">
+        <li><a href="https://github.com/WonderLantern/wonder-lantern-z30" target="_blank" rel="noopener">WonderLantern/wonder-lantern-z30</a>、<a href="https://github.com/WonderLantern/WonderLantern-z6" target="_blank" rel="noopener">WonderLantern/WonderLantern-z6</a>、<a href="https://github.com/WonderLantern/wonder-lantern-z5" target="_blank" rel="noopener">WonderLantern/wonder-lantern-z5</a>（固件扩展生态、自定义快门音、<code>.YF4</code> 格式契约与实况协议参考；MIT / MIT-NC / Community License）</li>
+        <li><a href="https://github.com/Miku-Z/z30-direct-isp-tool" target="_blank" rel="noopener">Miku-Z/z30-direct-isp-tool</a>（EXPEED 6 Direct-ISP 转换引擎与离线灵活色彩白盒引擎；MIT-NC）</li>
+        <li><a href="https://github.com/keystone-engine/keystone" target="_blank" rel="noopener">keystone-engine/keystone</a>（GPL-2.0）、<a href="https://github.com/unicorn-engine/unicorn" target="_blank" rel="noopener">unicorn-engine/unicorn</a>（<code>WL.PATCH</code> 汇编与离线仿真测试）</li>
+        <li><a href="https://github.com/LibRaw/LibRaw" target="_blank" rel="noopener">LibRaw/LibRaw</a>（RAW 解码）、<a href="https://github.com/AndreRH/hangover" target="_blank" rel="noopener">AndreRH/hangover</a>（ARM64 Wine + FEX）、<a href="https://ffmpeg.org/" target="_blank" rel="noopener">FFmpeg</a> / <a href="https://www.gyan.dev/ffmpeg/builds/" target="_blank" rel="noopener">gyan.dev</a>（GPLv3，桌面端实况导出）</li>
+        <li><a href="https://github.com/opencv/opencv_zoo" target="_blank" rel="noopener">opencv/opencv_zoo</a>（PP-HumanSeg，Apache-2.0）、<a href="https://github.com/google-ai-edge/mediapipe" target="_blank" rel="noopener">google-ai-edge/mediapipe</a>（Apache-2.0）、<a href="https://github.com/microsoft/onnxruntime" target="_blank" rel="noopener">microsoft/onnxruntime</a>（MIT）、<a href="https://www.bouncycastle.org/" target="_blank" rel="noopener">BouncyCastle</a>（MIT）</li>
+        <li><a href="https://github.com/OpenShot/openshot-qt/tree/develop/src/colors" target="_blank" rel="noopener">OpenShot freshLUTs</a>（CC0）、<a href="https://github.com/t0saki/lumix-original-looks" target="_blank" rel="noopener">t0saki/lumix-original-looks</a>（MIT）</li>
+        <li><a href="https://github.com/copicseal/copicseal" target="_blank" rel="noopener">copicseal/copicseal</a>（Apache-2.0）、<a href="https://github.com/printlin/OnlineImageWatermark" target="_blank" rel="noopener">printlin/OnlineImageWatermark</a>（MIT）、<a href="https://github.com/tabler/tabler-icons" target="_blank" rel="noopener">tabler/tabler-icons</a>（MIT）、<a href="https://github.com/zxing/zxing" target="_blank" rel="noopener">zxing/zxing</a>（Apache-2.0）、<a href="https://github.com/BigBadaboom/androidsvg" target="_blank" rel="noopener">BigBadaboom/androidsvg</a>（Apache-2.0）</li>
+      </ul>
+      <p class="thanks-note">注：尼康官方 <strong>NEF / NRW Image SDK</strong> 为商业组件，不包含在任何公开仓库或 Release 中，需由用户自行向尼康官网申请并在本地导入。</p>
     </section>
 
     <div class="notice">
