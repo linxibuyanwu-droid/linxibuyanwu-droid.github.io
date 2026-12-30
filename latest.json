@@ -1,6 +1,6 @@
 {
   "owner": "linxibuyanwu-droid",
-  "generated_at": "2026-12-30T06:08:41Z",
+  "generated_at": "2026-12-30T07:31:52Z",
   "repos": [
     {
       "name": "nikon-flow-android",
@@ -901,7 +901,7 @@
           {
             "name": "NikonFlow-portrait-v3.0.2-ai.nflowpack",
             "size": 126003201,
-            "download_count": 0,
+            "download_count": 1,
             "browser_download_url": "https://github.com/linxibuyanwu-droid/nikon-flow-feature-packs/releases/download/portrait-v3.0.2-ai/NikonFlow-portrait-v3.0.2-ai.nflowpack",
             "updated_at": "2026-12-30T06:07:39Z",
             "digest": "sha256:bae06b804ae1777455ba2d846af77bebc3b1976129dcbe0da6c48bb5fc4d5e23",
@@ -942,7 +942,7 @@
             {
               "name": "NikonFlow-portrait-v3.0.2-ai.nflowpack",
               "size": 126003201,
-              "download_count": 0,
+              "download_count": 1,
               "browser_download_url": "https://github.com/linxibuyanwu-droid/nikon-flow-feature-packs/releases/download/portrait-v3.0.2-ai/NikonFlow-portrait-v3.0.2-ai.nflowpack",
               "updated_at": "2026-12-30T06:07:39Z",
               "digest": "sha256:bae06b804ae1777455ba2d846af77bebc3b1976129dcbe0da6c48bb5fc4d5e23"
