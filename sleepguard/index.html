@@ -6,229 +6,749 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <title>息屏管家 · 安卓下载页</title>
+  <link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/png" sizes="192x192" href="../favicon.png">
+  <title>息屏管家 (SleepGuard) — 到点休息，把夜晚还给自己。</title>
   <style>
     :root {
       color-scheme: light;
-      --bg: #f4f6fb;
-      --card: #ffffff;
-      --text: #111827;
-      --muted: #4b5563;
-      --border: #dce3f0;
-      --accent: #4f46e5;
-      --accent-soft: #e0e7ff;
-      --accent-ink: #3730a3;
-      --btn-bg: #4f46e5;
-      --btn-ink: #ffffff;
-      --ok: #059669;
-      --ok-soft: #d1fae5;
-      --warn: #b45309;
-      --warn-soft: #fef3c7;
-      --code-bg: #f1f5f9;
-      --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+      --bg: #f3efe8;
+      --card: #faf7f2;
+      --surface: #ece6dc;
+      --text: #181614;
+      --text-soft: #3d3934;
+      --muted: #6e675e;
+      --border: rgba(24, 22, 20, 0.10);
+      --border-strong: rgba(24, 22, 20, 0.18);
+      --accent: #4c5bb8;
+      --accent-hover: #3f4ca0;
+      --accent-soft: rgba(76, 91, 184, 0.11);
+      --amber: #c97f17;
+      --amber-soft: rgba(201, 127, 23, 0.13);
+      --ok: #1b7f5a;
+      --ok-soft: rgba(27, 127, 90, 0.12);
+      --btn-bg: #181614;
+      --btn-ink: #faf7f2;
+      --code-bg: #ece6dc;
+      --nav-bg: rgba(243, 239, 232, 0.84);
+      --scroll-thumb: #c8bfb2;
+      --shadow-sm: 0 4px 16px rgba(24, 20, 15, 0.05);
+      --shadow: 0 12px 32px rgba(24, 20, 15, 0.07);
+      --shadow-lg: 0 28px 68px rgba(24, 18, 12, 0.18);
+      --font-serif: "Source Han Serif SC", "Noto Serif SC", "Songti SC", "STZhongsong", "STSong", Georgia, serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
     }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        color-scheme: dark;
-        --bg: #0b1020;
-        --card: #141b30;
-        --text: #f1f5f9;
-        --muted: #94a3b8;
-        --border: #263354;
-        --accent: #818cf8;
-        --accent-soft: #252f59;
-        --accent-ink: #c7d2fe;
-        --btn-bg: #818cf8;
-        --btn-ink: #0b1020;
-        --ok: #34d399;
-        --ok-soft: #11322b;
-        --warn: #fbbf24;
-        --warn-soft: #362a14;
-        --code-bg: #0f172a;
-        --shadow: 0 8px 28px rgba(0, 0, 0, 0.38);
-      }
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #11100f;
+      --card: #1c1a18;
+      --surface: #25221f;
+      --text: #f3efe8;
+      --text-soft: #d7d0c6;
+      --muted: #a1998e;
+      --border: rgba(243, 239, 232, 0.10);
+      --border-strong: rgba(243, 239, 232, 0.20);
+      --accent: #8292f4;
+      --accent-hover: #9ba8fa;
+      --accent-soft: rgba(130, 146, 244, 0.15);
+      --amber: #f2b444;
+      --amber-soft: rgba(242, 180, 68, 0.14);
+      --ok: #3fd09a;
+      --ok-soft: rgba(63, 208, 154, 0.14);
+      --btn-bg: #f3efe8;
+      --btn-ink: #171513;
+      --code-bg: #151412;
+      --nav-bg: rgba(17, 16, 15, 0.84);
+      --scroll-thumb: #403b36;
+      --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.28);
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.38);
+      --shadow-lg: 0 30px 72px rgba(0, 0, 0, 0.62);
     }
+
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; overflow-x: hidden; }
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
-      background: var(--bg);
+      font-family: var(--font-sans);
+      background:
+        radial-gradient(960px 520px at 85% 6%, var(--accent-soft), transparent 62%),
+        radial-gradient(760px 440px at 8% 16%, var(--amber-soft), transparent 60%),
+        var(--bg);
       color: var(--text);
-      line-height: 1.6;
+      line-height: 1.65;
+      overflow-x: hidden;
+      transition: background-color 0.3s var(--ease-out), color 0.3s var(--ease-out);
+      scrollbar-width: thin;
+      scrollbar-color: var(--scroll-thumb) transparent;
     }
-    .wrap { max-width: 820px; margin: 0 auto; padding: 28px 18px 60px; }
-    .topbar {
+    body::-webkit-scrollbar { width: 8px; }
+    body::-webkit-scrollbar-thumb { background: var(--scroll-thumb); border-radius: 999px; }
+
+    /* Nav */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--nav-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 12px 24px;
       display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
       align-items: center;
-      gap: 10px;
-      margin-bottom: 18px;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
     }
-    .back-link { font-size: 13px; color: var(--muted); text-decoration: none; cursor: pointer; background: none; border: 0; padding: 0; font-family: inherit; }
+    .nav-left { display: flex; align-items: center; gap: 14px; }
+    .back-link {
+      font: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-soft);
+      text-decoration: none;
+      background: none;
+      border: 0;
+      padding: 4px 0;
+      cursor: pointer;
+      transition: color 0.18s ease;
+    }
     .back-link:hover { color: var(--accent); }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 22px;
-      box-shadow: var(--shadow);
-      margin-bottom: 16px;
-    }
-    .badge-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
-    .badge {
-      font-size: 12px;
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
       font-weight: 700;
-      padding: 3px 10px;
+      font-size: 15px;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .brand-dot {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: linear-gradient(145deg, #5c6bc9, #2b3268);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      box-shadow: 0 4px 12px rgba(76, 91, 184, 0.3);
+    }
+    .nav-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--text);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+    }
+    .icon-btn:hover { border-color: var(--accent); }
+    .pill-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 999px;
+      text-decoration: none;
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .pill-link:hover { border-color: var(--accent); color: var(--accent); }
+    .pill-link.dark { background: var(--btn-bg); color: var(--btn-ink); border-color: transparent; }
+    .pill-link.dark:hover { opacity: 0.88; color: var(--btn-ink); }
+
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 40px 24px 72px; }
+    @media (max-width: 560px) {
+      .wrap { padding: 24px 16px 56px; }
+      .nav-inner { padding: 10px 16px; }
+    }
+
+    /* Hero split */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+      gap: 40px;
+      align-items: center;
+      margin-bottom: 36px;
+    }
+    @media (max-width: 860px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 32px; }
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+    .eyebrow::before { content: ""; width: 18px; height: 1.5px; background: var(--accent); border-radius: 2px; }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .badge {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 10px;
       border-radius: 999px;
       background: var(--accent-soft);
-      color: var(--accent-ink);
+      color: var(--accent);
     }
     .badge.ok { background: var(--ok-soft); color: var(--ok); }
-    .badge.warn { background: var(--warn-soft); color: var(--warn); }
-    h1 { margin: 0 0 6px; font-size: 28px; letter-spacing: -0.02em; }
-    h2 { margin: 0 0 10px; font-size: 17px; }
-    .subtitle { margin: 0; color: var(--muted); font-size: 14px; }
+    .badge.warn { background: var(--amber-soft); color: var(--amber); }
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(36px, 4.8vw, 56px);
+      line-height: 1.14;
+      letter-spacing: -0.025em;
+      margin: 0 0 16px;
+    }
+    .subtitle {
+      margin: 0 0 22px;
+      color: var(--text-soft);
+      font-size: 15px;
+      line-height: 1.75;
+    }
     .toolbar {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       gap: 10px;
-      margin-top: 18px;
-      padding: 12px 14px;
-      border-radius: 12px;
-      background: var(--code-bg);
+      padding: 10px 14px;
+      border-radius: 14px;
+      background: var(--card);
       border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
     }
-    label { font-size: 13px; font-weight: 600; color: var(--muted); }
+    label { font-size: 12.5px; font-weight: 600; color: var(--muted); }
     select {
       font: inherit;
       font-size: 13px;
       padding: 6px 10px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--card);
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
       color: var(--text);
+      cursor: pointer;
     }
-    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 11px 18px;
-      border-radius: 12px;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font: inherit;
       font-size: 14px;
-      font-weight: 700;
+      font-weight: 600;
       text-decoration: none;
-      border: 1px solid var(--border);
-      background: var(--code-bg);
+      border: 1px solid var(--border-strong);
+      background: var(--card);
       color: var(--text);
       cursor: pointer;
+      transition: transform 0.2s var(--ease-out), border-color 0.2s ease, background-color 0.2s ease;
     }
-    .btn-primary { background: var(--btn-bg); color: var(--btn-ink); border-color: transparent; }
+    .btn:hover { transform: translateY(-1px); border-color: var(--accent); color: var(--accent); }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 10px 26px rgba(76, 91, 184, 0.26);
+    }
+    .btn-primary:hover { background: var(--accent-hover); color: #fff; border-color: transparent; }
     .meta { margin-top: 14px; font-size: 12.5px; color: var(--muted); }
     .sha {
+      display: inline-block;
       margin-top: 8px;
-      padding: 8px 12px;
-      border-radius: 10px;
-      background: var(--code-bg);
+      padding: 6px 11px;
+      border-radius: 9px;
+      background: var(--card);
       border: 1px solid var(--border);
       font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
-      font-size: 11.5px;
+      font-size: 11px;
+      color: var(--muted);
       word-break: break-all;
       cursor: pointer;
+      max-width: 100%;
+    }
+    .sha:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* Interactive SleepGuard Phone Mockup */
+    .phone-stage { display: flex; justify-content: center; position: relative; }
+    .phone-glow {
+      position: absolute;
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(76, 91, 184, 0.24), transparent 72%);
+      filter: blur(24px);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+    .phone {
+      width: 266px;
+      border-radius: 38px;
+      padding: 10px;
+      background: linear-gradient(155deg, #2d2c36, #111015 62%, #23222d);
+      box-shadow: var(--shadow-lg), inset 0 0 0 1px rgba(255,255,255,0.14);
+      position: relative;
+      z-index: 2;
+      animation: sgFloat 6.5s ease-in-out infinite;
+    }
+    @keyframes sgFloat {
+      0%, 100% { transform: translateY(0) rotate(1.5deg); }
+      50% { transform: translateY(-9px) rotate(0.8deg); }
+    }
+    .phone-screen {
+      border-radius: 30px;
+      background: #141625;
+      color: #f1f3fa;
+      padding: 14px 16px 18px;
+      position: relative;
+      overflow: hidden;
+    }
+    .phone-notch {
+      width: 62px;
+      height: 15px;
+      border-radius: 999px;
+      background: #08090e;
+      margin: 0 auto 14px;
+    }
+    .sg-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .sg-mode {
+      display: flex;
+      background: rgba(255,255,255,0.08);
+      border-radius: 999px;
+      padding: 3px;
+      margin-bottom: 18px;
+    }
+    .sg-mode button {
+      flex: 1;
+      font: inherit;
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 5px 8px;
+      border: 0;
+      border-radius: 999px;
+      background: transparent;
+      color: #a9b1d4;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .sg-mode button.active { background: #6675e2; color: #fff; }
+    .sg-ring {
+      width: 156px;
+      height: 156px;
+      margin: 0 auto 16px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .sg-ring svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+    .sg-time {
+      font-size: 26px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.02em;
+      z-index: 2;
+    }
+    .sg-state { font-size: 10.5px; color: #a9b1d4; z-index: 2; margin-top: 2px; }
+    .sg-apps {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+    .sg-app {
+      font-size: 10px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.1);
+      color: #dce2f8;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .sg-app.active { background: rgba(102, 117, 226, 0.28); border-color: #8292f4; color: #fff; }
+    .sg-test-btn {
+      width: 100%;
+      font: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 10px;
+      border-radius: 999px;
+      border: 0;
+      background: linear-gradient(135deg, #6675e2, #4c5bb8);
+      color: #fff;
+      cursor: pointer;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .sg-test-btn:hover { opacity: 0.92; transform: translateY(-1px); }
+    .sg-foot-nav {
+      display: flex;
+      justify-content: space-around;
+      margin-top: 14px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      font-size: 9.5px;
+      color: #8a93b8;
+    }
+    .sg-foot-nav .on { color: #a9b4ff; font-weight: 700; }
+
+    /* Feature highlight grid */
+    .feat-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    @media (max-width: 820px) { .feat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 460px) { .feat-grid { grid-template-columns: 1fr; } }
+    .feat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+    .feat-card .fi { font-size: 20px; margin-bottom: 6px; display: block; }
+    .feat-card strong { display: block; font-size: 14px; margin-bottom: 4px; }
+    .feat-card p { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.55; }
+
+    /* Cards */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 18px;
+    }
+    .card h2 {
+      font-family: var(--font-serif);
+      margin: 0 0 12px;
+      font-size: 21px;
     }
     .notes {
       font-size: 13.5px;
-      color: var(--muted);
+      color: var(--text-soft);
       white-space: pre-wrap;
       margin: 0;
+      line-height: 1.78;
     }
-    ol { margin: 8px 0 0; padding-left: 20px; color: var(--muted); font-size: 14px; }
-    li { margin-bottom: 6px; }
-    strong { color: var(--text); }
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+    .step-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+    .step-num {
+      display: inline-flex;
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 6px;
+    }
+    .step-item strong { display: block; color: var(--text); margin-bottom: 4px; font-size: 13.5px; }
+
+    footer {
+      margin-top: 28px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    footer a { color: var(--accent); text-decoration: none; font-weight: 600; }
+    footer a:hover { text-decoration: underline; }
+
     .toast {
       position: fixed;
       left: 50%;
       bottom: 24px;
       transform: translateX(-50%);
-      padding: 8px 16px;
+      padding: 9px 18px;
       border-radius: 999px;
-      background: #111827;
-      color: #f8fafc;
+      background: #181614;
+      color: #faf7f2;
       font-size: 13px;
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.2s;
+      box-shadow: 0 10px 26px rgba(0,0,0,0.28);
     }
     .toast.show { opacity: 1; }
+    @media (prefers-reduced-motion: reduce) {
+      .phone { animation: none; }
+    }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <div class="topbar">
-      <a class="back-link" href="/">← 返回主页</a>
-      <div style="display:flex;gap:14px;align-items:center;">
-        <button id="refreshBtn" class="back-link" type="button">↻ 刷新最新</button>
-        <a class="back-link" href="https://github.com/linxibuyanwu-droid/sleep-guard-android" target="_blank" rel="noopener">GitHub 源码仓库 ↗</a>
+  <nav class="nav" aria-label="息屏管家导航">
+    <div class="nav-inner">
+      <div class="nav-left">
+        <a class="back-link" href="/">← 返回主页</a>
+        <a class="brand-mark" href="#"><span class="brand-dot">☾</span><span>息屏管家</span></a>
+      </div>
+      <div class="nav-right">
+        <button class="icon-btn" id="themeToggle" type="button" title="切换深浅色" aria-label="切换深浅色">☾</button>
+        <button class="pill-link" id="refreshBtn" type="button">↻ 刷新最新</button>
+        <a class="pill-link dark" href="https://github.com/linxibuyanwu-droid/sleep-guard-android" target="_blank" rel="noopener">GitHub 源码仓库 ↗</a>
       </div>
     </div>
+  </nav>
 
-    <div class="card">
-      <div class="badge-row">
-        <span id="versionBadge" class="badge">v1.0.4（紧急修复布局）</span>
-        <span class="badge ok">已修复底部栏撑满整屏</span>
-        <span class="badge warn">已适配小米澎湃 OS 4</span>
+  <main class="wrap">
+    <section class="hero-grid">
+      <div>
+        <div class="eyebrow">SLEEPGUARD · 安卓定时息屏守护</div>
+        <div class="badge-row">
+          <span id="versionBadge" class="badge">v1.0.4（最新）</span>
+          <span class="badge ok">已修复底部栏撑满整屏</span>
+          <span class="badge warn">已适配小米澎湃 OS 4</span>
+        </div>
+        <h1>到点休息，<br>把夜晚还给自己。</h1>
+        <p class="subtitle">支持「未 Root（无障碍）」与「已 Root（su 直达）」双路径定时关闭抖音、抖音精选、小红书、快手、B 站及斗鱼/虎牙等直播视频应用，配备悬浮窗剩余时间提醒、自动锁屏与软件内更新检查。</p>
+
+        <div class="toolbar">
+          <label for="mirror">下载线路</label>
+          <select id="mirror">
+            <option value="https://gh-proxy.org/">主加速节点（gh-proxy.org）</option>
+            <option value="https://hk.gh-proxy.org/">香港加速节点</option>
+            <option value="https://edgeone.gh-proxy.org/">EdgeOne 加速节点</option>
+            <option value="https://cdn.gh-proxy.org/">CDN 加速节点</option>
+            <option value="https://ghfast.top/">极速镜像节点（ghfast.top）</option>
+            <option value="https://ghproxy.net/">备用镜像节点（ghproxy.net）</option>
+            <option value="">GitHub 官方直连</option>
+          </select>
+          <span style="font-size:12px;color:var(--muted);">已与软件内更新线路及 Nikon Flow 保持一致</span>
+        </div>
+
+        <div class="actions">
+          <a id="downloadBtn" class="btn btn-primary" href="#" target="_blank" rel="noopener">加速下载 SleepGuard-v1.0.4.apk</a>
+          <a id="releaseBtn" class="btn" href="https://github.com/linxibuyanwu-droid/sleep-guard-android/releases/tag/v1.0.4" target="_blank" rel="noopener">查看 Release 页面</a>
+          <a class="btn" href="https://github.com/linxibuyanwu-droid/sleep-guard-android" target="_blank" rel="noopener">GitHub 源码 ↗</a>
+        </div>
+
+        <div id="metaLine" class="meta">文件大小：6.49 MB（6,801,936 字节） · 支持 Android 8.0–17 · 可直接覆盖升级或软件内「检查更新」</div>
+        <div id="shaBox" class="sha" title="点击复制完整 SHA-256">SHA-256: dbe511ca4fda5d97ec48f1b6504fa98ff010adbc802d4abd1439e20636722a79（点击复制）</div>
       </div>
-      <h1>息屏管家 (SleepGuard)</h1>
-      <p class="subtitle">支持「未 Root（无障碍）」与「已 Root（su 直达）」双路径定时关闭抖音、抖音精选、小红书、快手、B 站及斗鱼/虎牙等直播视频应用，支持悬浮窗剩余时间提醒、自动锁屏与对齐 NikonFlow 的软件内更新。</p>
 
-      <div class="toolbar">
-        <label for="mirror">下载线路</label>
-        <select id="mirror">
-          <option value="https://gh-proxy.org/">主加速节点（gh-proxy.org）</option>
-          <option value="https://hk.gh-proxy.org/">香港加速节点</option>
-          <option value="https://edgeone.gh-proxy.org/">EdgeOne 加速节点</option>
-          <option value="https://cdn.gh-proxy.org/">CDN 加速节点</option>
-          <option value="https://ghfast.top/">极速镜像节点（ghfast.top）</option>
-          <option value="https://ghproxy.net/">备用镜像节点（ghproxy.net）</option>
-          <option value="">GitHub 官方直连</option>
-        </select>
-        <span style="font-size:12px;color:var(--muted);">已与软件内更新线路及 NikonFlow 保持一致</span>
+      <div class="phone-stage" aria-label="息屏管家界面交互演示">
+        <div class="phone-glow"></div>
+        <div class="phone">
+          <div class="phone-screen">
+            <div class="phone-notch"></div>
+            <div class="sg-head">
+              <span>息屏管家</span>
+              <span style="font-size:10px;color:#8ef0c7;">● 守护就绪</span>
+            </div>
+            <div class="sg-mode" id="sgMode">
+              <button class="active" type="button" data-mode="acc">免 Root 无障碍</button>
+              <button type="button" data-mode="root">已 Root 直达</button>
+            </div>
+            <div class="sg-ring">
+              <svg viewBox="0 0 120 120">
+                <circle cx="60" cy="60" r="52" fill="none" stroke="rgba(255,255,255,0.10)" stroke-width="7"/>
+                <circle id="sgArc" cx="60" cy="60" r="52" fill="none" stroke="#7c8bf5" stroke-width="7" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="78" style="transition:stroke-dashoffset 0.5s ease;"/>
+              </svg>
+              <div class="sg-time" id="sgTime">15:00</div>
+              <div class="sg-state" id="sgState">倒计时后关闭并锁屏</div>
+            </div>
+            <div class="sg-apps" id="sgApps">
+              <span class="sg-app active">抖音</span>
+              <span class="sg-app active">小红书</span>
+              <span class="sg-app">B 站</span>
+              <span class="sg-app">快手</span>
+            </div>
+            <button class="sg-test-btn" id="sgTestBtn" type="button">试运行 5 秒演示</button>
+            <div class="sg-foot-nav">
+              <span class="on">首页</span>
+              <span>应用</span>
+              <span>保活</span>
+              <span>设置</span>
+            </div>
+          </div>
+        </div>
       </div>
+    </section>
 
-      <div class="actions">
-        <a id="downloadBtn" class="btn btn-primary" href="#" target="_blank" rel="noopener">下载 SleepGuard-v1.0.4.apk</a>
-        <a id="releaseBtn" class="btn" href="https://github.com/linxibuyanwu-droid/sleep-guard-android/releases/tag/v1.0.4" target="_blank" rel="noopener">查看 Release 页面</a>
+    <section class="feat-grid">
+      <div class="feat-card">
+        <span class="fi">🛡️</span>
+        <strong>双路径强力关闭</strong>
+        <p>无 Root 走无障碍强停 + 锁屏；已 Root 可直接 <code>su</code> 结束目标进程，兼容更彻底。</p>
       </div>
+      <div class="feat-card">
+        <span class="fi">⏱️</span>
+        <strong>悬浮窗倒计时</strong>
+        <p>观看期间浮窗柔和提醒剩余时间，临近结束不突兀，可随时取消或延长时间。</p>
+      </div>
+      <div class="feat-card">
+        <span class="fi">🔒</span>
+        <strong>到点自动锁屏</strong>
+        <p>同步关闭指定视频/直播应用并立即息屏锁屏，避免睡着后屏幕常亮耗电与误触。</p>
+      </div>
+      <div class="feat-card">
+        <span class="fi">⚡</span>
+        <strong>小米澎湃 OS 4 适配</strong>
+        <p>内置受限设置、Doze 白名单、自启动与锁卡引导，减少后台被系统误杀。</p>
+      </div>
+    </section>
 
-      <div id="metaLine" class="meta">文件大小：6.49 MB（6,801,936 字节） · 支持 Android 8.0–17 · 可直接覆盖升级 v1.0.3 / v1.0.2</div>
-      <div id="shaBox" class="sha" title="点击复制 SHA-256">SHA-256: dbe511ca4fda5d97ec48f1b6504fa98ff010adbc802d4abd1439e20636722a79（点击复制）</div>
-    </div>
-
-    <div class="card">
+    <section class="card">
       <h2 id="notesTitle">v1.0.4 更新说明</h2>
       <p id="notesBody" class="notes">紧急修复 v1.0.3 底部导航栏异常撑满整屏导致页面空白的问题：
 - 根因：v1.0.3 将 BottomNavigationView 的 minHeight 设为了 0dp，触发 material-1.12.0 中 BottomNavigationView.makeMinHeightSpec() 跳过 EXACTLY 转换，导致 BottomNavigationMenuView 直接占用整个屏幕高度并将页面内容区压成 0px。
 - 修复：恢复 android:minHeight="62dp"（移除 setMinimumHeight(0)），保留单次底部 WindowInsets 适配（7dp 上 / 8dp 下内边距，54dp × 28dp 指示器），兼顾手机与平板横竖屏紧凑居中显示。
 - 完整保留 v1.0.3 的彩色首字应用图标兜底、QUERY_ALL_PACKAGES 与已 Root / 未 Root 双路径支持。</p>
-    </div>
+    </section>
 
-    <div class="card">
+    <section class="card">
       <h2>小米澎湃 OS 4 安装后设置建议</h2>
-      <ol>
-        <li><strong>开启无障碍服务</strong>：本地安装若开关变灰，先进「应用信息」右上角 <strong>⋮ → 允许受限制的设置</strong>，再开启「息屏管家」。</li>
-        <li><strong>开启悬浮窗权限</strong>：允许「显示在其他应用上层」。</li>
-        <li><strong>后台电源无限制（顺序很关键）</strong>：先开启应用内<strong>「后台电源无限制 ①（Doze 白名单）」</strong>，再去<strong>「省电无限制」</strong>设为【无限制】，避免被系统自动撤回。</li>
-        <li><strong>开启自启动 & 后台弹出界面</strong>：在应用内点击「自启动管理」「后台弹窗权限」逐一允许，并在多任务界面下拉锁定本应用卡片。</li>
-        <li>完成后点首页<strong>「试运行（5 秒）」</strong>切到抖音或小红书测试效果。</li>
-      </ol>
-    </div>
-  </div>
+      <div class="steps-grid">
+        <div class="step-item">
+          <span class="step-num">1</span>
+          <strong>开启无障碍服务</strong>
+          本地安装若开关变灰，先进「应用信息」右上角 <b>⋮ → 允许受限制的设置</b>，再开启「息屏管家」。
+        </div>
+        <div class="step-item">
+          <span class="step-num">2</span>
+          <strong>开启悬浮窗权限</strong>
+          允许「显示在其他应用上层」，用于倒计时提醒与结束前提示。
+        </div>
+        <div class="step-item">
+          <span class="step-num">3</span>
+          <strong>后台电源无限制（顺序很关键）</strong>
+          先开启应用内<b>「后台电源无限制 ①（Doze 白名单）」</b>，再去<b>「省电无限制」</b>设为【无限制】，避免被系统自动撤回。
+        </div>
+        <div class="step-item">
+          <span class="step-num">4</span>
+          <strong>开启自启动 & 后台弹窗</strong>
+          在应用内逐一允许「自启动管理」「后台弹窗权限」，并在多任务界面下拉锁定卡片。
+        </div>
+      </div>
+      <div class="step-item" style="margin-top:12px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+        <span class="step-num" style="margin:0;flex-shrink:0;">5</span>
+        <span><strong>实测验证：</strong>回到首页点<b>「试运行（5 秒）」</b>，切到抖音或小红书观察倒计时与自动锁屏效果。</span>
+      </div>
+    </section>
+
+    <footer>
+      <span>息屏管家 (SleepGuard) · 开源免费无广告 · <a href="/">返回 Nikon Flow 主页</a></span>
+      <span>源码与问题反馈：<a href="https://github.com/linxibuyanwu-droid/sleep-guard-android" target="_blank" rel="noopener">github.com/linxibuyanwu-droid/sleep-guard-android ↗</a></span>
+    </footer>
+  </main>
 
   <div id="toast" class="toast">已复制</div>
 
   <script>
+    /* Shared theme with main Nikon Flow site */
+    const themeToggle = document.getElementById("themeToggle");
+    function applyTheme(t) {
+      document.documentElement.setAttribute("data-theme", t);
+      themeToggle.textContent = t === "dark" ? "☀" : "☾";
+      try { localStorage.setItem("nf_theme", t); } catch {}
+    }
+    let savedTheme = null;
+    try { savedTheme = localStorage.getItem("nf_theme"); } catch {}
+    applyTheme(savedTheme || "light");
+    themeToggle.addEventListener("click", () => {
+      applyTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark");
+    });
+
+    /* Interactive SleepGuard phone demo */
+    const sgState = document.getElementById("sgState");
+    const sgTime = document.getElementById("sgTime");
+    const sgArc = document.getElementById("sgArc");
+    const sgTestBtn = document.getElementById("sgTestBtn");
+    document.querySelectorAll("#sgMode button").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#sgMode button").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        sgState.textContent = btn.dataset.mode === "root" ? "su 直达关闭并锁屏" : "倒计时后关闭并锁屏";
+      });
+    });
+    document.querySelectorAll("#sgApps .sg-app").forEach(chip => {
+      chip.addEventListener("click", () => chip.classList.toggle("active"));
+    });
+    let demoTimer = null;
+    sgTestBtn.addEventListener("click", () => {
+      if (demoTimer) { clearInterval(demoTimer); demoTimer = null; }
+      let left = 5;
+      const circ = 326.7;
+      sgTestBtn.disabled = true;
+      sgTestBtn.textContent = "演示运行中…";
+      const tick = () => {
+        sgTime.textContent = "00:0" + left;
+        sgArc.style.strokeDashoffset = String(circ * (1 - left / 5));
+        sgState.textContent = left > 0 ? "浮窗提醒中，即将关闭" : "已模拟关闭并锁屏 ✓";
+        if (left <= 0) {
+          clearInterval(demoTimer);
+          demoTimer = null;
+          setTimeout(() => {
+            sgTime.textContent = "15:00";
+            sgArc.style.strokeDashoffset = "78";
+            sgState.textContent = document.querySelector("#sgMode .active").dataset.mode === "root" ? "su 直达关闭并锁屏" : "倒计时后关闭并锁屏";
+            sgTestBtn.disabled = false;
+            sgTestBtn.textContent = "试运行 5 秒演示";
+          }, 1600);
+        }
+        left--;
+      };
+      tick();
+      demoTimer = setInterval(tick, 900);
+    });
+
+    /* Live latest.json integration (100% preserved) */
     const state = {
       tag: "v1.0.4",
       assetName: "SleepGuard-v1.0.4.apk",
@@ -251,11 +771,9 @@
       toast.classList.add("show");
       setTimeout(() => toast.classList.remove("show"), 1800);
     }
-
     function fmtSize(b) {
       return (b / (1024 * 1024)).toFixed(2) + " MB（" + b.toLocaleString("zh-CN") + " 字节）";
     }
-
     function render() {
       const prefix = mirror.value;
       dl.href = prefix ? prefix + state.url : state.url;
@@ -265,7 +783,6 @@
       metaLine.textContent = "文件大小：" + fmtSize(state.size) + " · 支持 Android 8.0–17 · 可直接覆盖升级或软件内「检查更新」";
       shaBox.textContent = "SHA-256: " + state.sha + "（点击复制）";
     }
-
     async function refreshLatest(manual) {
       try {
         const res = await fetch("./latest.json?t=" + Date.now(), { cache: "no-store" });
@@ -287,7 +804,6 @@
         if (manual) showToast("刷新失败，请稍后再试");
       }
     }
-
     mirror.addEventListener("change", render);
     document.getElementById("refreshBtn").addEventListener("click", () => refreshLatest(true));
     shaBox.addEventListener("click", async () => {
@@ -298,7 +814,6 @@
         showToast("请手动选取复制");
       }
     });
-
     render();
     refreshLatest(false);
   </script>
