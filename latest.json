@@ -1,6 +1,6 @@
 {
   "owner": "linxibuyanwu-droid",
-  "generated_at": "2026-12-30T21:45:02Z",
+  "generated_at": "2026-12-31T10:00:30Z",
   "repos": [
     {
       "name": "nikon-flow-android",
@@ -25,7 +25,7 @@
           {
             "name": "NikonFlow-v5.5.5-release.apk",
             "size": 33792202,
-            "download_count": 14,
+            "download_count": 21,
             "browser_download_url": "https://github.com/linxibuyanwu-droid/nikon-flow-android/releases/download/v5.5.5/NikonFlow-v5.5.5-release.apk",
             "updated_at": "2026-12-30T14:11:02Z",
             "digest": "sha256:9f05c78ecf144bff49f9b8dabee29cc754d8a7d189ab8026a52168b937a354bf"
@@ -44,7 +44,7 @@
             {
               "name": "NikonFlow-v5.5.5-release.apk",
               "size": 33792202,
-              "download_count": 14,
+              "download_count": 21,
               "browser_download_url": "https://github.com/linxibuyanwu-droid/nikon-flow-android/releases/download/v5.5.5/NikonFlow-v5.5.5-release.apk",
               "updated_at": "2026-12-30T14:11:02Z",
               "digest": "sha256:9f05c78ecf144bff49f9b8dabee29cc754d8a7d189ab8026a52168b937a354bf"
