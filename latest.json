@@ -1,6 +1,6 @@
 {
   "owner": "linxibuyanwu-droid",
-  "generated_at": "2027-01-01T05:32:35Z",
+  "generated_at": "2027-01-01T06:23:03Z",
   "repos": [
     {
       "name": "nikon-flow-android",
@@ -9,30 +9,48 @@
       "category": "Android 客户端",
       "description": "Nikon Flow 安卓版（闭源发布）— 仅发布已签名 APK 与软件说明文档",
       "html_url": "https://github.com/linxibuyanwu-droid/nikon-flow-android",
-      "pushed_at": "2026-12-30T14:11:09Z",
+      "pushed_at": "2027-01-01T06:21:02Z",
       "stargazers_count": 0,
       "default_branch": "main",
       "source_zip_url": "https://github.com/linxibuyanwu-droid/nikon-flow-android/archive/refs/heads/main.zip",
-      "readme_md": "# Nikon Flow - 安卓版（闭源发布） / Nikon Flow Android (Releases Only)\n\n> **本仓库为闭源发布仓库，不包含任何 Android 源代码。**  \n> 仅用于发布已封装签名的官方 APK 安装包、校验值（`SHA256SUMS.txt`）与软件说明文档。\n\n## 软件简介\n\n**Nikon Flow** 是一款面向尼康 Z 系列相机（以 **Nikon Z30** 为主要实测机型，兼顾 Z6II / Z6III / Z8 / Z9 / Zf / Z50II / Z5II / ZR 等）的相机伴侣应用：\n\n- **三通道连接与高速传输**：支持 Wi-Fi AP、Wi-Fi STA 与 USB 有线连接，分块高速备份照片与视频。\n- **实时取景与远程控制**：LiveView 监看、触摸对焦、拍照、录像、连拍与常用参数控制。\n- **灵活色彩跨端桥接**：配合 [Nikon Flow - 灵活色彩（Windows V5）](https://github.com/linxibuyanwu-droid/nikon-flow-flexible-color) 或 [Linux ARM64 服务端](https://github.com/linxibuyanwu-droid/nikon-flow-linux-arm64)，实现 RAW + 原 `.NP3` 官方 SDK 显影与自动返图。\n- **色彩、水印与实况工具**：支持 `.NP3` / 3D LUT 即刻预览（内置 11 款 `33³` 同源 LUT 与非商用白盒 `65³→33³` 引擎）、水印合成、1–5 星 `.xmp` 无损评级、后台 GPS 写入及实况照片导出。\n- **WonderLantern Z30 扩展支持**：兼容 Z30 `WL.PATCH` 实况扩展协议（`0x9FA0` / `0x9FA2` / `0x9FA1` / `0x9FA9`）与端上构建器（基于 [WonderLantern/wonder-lantern-z30](https://github.com/WonderLantern/wonder-lantern-z30)，遵循上游 MIT / MIT-NC 非商用 / Community License 许可）。\n\n## 最新版本：`v5.5.5`（`versionCode = 703`）\n\n- **安装包下载**：请前往本仓库右侧 **Releases** 页面下载 `NikonFlow-v5.5.5-release.apk`（`32.23 MB` / `33,792,202 B`），或在 App「设置 → 使用说明与系统 → 检查更新」通过两阶段智能测速选线直接下载并校验安装。\n- **配套功能包**：建议在 App「设置 → 功能包管理」或「从仓库拉取构建器（最新版）」在线拉取 `watermark-v1.4.0` 与 **`wl-builder-v1.2.11`**（[nikon-flow-feature-packs](https://github.com/linxibuyanwu-droid/nikon-flow-feature-packs/releases)）。本仓库及配套公开功能包仓库不分发人像参考照片包与独立云创 `.NP3` 滤镜合集包。\n- **系统要求**：Android 8.0（API 26）及以上，推荐 Android 10–15。\n- **SHA-256 校验值**：见 [SHA256SUMS.txt](SHA256SUMS.txt)\n  - `9f05c78ecf144bff49f9b8dabee29cc754d8a7d189ab8026a52168b937a354bf  NikonFlow-v5.5.5-release.apk`\n- **测试说明**：已完成离线构建、`lintVitalRelease`、R8 混淆与官方正式签名 `apksigner verify --print-certs` 校验（exit `0`），权限数保持 **`23`** 项不变；19 套相关单测 **`91 / 91` 全过**；**本版本尚未连接 Android 真机实测**。\n\n### v5.5.5 主要更新\n\n- **底部导航栏外框圆角统一为 `10dp`**：与单个功能按钮（相机/照片/监看/本地）的 `10dp` 圆角一致（原 `16dp`，覆盖浅/深/多巴胺与经典主题）。\n- **继承 `v5.5.4` 全部更新**：简洁模式滚轮连续拖动拨轮 + 乐观即时显示与合并下发、彻底删除红框闪烁代码、`StableMonitorGrid` 进一步加固。\n\n## 历史版本\n\n- **`v5.5.4`**（`versionCode = 702`）：简洁模式 `ScrubTracker` 连续拖动拨轮 + `CoalescingStepQueue` 乐观合并下发、彻底删除 `flashTile` 红框闪烁代码、`StableMonitorGrid` 加固；SHA-256 `1177c8a6…053066`。\n- **`v5.5.3`**（`versionCode = 701`）：修复「完全」模式 `GridLayout.UNDEFINED` 边距溢出消失、简洁模式去抖动与去红框调用、沉浸左侧功能列居中、功能包与协作 3 块默认折叠与间距统一、功能包更新自动清旧缓存；SHA-256 `715c5a47…32afd6f`。\n- **`v5.5.2`**（`versionCode = 700`）：STA 即时取景对齐 Z传 `0xD1AC=2 / 0xD1BC=0` 默认值、沉浸模式 4 项修正、下载按钮 `56dp`、视频按钮单行对齐、圆角方形多选浮标、宽滚轮加速；SHA-256 `ea01c055…11a6765`。\n- **`v5.5.1`**（`versionCode = 699`）：批量删卡提速与断联一致性修复、多选双向拖动取消、横屏沉浸式预览重构；SHA-256 `787b6415…f3c7778`。\n- **`v5.3.101`**（`versionCode = 698`）：新增横屏沉浸式预览（记忆倍率跨张保持）、LVP 自动删除多重防护等；SHA-256 `ea108444…bb71e286`。\n- `v5.3.100`（`versionCode = 697`）：多巴胺卡片去阴影、简洁面板圆角同色系底色板、「灵活色彩」在线同步云创 `.NP3` + 同源 `3D LUT 33³` 自动覆盖、单放大镜悬浮搜索；顶栏实时 `FPS`、无线卡顿提醒弹窗、6 档温和画质预设、取景优先暂停续传；简洁模式方向过渡动画、增大标签与工具栏、功能框下移、`6–9` 格 `3×3` 自定义；修复即拍即备自动删除误删 `LVP_nnnn.JPG` 及视频转实况绕过关闭开关问题。\n- `v5.3.99`（`versionCode = 696`）：取景参考图按钮对调、方形化与长按/调透明/左滑取消手势；`[ 简洁 | 完全 ]` 多皮肤对比度保护；`灵活色彩` 防抖、`sdk33` 同源 LUT 覆盖与 `.NP3` 内容去重；排除实况照片进入滤镜页；竖图完整展示与预览返回原目录滚动位置。\n- `v5.3.98`（`versionCode = 695`）：构图预览弹窗修复与双入口取消应用；`2×3` 简洁 6 格监看模式（单次上下滑动 + 震动 + 平板常驻白平衡小卡）；一体化白平衡弹窗（预设 / 手动色温 K / 坐标轴拖动震动）；双模式编辑与排序页。\n- `v5.3.97`（`versionCode = 694`）：修复「检查更新」误分组 Bug 并置顶至「使用说明与系统」；4 级增大红点更新引导；重构更新/历史/线路弹窗质感与防裁切。\n- `v5.3.96`（`versionCode = 693`）：相机资源写入分块进度升级（`1/11` / `1/16` / MB/s）与严格扩展名多选文件选择器（`.yf4` / `.cube` / `.np3`）。\n- `v5.3.95`（`versionCode = 692`）：补齐外部 `WL.PATCH` 自动升级检测 `NFLOWLVPDEL1` 与确认框提示，文案更新为 `0x9FA0..0x9FA9`。\n- `v5.3.94`（`versionCode = 691`）：新增通过 Z30 `WL.PATCH` `0x9FA9 DeleteLvp` 删除相机实况 `LVP_nnnn.JPG`（手动/自动/备份后弹窗及 5 个入口可选连带删除配对实况）。\n- `v5.3.93`（`versionCode = 690`）：辅助构图快捷栏降噪与稳定性收口、功能包管理优化、暗/浅色主题与挖孔屏边距修复、本地即刻 LUT 链路一致性修复。\n- `v5.3.92`（`versionCode = 689`）：辅助构图缓存/目录与姿态指导相关修复。\n- `v5.3.91`（`versionCode = 688`）：适配 `watermark-v1.4.0`（24 节气 + 20 节日模板推荐）。\n- `v5.3.90`（`versionCode = 687`）：智能下载系统第二阶段升级（两阶段测速、连接复用、8s 看门狗）与 `WL.PATCH` 互斥校验。\n- `v5.3.89`（`versionCode = 686`）：智能下载系统第一阶段升级（7 节点并行测速、跨线路断点续传）。\n- `v5.3.88`（`versionCode = 685`）：P2 安全/隐私/泄漏/缓存与热路径性能加固。\n- `v5.3.87`（`versionCode = 684`）：应用内 APK 下载安装、构建器仓库拉取与 P1 安全收口。\n- `v5.3.86`（`versionCode = 683`）：R8 JNI 防删、P0 安全稳定性加固与 `WL.PATCH` 两段式流程。\n- `v5.3.85`（`versionCode = 682`）：WL 构建器两阶段进度与功能包在线拉取客户端。\n- `v5.3.84`（`versionCode = 681`）：修复 WL 构建器跨线程 GIL 死锁与 `DT_SONAME` 问题；清理旧版 `.nflut` 导入入口。\n- `v5.3.83`（`versionCode = 680`）：WL 构建器桥接诊断、取消标记与输出弹窗默认值优化。\n- `v5.3.69`（`versionCode = 666`）：修复 HyperOS / 夜间模式开关样式与后台守护恢复顺序。\n\n## 致谢上游项目\n\n感谢以下开源项目与创作者：\n\n- [WonderLantern/wonder-lantern-z30](https://github.com/WonderLantern/wonder-lantern-z30) & [WonderLantern/WonderLantern-z6](https://github.com/WonderLantern/WonderLantern-z6)（Z30 固件扩展生态、构建器、自定义快门音与 `.YF4` 格式契约；MIT / MIT-NC / Community License）\n- [Miku-Z/z30-direct-isp-tool](https://github.com/Miku-Z/z30-direct-isp-tool)（EXPEED 6 Direct-ISP 转换引擎与离线灵活色彩白盒引擎；MIT-NC）\n- [LibRaw/LibRaw](https://github.com/LibRaw/LibRaw)（RAW 解码）、[keystone-engine/keystone](https://github.com/keystone-engine/keystone)（GPL-2.0，端上 `WL.PATCH` 汇编）\n- [opencv/opencv_zoo](https://github.com/opencv/opencv_zoo)（PP-HumanSeg，Apache-2.0）、[google-ai-edge/mediapipe](https://github.com/google-ai-edge/mediapipe)（Apache-2.0）、[microsoft/onnxruntime](https://github.com/microsoft/onnxruntime)（MIT）\n- [copicseal/copicseal](https://github.com/copicseal/copicseal)（Apache-2.0）、[printlin/OnlineImageWatermark](https://github.com/printlin/OnlineImageWatermark)（MIT）、[tabler/tabler-icons](https://github.com/tabler/tabler-icons)（MIT）（水印模板与矢量图标）\n- [OpenShot/openshot-qt](https://github.com/OpenShot/openshot-qt/tree/develop/src/colors)（freshLUTs，CC0）、[t0saki/lumix-original-looks](https://github.com/t0saki/lumix-original-looks)（MIT）\n- [zxing/zxing](https://github.com/zxing/zxing)（Apache-2.0）、[BigBadaboom/androidsvg](https://github.com/BigBadaboom/androidsvg)（Apache-2.0）\n\n## 使用与免责声明\n\n- 本项目为第三方非商用工具，与尼康公司（Nikon Corporation）无官方关联。\n- 下载后请核对 `SHA256SUMS.txt` 与 Release 页面一致再安装。\n",
+      "readme_md": "# Nikon Flow - 安卓版（闭源发布） / Nikon Flow Android (Releases Only)\n\n> **本仓库为闭源发布仓库，不包含任何 Android 源代码。**  \n> 仅用于发布已封装签名的官方 APK 安装包、校验值（`SHA256SUMS.txt`）与软件说明文档。\n\n## 软件简介\n\n**Nikon Flow** 是一款面向尼康 Z 系列相机（以 **Nikon Z30** 为主要实测机型，兼顾 Z6II / Z6III / Z8 / Z9 / Zf / Z50II / Z5II / ZR 等）的相机伴侣应用：\n\n- **三通道连接与高速传输**：支持 Wi-Fi AP、Wi-Fi STA 与 USB 有线连接，分块高速备份照片与视频。\n- **实时取景与远程控制**：LiveView 监看、触摸对焦、拍照、录像、连拍与常用参数控制。\n- **灵活色彩跨端桥接**：配合 [Nikon Flow - 灵活色彩（Windows V5）](https://github.com/linxibuyanwu-droid/nikon-flow-flexible-color) 或 [Linux ARM64 服务端](https://github.com/linxibuyanwu-droid/nikon-flow-linux-arm64)，实现 RAW + 原 `.NP3` 官方 SDK 显影与自动返图。\n- **色彩、水印与实况工具**：支持 `.NP3` / 3D LUT 即刻预览（内置 11 款 `33³` 同源 LUT 与非商用白盒 `65³→33³` 引擎）、水印合成、1–5 星 `.xmp` 无损评级、后台 GPS 写入及实况照片导出。\n- **WonderLantern Z30 扩展支持**：兼容 Z30 `WL.PATCH` 实况扩展协议（`0x9FA0` / `0x9FA2` / `0x9FA1` / `0x9FA9`）与端上构建器（基于 [WonderLantern/wonder-lantern-z30](https://github.com/WonderLantern/wonder-lantern-z30)，遵循上游 MIT / MIT-NC 非商用 / Community License 许可）。\n\n## 最新版本：`v5.5.6`（`versionCode = 704`）\n\n- **安装包下载**：请前往本仓库右侧 **Releases** 页面下载 `NikonFlow-v5.5.6-release.apk`（`32.24 MB` / `33,804,718 B`），或在 App「设置 → 使用说明与系统 → 检查更新」通过两阶段智能测速选线直接下载并校验安装。\n- **配套功能包**：建议在 App「设置 → 功能包管理」或「从仓库拉取构建器（最新版）」在线拉取 `watermark-v1.4.0` 与 **`wl-builder-v1.2.11`**（[nikon-flow-feature-packs](https://github.com/linxibuyanwu-droid/nikon-flow-feature-packs/releases)）。本仓库及配套公开功能包仓库不分发人像参考照片包与独立云创 `.NP3` 滤镜合集包。\n- **系统要求**：Android 8.0（API 26）及以上，推荐 Android 10–15。\n- **SHA-256 校验值**：见 [SHA256SUMS.txt](SHA256SUMS.txt)\n  - `4ed281dc0bde8069ab2b7db854cf8bbbed2358746e655927089ab0c6cfe21e9f  NikonFlow-v5.5.6-release.apk`\n- **测试说明**：已完成离线构建、`lintVitalRelease`、R8 混淆与官方正式签名 `apksigner` 校验（`v2/v3` 单签名），权限数保持 **`23`** 项不变；11 套定向单测 **`57 / 57` 全过**；**本版本尚未连接 Android 真机实测**。\n\n### v5.5.6 主要更新\n\n- **即时取景多模式构图参考线（`R-07`）**：新增三分法 / 黄金比例 / 7 阶黄金螺旋（4 方向旋转）/ 巴洛克对角线与冷白/暖金配色，双入口切换且向下兼容旧键。\n- **在线功能包多选批量更新与列表驻留刷新（`R-01`）**：支持勾选批量顺序更新、单包更新不关闭弹窗并就地刷新版本状态、优化 `本地 v3.0.2-ai` 右侧间距。\n- **设置页排序与构建器优先级（`R-02` / `R-03`）**：固定为 `功能包管理 → 手机局域网互联 → Windows 灵活色彩协作`；4 项资源导入弹窗将「打开本地构建器」置顶为推荐主操作。\n- **取景角标统一与平板白平衡卡片放大重构（`R-04` / `R-05`）**：「长按原图」统一 `40dp×40dp`；平板 WB 卡片纵向排布并放大至 `152dp×152dp` 带 `G/M/B/A` 标注与上方实时大字号数值；优化平板窄栏截断。\n- **全链路步进震动升级（`R-06`）**：Android 13+ 切换 `VibrationAttributes.USAGE_TOUCH`，补齐跨多档/滑条/坐标格 `dialSteps` 震动与防同帧堆叠。\n\n## 历史版本\n\n- **`v5.5.5`**（`versionCode = 703`）：底部导航栏外框圆角统一为 `10dp`；SHA-256 `9f05c78e…a354bf`。\n- **`v5.5.4`**（`versionCode = 702`）：简洁模式 `ScrubTracker` 连续拖动拨轮 + `CoalescingStepQueue` 乐观合并下发、彻底删除 `flashTile` 红框闪烁代码、`StableMonitorGrid` 加固；SHA-256 `1177c8a6…053066`。\n- **`v5.5.3`**（`versionCode = 701`）：修复「完全」模式 `GridLayout.UNDEFINED` 边距溢出消失、简洁模式去抖动与去红框调用、沉浸左侧功能列居中、功能包与协作 3 块默认折叠与间距统一、功能包更新自动清旧缓存；SHA-256 `715c5a47…32afd6f`。\n- **`v5.5.2`**（`versionCode = 700`）：STA 即时取景对齐 Z传 `0xD1AC=2 / 0xD1BC=0` 默认值、沉浸模式 4 项修正、下载按钮 `56dp`、视频按钮单行对齐、圆角方形多选浮标、宽滚轮加速；SHA-256 `ea01c055…11a6765`。\n- **`v5.5.1`**（`versionCode = 699`）：批量删卡提速与断联一致性修复、多选双向拖动取消、横屏沉浸式预览重构；SHA-256 `787b6415…f3c7778`。\n- **`v5.3.101`**（`versionCode = 698`）：新增横屏沉浸式预览（记忆倍率跨张保持）、LVP 自动删除多重防护等；SHA-256 `ea108444…bb71e286`。\n- `v5.3.100`（`versionCode = 697`）：多巴胺卡片去阴影、简洁面板圆角同色系底色板、「灵活色彩」在线同步云创 `.NP3` + 同源 `3D LUT 33³` 自动覆盖、单放大镜悬浮搜索；顶栏实时 `FPS`、无线卡顿提醒弹窗、6 档温和画质预设、取景优先暂停续传；简洁模式方向过渡动画、增大标签与工具栏、功能框下移、`6–9` 格 `3×3` 自定义；修复即拍即备自动删除误删 `LVP_nnnn.JPG` 及视频转实况绕过关闭开关问题。\n- `v5.3.99`（`versionCode = 696`）：取景参考图按钮对调、方形化与长按/调透明/左滑取消手势；`[ 简洁 | 完全 ]` 多皮肤对比度保护；`灵活色彩` 防抖、`sdk33` 同源 LUT 覆盖与 `.NP3` 内容去重；排除实况照片进入滤镜页；竖图完整展示与预览返回原目录滚动位置。\n- `v5.3.98`（`versionCode = 695`）：构图预览弹窗修复与双入口取消应用；`2×3` 简洁 6 格监看模式（单次上下滑动 + 震动 + 平板常驻白平衡小卡）；一体化白平衡弹窗（预设 / 手动色温 K / 坐标轴拖动震动）；双模式编辑与排序页。\n- `v5.3.97`（`versionCode = 694`）：修复「检查更新」误分组 Bug 并置顶至「使用说明与系统」；4 级增大红点更新引导；重构更新/历史/线路弹窗质感与防裁切。\n- `v5.3.96`（`versionCode = 693`）：相机资源写入分块进度升级（`1/11` / `1/16` / MB/s）与严格扩展名多选文件选择器（`.yf4` / `.cube` / `.np3`）。\n- `v5.3.95`（`versionCode = 692`）：补齐外部 `WL.PATCH` 自动升级检测 `NFLOWLVPDEL1` 与确认框提示，文案更新为 `0x9FA0..0x9FA9`。\n- `v5.3.94`（`versionCode = 691`）：新增通过 Z30 `WL.PATCH` `0x9FA9 DeleteLvp` 删除相机实况 `LVP_nnnn.JPG`（手动/自动/备份后弹窗及 5 个入口可选连带删除配对实况）。\n- `v5.3.93`（`versionCode = 690`）：辅助构图快捷栏降噪与稳定性收口、功能包管理优化、暗/浅色主题与挖孔屏边距修复、本地即刻 LUT 链路一致性修复。\n- `v5.3.92`（`versionCode = 689`）：辅助构图缓存/目录与姿态指导相关修复。\n- `v5.3.91`（`versionCode = 688`）：适配 `watermark-v1.4.0`（24 节气 + 20 节日模板推荐）。\n- `v5.3.90`（`versionCode = 687`）：智能下载系统第二阶段升级（两阶段测速、连接复用、8s 看门狗）与 `WL.PATCH` 互斥校验。\n- `v5.3.89`（`versionCode = 686`）：智能下载系统第一阶段升级（7 节点并行测速、跨线路断点续传）。\n- `v5.3.88`（`versionCode = 685`）：P2 安全/隐私/泄漏/缓存与热路径性能加固。\n- `v5.3.87`（`versionCode = 684`）：应用内 APK 下载安装、构建器仓库拉取与 P1 安全收口。\n- `v5.3.86`（`versionCode = 683`）：R8 JNI 防删、P0 安全稳定性加固与 `WL.PATCH` 两段式流程。\n- `v5.3.85`（`versionCode = 682`）：WL 构建器两阶段进度与功能包在线拉取客户端。\n- `v5.3.84`（`versionCode = 681`）：修复 WL 构建器跨线程 GIL 死锁与 `DT_SONAME` 问题；清理旧版 `.nflut` 导入入口。\n- `v5.3.83`（`versionCode = 680`）：WL 构建器桥接诊断、取消标记与输出弹窗默认值优化。\n- `v5.3.69`（`versionCode = 666`）：修复 HyperOS / 夜间模式开关样式与后台守护恢复顺序。\n\n## 致谢上游项目\n\n感谢以下开源项目与创作者：\n\n- [WonderLantern/wonder-lantern-z30](https://github.com/WonderLantern/wonder-lantern-z30) & [WonderLantern/WonderLantern-z6](https://github.com/WonderLantern/WonderLantern-z6)（Z30 固件扩展生态、构建器、自定义快门音与 `.YF4` 格式契约；MIT / MIT-NC / Community License）\n- [Miku-Z/z30-direct-isp-tool](https://github.com/Miku-Z/z30-direct-isp-tool)（EXPEED 6 Direct-ISP 转换引擎与离线灵活色彩白盒引擎；MIT-NC）\n- [LibRaw/LibRaw](https://github.com/LibRaw/LibRaw)（RAW 解码）、[keystone-engine/keystone](https://github.com/keystone-engine/keystone)（GPL-2.0，端上 `WL.PATCH` 汇编）\n- [opencv/opencv_zoo](https://github.com/opencv/opencv_zoo)（PP-HumanSeg，Apache-2.0）、[google-ai-edge/mediapipe](https://github.com/google-ai-edge/mediapipe)（Apache-2.0）、[microsoft/onnxruntime](https://github.com/microsoft/onnxruntime)（MIT）\n- [copicseal/copicseal](https://github.com/copicseal/copicseal)（Apache-2.0）、[printlin/OnlineImageWatermark](https://github.com/printlin/OnlineImageWatermark)（MIT）、[tabler/tabler-icons](https://github.com/tabler/tabler-icons)（MIT）（水印模板与矢量图标）\n- [OpenShot/openshot-qt](https://github.com/OpenShot/openshot-qt/tree/develop/src/colors)（freshLUTs，CC0）、[t0saki/lumix-original-looks](https://github.com/t0saki/lumix-original-looks)（MIT）\n- [zxing/zxing](https://github.com/zxing/zxing)（Apache-2.0）、[BigBadaboom/androidsvg](https://github.com/BigBadaboom/androidsvg)（Apache-2.0）\n\n## 使用与免责声明\n\n- 本项目为第三方非商用工具，与尼康公司（Nikon Corporation）无官方关联。\n- 下载后请核对 `SHA256SUMS.txt` 与 Release 页面一致再安装。\n",
       "latest_release": {
-        "tag_name": "v5.5.5",
-        "name": "Nikon Flow Android v5.5.5",
-        "body": "## Nikon Flow Android v5.5.5（`versionCode = 703`）\r\n\r\n### 主要更新\r\n1. **底部导航栏外框圆角统一调小为 `10dp`**\r\n   - 以单个功能按钮（`相机` / `照片` / `监看` / `本地`）的 `10dp` 圆角为准，将外框圆角由 `16dp` 调小至 **`10dp`**（同步覆盖 `ThemeManager.styleCompactNavigation` 浅/深/多巴胺模式及经典模式 `glass_nav_bg.xml`），内外视觉统一利落。\r\n2. **包含 `v5.5.4` 全部更新**\r\n   - 简洁模式滚轮 `ScrubTracker` 连续拖动拨轮 + `CoalescingStepQueue` 乐观即时显示与最新值合并下发（消除 `100/100/100` 滞后闪烁）。\r\n   - 彻底移除红框闪烁死代码（`flashTile`）。\r\n   - 「完全」模式 `StableMonitorGrid` 进一步加固（`resolveSlot()` 兜底 + 切换显式 `requestLayout()`）。\r\n\r\n### 校验与验收\r\n- 文件：`NikonFlow-v5.5.5-release.apk`（`33,792,202 B` / `32.23 MB`）\r\n- SHA-256：`9f05c78ecf144bff49f9b8dabee29cc754d8a7d189ab8026a52168b937a354bf`\r\n- 自动化验收：19 套相关单元测试 **`91 / 91` 全过**（含 `T153` 与 `T025`）、`lintVitalRelease`、R8 混淆与 `apksigner verify --print-certs`（官方证书 `3d155c94…8b198a`）均通过；权限数保持 **`23`** 项不变；ZIP `874` 条目 `BAD_CRC = None`，零 `.np3` / `catalog.json`。\r\n- 待真机验证：尚未连接 Android 真机实测。\r\n",
-        "html_url": "https://github.com/linxibuyanwu-droid/nikon-flow-android/releases/tag/v5.5.5",
-        "published_at": "2026-12-30T14:11:03Z",
+        "tag_name": "v5.5.6",
+        "name": "Nikon Flow Android v5.5.6",
+        "body": "## Nikon Flow Android v5.5.6（`versionCode = 704`）\n\n### 主要更新\n1. **即时取景多模式构图参考线（`R-07`）**\n   - 新增 5 种模式：`关闭` / `三分法（井字格）` / `黄金比例（φ Grid）` / `黄金螺旋（斐波那契 7 阶，4 方向旋转）` / `巴洛克对角线`；支持 `半透冷白` 与 `低饱和暖金` 配色。\n   - 设置页「即时取景构图参考线」与专业监看工具面板双入口（不占监看槽位，「全部关闭」保留常驻构图参考线）；向下兼容旧版 `thirds_grid_enabled`。\n   - 仅绘制在真实取景画面内（黑边不画线），`Path` 按尺寸/模式/象限缓存，避免逐帧分配。\n2. **在线功能包多选批量更新与列表驻留刷新（`R-01`）**\n   - 每个受支持的功能包卡片新增勾选框，支持「更新所选（N）」/「全部更新到最新（M）」顺序队列更新与汇总反馈；优化长版本号（如 `本地 v3.0.2-ai`）右侧排版。\n   - 点击单个包更新不再立即关闭「在线功能包」弹窗，完成后就地刷新状态。\n3. **设置页排序与构建器优先级优化（`R-02` / `R-03`）**\n   - 「功能包与协作」固定顺序为：`功能包管理` → `手机局域网互联` → `Windows 灵活色彩协作`。\n   - `WL.PATCH` / LUT / NP3 / 快门声 4 项导入弹窗将「打开本地构建器」置顶为推荐主操作，「直接导入现成文件」收口至正下方轻量次级入口。\n4. **取景角标等高等宽与平板白平衡卡片放大重构（`R-04` / `R-05`）**\n   - 右下角「长按原图」按钮由 `46dp×46dp` 统一为 `40dp×40dp`（与全屏、旋转按钮一致）。\n   - 平板白平衡四象限快捷卡改为纵向布局：标题与「复位/调色」独立一行，上方居中大字号实时显示 `K` / `A-B` / `G-M`（拖动高亮防手指遮挡），坐标垫放大至 `152dp×152dp` 并带自适应深浅色 `G/M/B/A` 刻度标示。\n   - 优化平板窄栏「取景功能」标题与滚轮字号自适应，避免 `实...`、`1/...` 截断。\n5. **全链路步进震动反馈升级（`R-06`）**\n   - Android 13+（API 33+）`VibrationAttributes` 切换为触控通道 `USAGE_TOUCH`（原 `USAGE_MEDIA`），解决 HyperOS / Android 13+ 易被弱化静音问题。\n   - 补齐快滑跨多档、优化校准滑条与白平衡坐标跨格震动（`dialSteps` 28ms 间隔 + 16ms 同帧防堆叠）。\n\n### 校验与验收\n- 文件：`NikonFlow-v5.5.6-release.apk`（`33,804,718 B` / `32.24 MB`）\n- SHA-256：`4ed281dc0bde8069ab2b7db854cf8bbbed2358746e655927089ab0c6cfe21e9f`\n- 自动化验收：11 套定向单测 **`57 / 57` 全过**（含 `CompositionGridGeometryTest` 5/5、`T154BatchUiAndHapticsTest` 4/4、`T153` 4/4、`T133`/`T134` 19/19、`T129` 10/10）、`lintVitalRelease`、R8 混淆与 `apksigner`（`v2/v3` 官方证书 `3d155c94…8b198a`）均通过；权限数保持 **`23`** 项不变；ZIP `874` 条目 `BAD_CRC = None`，零 `.np3` / `catalog.json` / `.nflowpack`；`libnikonraw.so` 与 `v5.5.5` 逐字节一致。\n- 待真机验证：尚未连接 Android 手机/平板实测（构图线观感、在线包批量更新驻留、平板白平衡卡片与 `USAGE_TOUCH` 震感待装机验收）。\n",
+        "html_url": "https://github.com/linxibuyanwu-droid/nikon-flow-android/releases/tag/v5.5.6",
+        "published_at": "2027-01-01T06:20:49Z",
         "prerelease": false,
         "assets": [
           {
-            "name": "NikonFlow-v5.5.5-release.apk",
-            "size": 33792202,
-            "download_count": 30,
-            "browser_download_url": "https://github.com/linxibuyanwu-droid/nikon-flow-android/releases/download/v5.5.5/NikonFlow-v5.5.5-release.apk",
-            "updated_at": "2026-12-30T14:11:02Z",
-            "digest": "sha256:9f05c78ecf144bff49f9b8dabee29cc754d8a7d189ab8026a52168b937a354bf"
+            "name": "NikonFlow-v5.5.6-release.apk",
+            "size": 33804718,
+            "download_count": 0,
+            "browser_download_url": "https://github.com/linxibuyanwu-droid/nikon-flow-android/releases/download/v5.5.6/NikonFlow-v5.5.6-release.apk",
+            "updated_at": "2027-01-01T06:20:58Z",
+            "digest": "sha256:4ed281dc0bde8069ab2b7db854cf8bbbed2358746e655927089ab0c6cfe21e9f"
           }
         ]
       },
       "releases": [
+        {
+          "tag_name": "v5.5.6",
+          "name": "Nikon Flow Android v5.5.6",
+          "body": "## Nikon Flow Android v5.5.6（`versionCode = 704`）\n\n### 主要更新\n1. **即时取景多模式构图参考线（`R-07`）**\n   - 新增 5 种模式：`关闭` / `三分法（井字格）` / `黄金比例（φ Grid）` / `黄金螺旋（斐波那契 7 阶，4 方向旋转）` / `巴洛克对角线`；支持 `半透冷白` 与 `低饱和暖金` 配色。\n   - 设置页「即时取景构图参考线」与专业监看工具面板双入口（不占监看槽位，「全部关闭」保留常驻构图参考线）；向下兼容旧版 `thirds_grid_enabled`。\n   - 仅绘制在真实取景画面内（黑边不画线），`Path` 按尺寸/模式/象限缓存，避免逐帧分配。\n2. **在线功能包多选批量更新与列表驻留刷新（`R-01`）**\n   - 每个受支持的功能包卡片新增勾选框，支持「更新所选（N）」/「全部更新到最新（M）」顺序队列更新与汇总反馈；优化长版本号（如 `本地 v3.0.2-ai`）右侧排版。\n   - 点击单个包更新不再立即关闭「在线功能包」弹窗，完成后就地刷新状态。\n3. **设置页排序与构建器优先级优化（`R-02` / `R-03`）**\n   - 「功能包与协作」固定顺序为：`功能包管理` → `手机局域网互联` → `Windows 灵活色彩协作`。\n   - `WL.PATCH` / LUT / NP3 / 快门声 4 项导入弹窗将「打开本地构建器」置顶为推荐主操作，「直接导入现成文件」收口至正下方轻量次级入口。\n4. **取景角标等高等宽与平板白平衡卡片放大重构（`R-04` / `R-05`）**\n   - 右下角「长按原图」按钮由 `46dp×46dp` 统一为 `40dp×40dp`（与全屏、旋转按钮一致）。\n   - 平板白平衡四象限快捷卡改为纵向布局：标题与「复位/调色」独立一行，上方居中大字号实时显示 `K` / `A-B` / `G-M`（拖动高亮防手指遮挡），坐标垫放大至 `152dp×152dp` 并带自适应深浅色 `G/M/B/A` 刻度标示。\n   - 优化平板窄栏「取景功能」标题与滚轮字号自适应，避免 `实...`、`1/...` 截断。\n5. **全链路步进震动反馈升级（`R-06`）**\n   - Android 13+（API 33+）`VibrationAttributes` 切换为触控通道 `USAGE_TOUCH`（原 `USAGE_MEDIA`），解决 HyperOS / Android 13+ 易被弱化静音问题。\n   - 补齐快滑跨多档、优化校准滑条与白平衡坐标跨格震动（`dialSteps` 28ms 间隔 + 16ms 同帧防堆叠）。\n\n### 校验与验收\n- 文件：`NikonFlow-v5.5.6-release.apk`（`33,804,718 B` / `32.24 MB`）\n- SHA-256：`4ed281dc0bde8069ab2b7db854cf8bbbed2358746e655927089ab0c6cfe21e9f`\n- 自动化验收：11 套定向单测 **`57 / 57` 全过**（含 `CompositionGridGeometryTest` 5/5、`T154BatchUiAndHapticsTest` 4/4、`T153` 4/4、`T133`/`T134` 19/19、`T129` 10/10）、`lintVitalRelease`、R8 混淆与 `apksigner`（`v2/v3` 官方证书 `3d155c94…8b198a`）均通过；权限数保持 **`23`** 项不变；ZIP `874` 条目 `BAD_CRC = None`，零 `.np3` / `catalog.json` / `.nflowpack`；`libnikonraw.so` 与 `v5.5.5` 逐字节一致。\n- 待真机验证：尚未连接 Android 手机/平板实测（构图线观感、在线包批量更新驻留、平板白平衡卡片与 `USAGE_TOUCH` 震感待装机验收）。\n",
+          "html_url": "https://github.com/linxibuyanwu-droid/nikon-flow-android/releases/tag/v5.5.6",
+          "published_at": "2027-01-01T06:20:49Z",
+          "prerelease": false,
+          "assets": [
+            {
+              "name": "NikonFlow-v5.5.6-release.apk",
+              "size": 33804718,
+              "download_count": 0,
+              "browser_download_url": "https://github.com/linxibuyanwu-droid/nikon-flow-android/releases/download/v5.5.6/NikonFlow-v5.5.6-release.apk",
+              "updated_at": "2027-01-01T06:20:58Z",
+              "digest": "sha256:4ed281dc0bde8069ab2b7db854cf8bbbed2358746e655927089ab0c6cfe21e9f"
+            }
+          ]
+        },
         {
           "tag_name": "v5.5.5",
           "name": "Nikon Flow Android v5.5.5",
@@ -44,7 +62,7 @@
             {
               "name": "NikonFlow-v5.5.5-release.apk",
               "size": 33792202,
-              "download_count": 30,
+              "download_count": 34,
               "browser_download_url": "https://github.com/linxibuyanwu-droid/nikon-flow-android/releases/download/v5.5.5/NikonFlow-v5.5.5-release.apk",
               "updated_at": "2026-12-30T14:11:02Z",
               "digest": "sha256:9f05c78ecf144bff49f9b8dabee29cc754d8a7d189ab8026a52168b937a354bf"
@@ -680,7 +698,7 @@
           {
             "name": "NikonFlow-Portable-v5.3.56-win-x64-oss.zip",
             "size": 201379790,
-            "download_count": 17,
+            "download_count": 20,
             "browser_download_url": "https://github.com/linxibuyanwu-droid/nikon-flow-desktop/releases/download/v5.3.56/NikonFlow-Portable-v5.3.56-win-x64-oss.zip",
             "updated_at": "2026-12-27T19:49:35Z",
             "digest": "sha256:84447c0d41951a46f36c81fcf4ba6efb11207048a069af7c53cbbcffc91db292"
@@ -715,7 +733,7 @@
             {
               "name": "NikonFlow-Portable-v5.3.56-win-x64-oss.zip",
               "size": 201379790,
-              "download_count": 17,
+              "download_count": 20,
               "browser_download_url": "https://github.com/linxibuyanwu-droid/nikon-flow-desktop/releases/download/v5.3.56/NikonFlow-Portable-v5.3.56-win-x64-oss.zip",
               "updated_at": "2026-12-27T19:49:35Z",
               "digest": "sha256:84447c0d41951a46f36c81fcf4ba6efb11207048a069af7c53cbbcffc91db292"
@@ -763,7 +781,7 @@
           {
             "name": "NikonFlow-FlexibleColor-v5.0.0-preview.43-win-x64-oss.zip",
             "size": 169384919,
-            "download_count": 18,
+            "download_count": 22,
             "browser_download_url": "https://github.com/linxibuyanwu-droid/nikon-flow-flexible-color/releases/download/v5.0.0-preview.43/NikonFlow-FlexibleColor-v5.0.0-preview.43-win-x64-oss.zip",
             "updated_at": "2026-12-27T19:48:52Z",
             "digest": "sha256:f24daf1017824a727ffcbeeb32f0f81db1bb0321cb26609ebac0b548de54d7c3"
@@ -790,7 +808,7 @@
             {
               "name": "NikonFlow-FlexibleColor-v5.0.0-preview.43-win-x64-oss.zip",
               "size": 169384919,
-              "download_count": 18,
+              "download_count": 22,
               "browser_download_url": "https://github.com/linxibuyanwu-droid/nikon-flow-flexible-color/releases/download/v5.0.0-preview.43/NikonFlow-FlexibleColor-v5.0.0-preview.43-win-x64-oss.zip",
               "updated_at": "2026-12-27T19:48:52Z",
               "digest": "sha256:f24daf1017824a727ffcbeeb32f0f81db1bb0321cb26609ebac0b548de54d7c3"
@@ -1027,7 +1045,7 @@
           {
             "name": "NikonFlow-portrait-v3.0.2-ai.nflowpack",
             "size": 126003201,
-            "download_count": 18,
+            "download_count": 32,
             "browser_download_url": "https://github.com/linxibuyanwu-droid/nikon-flow-feature-packs/releases/download/portrait-v3.0.2-ai/NikonFlow-portrait-v3.0.2-ai.nflowpack",
             "updated_at": "2026-12-30T06:07:39Z",
             "digest": "sha256:bae06b804ae1777455ba2d846af77bebc3b1976129dcbe0da6c48bb5fc4d5e23",
@@ -1047,7 +1065,7 @@
           {
             "name": "NikonFlow-watermark-v1.4.0.nflowpack",
             "size": 20504614,
-            "download_count": 17,
+            "download_count": 33,
             "browser_download_url": "https://github.com/linxibuyanwu-droid/nikon-flow-feature-packs/releases/download/watermark-v1.4.0/NikonFlow-watermark-v1.4.0.nflowpack",
             "updated_at": "2026-12-27T04:01:05Z",
             "digest": "sha256:45e5e2d5088a1959f16a84c0ad12c4e54dfd5792ed4f0e95f2c0e77e00bb14ef",
@@ -1068,7 +1086,7 @@
             {
               "name": "NikonFlow-portrait-v3.0.2-ai.nflowpack",
               "size": 126003201,
-              "download_count": 18,
+              "download_count": 32,
               "browser_download_url": "https://github.com/linxibuyanwu-droid/nikon-flow-feature-packs/releases/download/portrait-v3.0.2-ai/NikonFlow-portrait-v3.0.2-ai.nflowpack",
               "updated_at": "2026-12-30T06:07:39Z",
               "digest": "sha256:bae06b804ae1777455ba2d846af77bebc3b1976129dcbe0da6c48bb5fc4d5e23"
@@ -1125,7 +1143,7 @@
             {
               "name": "NikonFlow-watermark-v1.4.0.nflowpack",
               "size": 20504614,
-              "download_count": 17,
+              "download_count": 33,
               "browser_download_url": "https://github.com/linxibuyanwu-droid/nikon-flow-feature-packs/releases/download/watermark-v1.4.0/NikonFlow-watermark-v1.4.0.nflowpack",
               "updated_at": "2026-12-27T04:01:05Z",
               "digest": "sha256:45e5e2d5088a1959f16a84c0ad12c4e54dfd5792ed4f0e95f2c0e77e00bb14ef"
