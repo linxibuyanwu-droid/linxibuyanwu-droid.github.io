@@ -1491,6 +1491,47 @@
     .cinema-band .eyebrow { color: #f2b444; }
     .cinema-band .eyebrow::before { background: #f2b444; }
     .cinema-band .section-sub { color: #b6aea2; }
+    .desk-ctas { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .desk-cta-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 13px 20px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.06);
+      color: #f3efe8;
+      border: 1px solid rgba(255,255,255,0.18);
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s var(--ease-out);
+    }
+    .desk-cta-secondary:hover { background: rgba(255,255,255,0.12); border-color: #f2b444; transform: translateY(-2px); }
+    .direct-dl-meta { margin: 12px 0 0; font-size: 12.5px; color: var(--muted); line-height: 1.6; }
+    .direct-dl-meta a { color: var(--accent); text-decoration: none; font-weight: 600; }
+    .direct-dl-meta a:hover { text-decoration: underline; }
+    .cinema-band .direct-dl-meta { color: #9e968b; }
+    .cinema-band .direct-dl-meta a { color: #f6c45c; }
+    .hero-ctas + .route-report, .desk-ctas + .route-report {
+      margin: 12px 0 14px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      max-width: 480px;
+    }
+    .cinema-band .desk-ctas + .route-report {
+      background: rgba(255,255,255,0.05);
+      border-color: rgba(255,255,255,0.14);
+      color: #f3efe8;
+    }
+    .cinema-band .route-report p, .cinema-band .route-report span { color: #b6aea2; }
+    .cinema-band .route-report a { color: #f3efe8; border-top-color: rgba(255,255,255,0.1); text-decoration: none; }
+    .cinema-band .route-report a:hover { color: #f6c45c; }
+    .cinema-band .route-report button { color: #f3efe8; border-color: rgba(255,255,255,0.2); }
+    .hero-more-link { font-size: 13px; color: var(--text-soft); text-decoration: none; font-weight: 500; }
+    .hero-more-link:hover { color: var(--accent); text-decoration: underline; }
     .desk-pills {
       display: flex;
       flex-wrap: wrap;
@@ -1973,6 +2014,7 @@
           <div class="hero-ctas">
             <a class="cta-primary" id="heroPrimaryCta" href="#downloads">下载 Android 版 ↓</a>
             <a class="cta-secondary" href="#features">看看能做什么</a>
+            <a class="hero-more-link" href="#downloads">全部平台 ↓</a>
           </div>
           <div class="hero-versions" id="heroVersions">
             <span><i class="ver-dot"></i>正在同步最新版本…</span>
@@ -2476,7 +2518,11 @@
             <button class="desk-pill" type="button" data-filter="contrast(1.04) saturate(0.75) sepia(0.16) brightness(1.04)">复古胶片</button>
             <button class="desk-pill" type="button" data-filter="grayscale(1) contrast(1.24)">单色银盐</button>
           </div>
-          <a class="cta-primary" href="#downloads">前往下载桌面版 ↓</a>
+          <div class="desk-ctas">
+            <a class="cta-primary" id="deskFlexCta" href="#downloads">下载灵活色彩 V5 ↓</a>
+            <a class="desk-cta-secondary" id="deskCompanionCta" href="#downloads">下载电脑伴侣版 ↓</a>
+          </div>
+          <p class="direct-dl-meta" id="deskDlMeta">正在同步桌面版最新安装包… <a href="#downloads">查看全部平台与校验值 ↓</a></p>
         </div>
         <div class="desk-window reveal reveal-delay-1">
           <div class="desk-bar">
@@ -2542,7 +2588,7 @@
             </div>
             <div class="guide-item">
               <strong>2. Android 主包与功能包</strong>
-              下载 <code>.apk</code> 安装后，再下载需要的 <code>.nflowpack</code> 功能包 → 打开 <b>Nikon Flow → 设置 → 功能包管理</b> → 点「加载下载好的功能包」导入。<code>wl_builder</code> 需自备原厂 <code>Z_30_0120.bin</code>。
+              下载 <code>.apk</code> 安装后，再下载需要的 <code>.nflowpack</code> 功能包 → 打开 <b>Nikon Flow → 设置 → 功能包管理</b> → 点「加载下载好的功能包」导入。<code>wl_builder</code> 需自备原厂 <code>Z_30_0120.bin</code>（官方下载：<a href="https://downloadcenter.nikonimglib.com/zh-cn/download/fw/556.html" target="_blank" rel="noopener">尼康下载中心 · Z 30 固件 1.20</a>）。
             </div>
             <div class="guide-item">
               <strong>3. Linux ARM64 服务端（一行命令装完环境）</strong>
@@ -3173,10 +3219,10 @@
       actions.after(box);
     }
 
-    function enableAuto(link, url, size = 0) {
+    function enableAuto(link, url, size = 0, customLabel = "") {
       if (mirrorSelect.value !== "auto" ||
           !/^https:\/\/github\.com\/linxibuyanwu-droid\/[\w.-]+\/(?:releases\/download\/|archive\/)/.test(url)) return;
-      const label = url.includes("/archive/") ? "自动下载源码 ZIP" : "自动下载";
+      const label = customLabel || (url.includes("/archive/") ? "自动下载源码 ZIP" : "自动下载");
       link.textContent = label;
       link.addEventListener("click", async event => {
         if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
@@ -3645,10 +3691,65 @@
         ? items.map(t => `<span><i class="ver-dot"></i>${escapeHtml(t)}</span>`).join("")
         : `<span><i class="ver-dot"></i>已连接发布清单</span>`;
 
-      // Adjust hero primary CTA label to user OS (always scrolls cleanly to downloads section)
-      const isWin = /Windows/i.test(navigator.userAgent) && !/Android/i.test(navigator.userAgent);
-      const cta = document.getElementById("heroPrimaryCta");
-      cta.textContent = isWin ? "下载 Windows / 全平台 ↓" : "下载 Android 版 ↓";
+      const byName = new Map((repos || []).map(r => [r.name, r]));
+      const pickAsset = (repoName, ext) => {
+        const r = byName.get(repoName);
+        const list = r?.latest_release?.assets || [];
+        const found = list.find(a => (a.name || "").toLowerCase().endsWith(ext));
+        return found ? { repo: r, asset: found, tag: r.latest_release?.tag_name || "" } : null;
+      };
+      const bindDirectCta = (id, picked, label) => {
+        const oldEl = document.getElementById(id);
+        if (!oldEl) return;
+        const el = oldEl.cloneNode(true);
+        oldEl.replaceWith(el);
+        const actions = el.parentElement;
+        if (actions?.nextElementSibling?.classList.contains("route-report")) actions.nextElementSibling.remove();
+        if (!picked?.asset?.browser_download_url) {
+          el.href = "#downloads";
+          el.removeAttribute("target");
+          el.removeAttribute("rel");
+          el.textContent = label + " ↓";
+          return;
+        }
+        const url = picked.asset.browser_download_url;
+        el.href = proxied(url);
+        el.target = "_blank";
+        el.rel = "noopener";
+        el.title = `${picked.asset.name} (${fmtSize(picked.asset.size)})`;
+        el.textContent = label;
+        enableAuto(el, url, picked.asset.size, label);
+      };
+
+      // Hero primary CTA: direct auto-download for latest Android APK
+      const androidPick = pickAsset("nikon-flow-android", ".apk");
+      bindDirectCta(
+        "heroPrimaryCta",
+        androidPick,
+        androidPick ? `下载 Android 版 ${androidPick.tag}` : "下载 Android 版"
+      );
+
+      // Desktop dark cinema band: direct auto-download for Flexible Color V5 & Desktop Companion
+      const flexPick = pickAsset("nikon-flow-flexible-color", ".zip");
+      const deskPick = pickAsset("nikon-flow-desktop", ".zip");
+      bindDirectCta(
+        "deskFlexCta",
+        flexPick,
+        flexPick ? `下载灵活色彩 V5` : "下载灵活色彩 V5"
+      );
+      bindDirectCta(
+        "deskCompanionCta",
+        deskPick,
+        deskPick ? `下载电脑伴侣版` : "下载电脑伴侣版"
+      );
+      const deskMeta = document.getElementById("deskDlMeta");
+      if (deskMeta) {
+        const parts = [];
+        if (flexPick) parts.push(`灵活色彩 ${escapeHtml(flexPick.tag)}（${fmtSize(flexPick.asset.size)}）`);
+        if (deskPick) parts.push(`伴侣版 ${escapeHtml(deskPick.tag)}（${fmtSize(deskPick.asset.size)}）`);
+        deskMeta.innerHTML = (parts.length ? parts.join(" · ") + " · 点击自动测速直下 · " : "")
+          + '<a href="#downloads">查看全部平台与校验值 ↓</a>';
+      }
     }
 
     function render(data) {
