@@ -1,6 +1,6 @@
 {
   "owner": "linxibuyanwu-droid",
-  "generated_at": "2026-12-31T18:21:14Z",
+  "generated_at": "2027-01-01T05:32:35Z",
   "repos": [
     {
       "name": "nikon-flow-android",
@@ -25,7 +25,7 @@
           {
             "name": "NikonFlow-v5.5.5-release.apk",
             "size": 33792202,
-            "download_count": 25,
+            "download_count": 30,
             "browser_download_url": "https://github.com/linxibuyanwu-droid/nikon-flow-android/releases/download/v5.5.5/NikonFlow-v5.5.5-release.apk",
             "updated_at": "2026-12-30T14:11:02Z",
             "digest": "sha256:9f05c78ecf144bff49f9b8dabee29cc754d8a7d189ab8026a52168b937a354bf"
@@ -44,7 +44,7 @@
             {
               "name": "NikonFlow-v5.5.5-release.apk",
               "size": 33792202,
-              "download_count": 25,
+              "download_count": 30,
               "browser_download_url": "https://github.com/linxibuyanwu-droid/nikon-flow-android/releases/download/v5.5.5/NikonFlow-v5.5.5-release.apk",
               "updated_at": "2026-12-30T14:11:02Z",
               "digest": "sha256:9f05c78ecf144bff49f9b8dabee29cc754d8a7d189ab8026a52168b937a354bf"
@@ -680,7 +680,7 @@
           {
             "name": "NikonFlow-Portable-v5.3.56-win-x64-oss.zip",
             "size": 201379790,
-            "download_count": 7,
+            "download_count": 17,
             "browser_download_url": "https://github.com/linxibuyanwu-droid/nikon-flow-desktop/releases/download/v5.3.56/NikonFlow-Portable-v5.3.56-win-x64-oss.zip",
             "updated_at": "2026-12-27T19:49:35Z",
             "digest": "sha256:84447c0d41951a46f36c81fcf4ba6efb11207048a069af7c53cbbcffc91db292"
@@ -715,7 +715,7 @@
             {
               "name": "NikonFlow-Portable-v5.3.56-win-x64-oss.zip",
               "size": 201379790,
-              "download_count": 7,
+              "download_count": 17,
               "browser_download_url": "https://github.com/linxibuyanwu-droid/nikon-flow-desktop/releases/download/v5.3.56/NikonFlow-Portable-v5.3.56-win-x64-oss.zip",
               "updated_at": "2026-12-27T19:49:35Z",
               "digest": "sha256:84447c0d41951a46f36c81fcf4ba6efb11207048a069af7c53cbbcffc91db292"
@@ -763,7 +763,7 @@
           {
             "name": "NikonFlow-FlexibleColor-v5.0.0-preview.43-win-x64-oss.zip",
             "size": 169384919,
-            "download_count": 8,
+            "download_count": 18,
             "browser_download_url": "https://github.com/linxibuyanwu-droid/nikon-flow-flexible-color/releases/download/v5.0.0-preview.43/NikonFlow-FlexibleColor-v5.0.0-preview.43-win-x64-oss.zip",
             "updated_at": "2026-12-27T19:48:52Z",
             "digest": "sha256:f24daf1017824a727ffcbeeb32f0f81db1bb0321cb26609ebac0b548de54d7c3"
@@ -790,7 +790,7 @@
             {
               "name": "NikonFlow-FlexibleColor-v5.0.0-preview.43-win-x64-oss.zip",
               "size": 169384919,
-              "download_count": 8,
+              "download_count": 18,
               "browser_download_url": "https://github.com/linxibuyanwu-droid/nikon-flow-flexible-color/releases/download/v5.0.0-preview.43/NikonFlow-FlexibleColor-v5.0.0-preview.43-win-x64-oss.zip",
               "updated_at": "2026-12-27T19:48:52Z",
               "digest": "sha256:f24daf1017824a727ffcbeeb32f0f81db1bb0321cb26609ebac0b548de54d7c3"
